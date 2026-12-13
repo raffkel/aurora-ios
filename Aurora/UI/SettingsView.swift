@@ -17,7 +17,7 @@ struct SettingsView: View {
                     Picker("Поисковая система", selection: $browser.settings.engine) { ForEach(SearchEngine.allCases) { Text($0.title).tag($0) } }
                     Toggle("Подсказки поиска", isOn: $browser.settings.suggestions)
                 } header: { Text("Поиск") } footer: {
-                    Text("Набранный текст отправляется поисковой системе. В приватных вкладках подсказки выключены.")
+                    Text(searchNote)
                 }
                 Section("Вкладки") { Toggle("Восстанавливать при запуске", isOn: $browser.settings.restoreTabs) }
                 adblock
@@ -41,6 +41,12 @@ struct SettingsView: View {
             }
         }
         .tint(Theme.accent)
+    }
+
+    private var searchNote: String {
+        let tips = " В приватных вкладках подсказки выключены."
+        guard browser.settings.engine == .aurora else { return "Набранный текст отправляется поисковой системе." + tips }
+        return "Поиск Aurora показывает выдачу сам, без рекламы. Запросы уходят в DuckDuckGo, Bing и Wikimedia Commons." + tips
     }
 
     private static let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"

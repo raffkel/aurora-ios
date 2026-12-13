@@ -35,7 +35,7 @@ struct NewTabView: View {
     private var logo: some View {
         HStack(spacing: 10) {
             Wave(size: 24, drawn: shown ? 1 : 0)
-            Text("AURORA").font(.caption.weight(.semibold)).tracking(4).foregroundColor(Theme.secondary)
+            Text("AURORA").font(Theme.font(.caption, .semibold)).tracking(4).foregroundColor(Theme.secondary)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Aurora")
@@ -45,9 +45,9 @@ struct NewTabView: View {
         VStack(spacing: 28) {
             VStack(spacing: 4) {
                 Text(Self.greeting(hour: Calendar.current.component(.hour, from: Date())))
-                    .font(.largeTitle.weight(.semibold)).foregroundColor(Theme.text)
+                    .font(Theme.font(.largeTitle, .semibold)).foregroundColor(Theme.text)
                 Text(Date().formatted(Date.FormatStyle(locale: Locale(identifier: "ru_RU")).weekday(.wide).day().month(.wide)))
-                    .font(.subheadline).foregroundColor(Theme.secondary)
+                    .font(Theme.font(.subheadline)).foregroundColor(Theme.secondary)
             }
             .multilineTextAlignment(.center)
             .padding(.top, 22)
@@ -83,7 +83,7 @@ struct NewTabView: View {
 
     private func shelf<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(title).font(.footnote.weight(.semibold)).foregroundColor(Theme.tertiary).accessibilityAddTraits(.isHeader)
+            Text(title).font(Theme.font(.footnote, .semibold)).foregroundColor(Theme.tertiary).accessibilityAddTraits(.isHeader)
             content()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -95,7 +95,7 @@ struct NewTabView: View {
                 Button { browser.open(tile.url) } label: {
                     VStack(spacing: 8) {
                         SiteBadge(host: Address.host(tile.url), letter: String(tile.title.prefix(1)), tint: index)
-                        Text(tile.title).font(.caption).lineLimit(1).foregroundColor(Theme.secondary)
+                        Text(tile.title).font(Theme.font(.caption)).lineLimit(1).foregroundColor(Theme.secondary)
                     }
                     .frame(maxWidth: .infinity, minHeight: 92)
                     .background(Theme.fill, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
@@ -121,9 +121,9 @@ struct NewTabView: View {
     private var privateNote: some View {
         VStack(spacing: 12) {
             Image(systemName: "eyeglasses").font(.system(size: 40)).foregroundColor(Theme.accent).padding(.top, 56)
-            Text("Приватная вкладка").font(.title2.weight(.semibold)).foregroundColor(Theme.text)
+            Text("Приватная вкладка").font(Theme.font(.title2, .semibold)).foregroundColor(Theme.text)
             Text("Aurora не запомнит историю, а cookie исчезнут, когда вы закроете последнюю приватную вкладку. Провайдер и сами сайты всё равно видят, что вы открываете.")
-                .font(.subheadline).foregroundColor(Theme.secondary).multilineTextAlignment(.center)
+                .font(Theme.font(.subheadline)).foregroundColor(Theme.secondary).multilineTextAlignment(.center)
             searchField.padding(.top, 16)
         }
     }
@@ -137,8 +137,8 @@ struct LinkRow: View {
         HStack(spacing: 12) {
             SiteBadge(host: Address.host(url), size: 34)
             VStack(alignment: .leading, spacing: 2) {
-                Text(title.isEmpty ? Address.host(url) : title).font(.subheadline.weight(.medium)).foregroundColor(Theme.text)
-                Text(Address.pretty(url)).font(.caption).foregroundColor(Theme.tertiary)
+                Text(title.isEmpty ? Address.host(url) : title).font(Theme.font(.subheadline, .semibold)).foregroundColor(Theme.text)
+                Text(Address.pretty(url)).font(Theme.font(.caption)).foregroundColor(Theme.tertiary)
             }
             .lineLimit(1)
             Spacer(minLength: 0)

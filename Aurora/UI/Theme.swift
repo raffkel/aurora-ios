@@ -22,6 +22,23 @@ enum Theme {
     static let button = LinearGradient(
         colors: [Color(UIColor(hex: 0x6A58F5)), Color(UIColor(hex: 0x3F6FE8))], startPoint: .leading, endPoint: .trailing)
 
+    /// Inter — тот же шрифт, что у Aurora для Windows. Растёт вместе с размером текста в «Настройках».
+    static func font(_ style: Font.TextStyle, _ weight: Font.Weight = .regular) -> Font {
+        .custom(weight == .regular ? "Inter-Regular" : "Inter-SemiBold", size: size(style), relativeTo: style)
+    }
+
+    private static func size(_ style: Font.TextStyle) -> CGFloat {
+        switch style {
+        case .largeTitle: return 33
+        case .title2: return 22
+        case .title3: return 20
+        case .subheadline: return 15
+        case .footnote: return 13
+        case .caption: return 12
+        default: return 17
+        }
+    }
+
     private static func dynamic(dark: UInt32, light: UInt32) -> Color {
         Color(UIColor { UIColor(hex: $0.userInterfaceStyle == .dark ? dark : light) })
     }
@@ -61,7 +78,7 @@ struct PrimaryLabel: View {
 
     var body: some View {
         Text(title)
-            .font(.body.weight(.semibold))
+            .font(Theme.font(.body, .semibold))
             .foregroundColor(.white)
             .padding(.horizontal, 24)
             .frame(minHeight: 46)

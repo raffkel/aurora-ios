@@ -14,12 +14,14 @@ enum ThemeMode: String, Codable, CaseIterable, Identifiable {
 
 struct Settings: Codable, Equatable {
     var theme: ThemeMode = .dark
-    var engine: SearchEngine = .google
+    var engine: SearchEngine = .aurora
     var adblock = true
     var suggestions = true
     var restoreTabs = true
     /// Сайты, на которых реклама не блокируется.
     var allowedHosts: [String] = []
+    /// Когда появился свой поиск, номер стал вторым.
+    var edition = 2
 }
 
 extension Settings {
@@ -29,6 +31,8 @@ extension Settings {
         self.init()
         theme = try box.decodeIfPresent(ThemeMode.self, forKey: .theme) ?? theme
         engine = try box.decodeIfPresent(SearchEngine.self, forKey: .engine) ?? engine
+        // Раньше Google стоял сам собой: такие настройки переходят на свой поиск, а выбранные человеком остаются.
+        if try box.decodeIfPresent(Int.self, forKey: .edition) == nil, engine == .google { engine = .aurora }
         adblock = try box.decodeIfPresent(Bool.self, forKey: .adblock) ?? adblock
         suggestions = try box.decodeIfPresent(Bool.self, forKey: .suggestions) ?? suggestions
         restoreTabs = try box.decodeIfPresent(Bool.self, forKey: .restoreTabs) ?? restoreTabs

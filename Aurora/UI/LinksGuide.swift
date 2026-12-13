@@ -14,7 +14,7 @@ struct LinksGuide: View {
             Section {
                 ForEach(Array(Self.steps.enumerated()), id: \.offset) { index, step in
                     HStack(alignment: .firstTextBaseline, spacing: 14) {
-                        Text(String(index + 1)).font(.headline.monospacedDigit()).foregroundColor(Theme.accent)
+                        Text(String(index + 1)).font(Theme.font(.headline, .semibold).monospacedDigit()).foregroundColor(Theme.accent)
                         Text(step)
                     }
                     .padding(.vertical, 4)

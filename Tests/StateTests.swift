@@ -47,6 +47,14 @@ final class StateTests: XCTestCase {
         XCTAssertTrue(settings.adblock)
     }
 
+    func testOldDefaultEngineMovesToOwnSearch() throws {
+        let old = try JSONDecoder().decode(Settings.self, from: Data(#"{"engine":"google"}"#.utf8))
+        XCTAssertEqual(old.engine, .aurora)
+        var chosen = Settings()
+        chosen.engine = .google
+        XCTAssertEqual(try JSONDecoder().decode(Settings.self, from: JSONEncoder().encode(chosen)).engine, .google)
+    }
+
     @MainActor
     func testClosingTabsAlwaysLeavesOne() {
         let browser = Browser(storage: Storage(folder: folder))

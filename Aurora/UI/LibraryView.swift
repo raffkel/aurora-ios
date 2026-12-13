@@ -90,10 +90,10 @@ struct LibraryView: View {
         VStack(spacing: 8) {
             Image(systemName: section == .bookmarks ? "star" : "clock").font(.system(size: 34)).foregroundColor(Theme.accent).padding(.bottom, 8)
             Text(query.isEmpty ? (section == .bookmarks ? "Закладок пока нет" : "История пуста") : "Ничего не найдено")
-                .font(.headline).foregroundColor(Theme.text)
+                .font(Theme.font(.headline, .semibold)).foregroundColor(Theme.text)
             if query.isEmpty {
                 Text(section == .bookmarks ? "Нажмите на звезду под адресом, чтобы сохранить страницу." : "Здесь появятся открытые сайты.")
-                    .font(.subheadline).foregroundColor(Theme.secondary).multilineTextAlignment(.center)
+                    .font(Theme.font(.subheadline)).foregroundColor(Theme.secondary).multilineTextAlignment(.center)
             }
         }
         .padding(40)

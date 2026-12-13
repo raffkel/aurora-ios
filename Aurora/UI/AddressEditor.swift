@@ -22,7 +22,7 @@ struct AddressEditor: View {
         }
         .background(Theme.background.ignoresSafeArea())
         .onAppear {
-            text = browser.active?.url?.absoluteString ?? ""
+            text = browser.active?.editText ?? ""
             chooseAll = !text.isEmpty
             focused = true
         }
@@ -66,7 +66,7 @@ struct AddressEditor: View {
     }
 
     private var query: String { text.trimmingCharacters(in: .whitespaces) }
-    private var isUntouched: Bool { text == browser.active?.url?.absoluteString }
+    private var isUntouched: Bool { text == browser.active?.editText }
 
     @ViewBuilder private var suggestions: some View {
         if query.isEmpty || isUntouched {
@@ -95,7 +95,7 @@ struct AddressEditor: View {
 
     @ViewBuilder private func links(_ items: [Bookmark], title: String) -> some View {
         if !items.isEmpty {
-            Text(title).font(.footnote.weight(.semibold)).foregroundColor(Theme.tertiary)
+            Text(title).font(Theme.font(.footnote, .semibold)).foregroundColor(Theme.tertiary)
                 .padding(.horizontal, 20).padding(.top, 16).padding(.bottom, 4)
                 .accessibilityAddTraits(.isHeader)
             ForEach(items) { item in
@@ -131,16 +131,14 @@ struct AddressEditor: View {
     private func loadSuggestions() async {
         let query = self.query
         let allowed = browser.settings.suggestions && browser.active?.isPrivate != true
-        guard allowed, !query.isEmpty, !isUntouched, Address.url(from: query) == nil,
-              let url = browser.settings.engine.suggestURL(query)
-        else {
+        guard allowed, !query.isEmpty, !isUntouched, Address.url(from: query) == nil else {
             online = []
             return
         }
         try? await Task.sleep(nanoseconds: Self.pause)
         guard !Task.isCancelled else { return }
         // Без сети подсказок просто не будет: остаются закладки и история.
-        guard let (data, _) = try? await URLSession.shared.data(from: url), !Task.isCancelled else { return }
-        online = Address.parseSuggestions(data)
+        let found = await Search.suggestions(query, engine: browser.settings.engine)
+        if !Task.isCancelled { online = found }
     }
 }

@@ -20,6 +20,7 @@ struct PageView: View {
     @ObservedObject var browser: Browser
     @ObservedObject var tab: Tab
     let search: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var calm
 
     var body: some View {
         ZStack {
@@ -28,9 +29,14 @@ struct PageView: View {
                 NewTabView(browser: browser, isPrivate: tab.isPrivate, search: search)
             } else {
                 if let webView = tab.webView { WebContainer(webView: webView).opacity(tab.problem == nil ? 1 : 0) }
+                if tab.isOpening, tab.problem == nil {
+                    OpeningView(url: tab.url).transition(calm ? .opacity : .opacity.combined(with: .scale(scale: 1.06)))
+                }
                 if let problem = tab.problem { ProblemView(problem: problem, url: tab.url, retry: tab.reload) }
             }
         }
+        .clipped()
+        .animation(.easeOut(duration: 0.35), value: tab.isOpening)
     }
 }
 
@@ -42,9 +48,9 @@ struct ProblemView: View {
     var body: some View {
         VStack(spacing: 10) {
             Wave(size: 72, drawn: 0.72).padding(.bottom, 20)
-            Text(problem.title).font(.title2.weight(.semibold)).foregroundColor(Theme.text)
-            Text(problem.advice).font(.subheadline).foregroundColor(Theme.secondary)
-            Text(Address.host(url)).font(.footnote).foregroundColor(Theme.tertiary).lineLimit(1)
+            Text(problem.title).font(Theme.font(.title2, .semibold)).foregroundColor(Theme.text)
+            Text(problem.advice).font(Theme.font(.subheadline)).foregroundColor(Theme.secondary)
+            Text(Address.host(url)).font(Theme.font(.footnote)).foregroundColor(Theme.tertiary).lineLimit(1)
             Button(action: retry) { PrimaryLabel(title: "Открыть снова") }.buttonStyle(PressStyle()).padding(.top, 18)
         }
         .multilineTextAlignment(.center)

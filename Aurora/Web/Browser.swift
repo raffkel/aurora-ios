@@ -27,6 +27,9 @@ final class Browser: NSObject, ObservableObject {
     @Published var settings: Settings { didSet { settingsChanged(from: oldValue) } }
 
     let blocker = Blocker()
+    let side = SideSearch()
+    /// Страница поиска просит открыть адресную строку.
+    let editRequests = PassthroughSubject<Void, Never>()
     private let storage: Storage
     private var downloads: [ObjectIdentifier: URL] = [:]
     private var historySave: Task<Void, Never>?
@@ -37,6 +40,7 @@ final class Browser: NSObject, ObservableObject {
         bookmarks = storage.load("bookmarks", default: [])
         history = storage.load("history", default: History())
         super.init()
+        side.browser = self
         restore()
         blocker.onReady = { [weak self] in self?.refreshRules() }
         Task { await blocker.start() }
@@ -236,7 +240,7 @@ final class Browser: NSObject, ObservableObject {
     }
 
     func isGuarded(_ url: URL?) -> Bool {
-        settings.adblock && !settings.allowedHosts.contains(Address.host(url))
+        SearchQuery(url) == nil && settings.adblock && !settings.allowedHosts.contains(Address.host(url))
     }
 
     func toggleGuard(_ tab: Tab) {

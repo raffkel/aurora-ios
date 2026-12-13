@@ -26,6 +26,11 @@ for theme in dark light; do
   shoot "library-$theme" 5 -theme "$theme" -screen library
   shoot "settings-$theme" 5 -theme "$theme" -screen settings
   shoot "page-$theme" 20 -theme "$theme" -open https://ru.wikipedia.org/
+  shoot "search-$theme" 12 -theme "$theme" -open "aurora://search?q=%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81"
+  shoot "videos-$theme" 12 -theme "$theme" -open "aurora://search?q=%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81&t=videos"
+  shoot "news-$theme" 12 -theme "$theme" -open "aurora://search?q=%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81&t=news"
+  shoot "side-$theme" 12 -theme "$theme" -screen side
   shoot "tabs-$theme" 15 -theme "$theme" -screen tabs
 done
+shoot opening-dark 2 -theme dark -open https://10.255.255.1/
 shoot problem-dark 10 -theme dark -open https://no-such-site.invalid/
