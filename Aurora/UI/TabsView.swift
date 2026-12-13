@@ -73,8 +73,8 @@ private struct TabCard: View {
         Button(action: open) {
             VStack(spacing: 0) {
                 HStack(spacing: 6) {
-                    if tab.isPrivate { Image(systemName: "eyeglasses").font(.caption).foregroundColor(Theme.accent) }
-                    Text(tab.displayTitle).font(.footnote.weight(.medium)).foregroundColor(Theme.text).lineLimit(1)
+                    if tab.isPrivate { Image(systemName: "eyeglasses").font(Theme.font(.caption)).foregroundColor(Theme.accent) }
+                    Text(tab.displayTitle).font(Theme.font(.footnote, .semibold)).foregroundColor(Theme.text).lineLimit(1)
                     Spacer(minLength: 30)
                 }
                 .padding(.leading, 12)
@@ -106,6 +106,8 @@ private struct TabCard: View {
             .overlay(alignment: .top) {
                 if let image = tab.snapshot, tab.url != nil {
                     Image(uiImage: image).resizable().scaledToFill()
+                } else if tab.search != nil {
+                    Image(systemName: "magnifyingglass").font(.system(size: 34, weight: .medium)).foregroundColor(Theme.accent).frame(height: 190)
                 } else if let url = tab.url {
                     SiteBadge(host: Address.host(url), size: 56).frame(height: 190)
                 } else {

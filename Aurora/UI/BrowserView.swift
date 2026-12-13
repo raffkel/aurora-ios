@@ -21,15 +21,16 @@ struct BrowserView: View {
                 }
                 .ignoresSafeArea(.keyboard)
             }
+            SidePanel(browser: browser, side: browser.side).zIndex(1)
             if showsTabs {
                 TabsView(browser: browser) { withAnimation(Motion.panel) { showsTabs = false } }
                     .transition(.opacity.combined(with: .scale(scale: 0.98)))
-                    .zIndex(1)
+                    .zIndex(2)
             }
             if isEditing {
                 AddressEditor(browser: browser) { withAnimation(Motion.quick) { isEditing = false } }
                     .transition(.opacity)
-                    .zIndex(2)
+                    .zIndex(3)
             }
         }
         .overlay(alignment: .bottom) { ToastView(browser: browser).padding(.bottom, 124).ignoresSafeArea(.keyboard) }
@@ -40,11 +41,14 @@ struct BrowserView: View {
                 case .settings: SettingsView(browser: browser, blocker: browser.blocker)
                 }
             }
+            .environment(\.font, Theme.font(Theme.font(.body)))
             .preferredColorScheme(scheme)
         }
+        .environment(\.font, Theme.font(Theme.font(.body)))
         .preferredColorScheme(scheme)
         .onAppear(perform: openDemoScreen)
         .onOpenURL(perform: receive)
+        .onReceive(browser.editRequests) { startEditing() }
     }
 
     private func receive(_ link: URL) {
@@ -52,6 +56,7 @@ struct BrowserView: View {
         isEditing = false
         showsTabs = false
         panel = nil
+        browser.side.isOpen = false
         browser.openIncoming(url)
     }
 
@@ -81,6 +86,9 @@ struct BrowserView: View {
         switch launch.string(forKey: "screen") {
         case "tabs": DispatchQueue.main.asyncAfter(deadline: .now() + 6) { openTabs() }
         case "edit": startEditing()
+        case "side":
+            browser.side.isOpen = true
+            browser.side.search("космос")
         case "library": panel = .library
         case "settings": panel = .settings
         default: break
@@ -96,13 +104,13 @@ struct ToastView: View {
         ZStack {
             if let toast = browser.toast {
                 HStack(spacing: 14) {
-                    Text(toast.text).font(.subheadline).foregroundColor(Theme.text).lineLimit(2)
+                    Text(toast.text).font(Theme.font(.subheadline)).foregroundColor(Theme.text).lineLimit(2)
                     if let undo = toast.undo {
                         Button("Вернуть") {
                             undo()
                             browser.hideToast()
                         }
-                        .font(.subheadline.weight(.semibold)).foregroundColor(Theme.accent).frame(minHeight: 44)
+                        .font(Theme.font(.subheadline, .semibold)).foregroundColor(Theme.accent).frame(minHeight: 44)
                     }
                 }
                 .padding(.horizontal, 20)

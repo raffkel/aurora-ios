@@ -29,15 +29,15 @@ struct BottomBar: View {
         HStack(spacing: 0) {
             guardButton
             Button(action: edit) {
-                Text(tab.url.map { Address.host($0) }.flatMap { $0.isEmpty ? nil : $0 } ?? "Поиск или адрес сайта")
-                    .font(.body.weight(tab.url == nil ? .regular : .medium))
+                Text(caption ?? "Поиск или адрес сайта")
+                    .font(Theme.font(.body, tab.url == nil ? .regular : .semibold))
                     .foregroundColor(tab.url == nil ? Theme.secondary : Theme.text)
                     .lineLimit(1)
                     .frame(maxWidth: .infinity, minHeight: 46)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(tab.url.map { "Адрес: " + Address.host($0) } ?? "Поиск или адрес сайта")
+            .accessibilityLabel(caption.map { (tab.search == nil ? "Адрес: " : "Запрос: ") + $0 } ?? "Поиск или адрес сайта")
             reloadButton
         }
         .background(Theme.fill, in: Capsule())
@@ -48,6 +48,12 @@ struct BottomBar: View {
         .simultaneousGesture(DragGesture(minimumDistance: 20).onChanged(dragged).onEnded(dropped))
         .accessibilityAction(named: "Следующая вкладка") { browser.step(1) }
         .accessibilityAction(named: "Предыдущая вкладка") { browser.step(-1) }
+    }
+
+    private var caption: String? {
+        if let search = tab.search { return search.text }
+        let host = Address.host(tab.url)
+        return host.isEmpty ? nil : host
     }
 
     private func dragged(_ value: DragGesture.Value) {
@@ -73,7 +79,7 @@ struct BottomBar: View {
     }
 
     @ViewBuilder private var guardButton: some View {
-        if let url = tab.url, !Address.host(url).isEmpty {
+        if let url = tab.url, tab.search == nil, !Address.host(url).isEmpty {
             let guarded = browser.isGuarded(url)
             Menu {
                 Section(url.scheme == "https" ? "Соединение защищено" : "Соединение не защищено: не вводите здесь пароли") {
@@ -115,10 +121,11 @@ struct BottomBar: View {
 
     private var buttons: some View {
         HStack(spacing: 0) {
+            button("magnifyingglass", "Поиск сбоку", enabled: true) { browser.side.isOpen = true }
             button("chevron.left", "Назад", enabled: tab.canGoBack || tab.hidesPage, action: tab.goBack)
             button("chevron.right", "Вперёд", enabled: tab.canGoForward, action: tab.goForward)
             button(browser.isBookmarked(tab.url) ? "star.fill" : "star", browser.isBookmarked(tab.url) ? "Убрать из закладок" : "В закладки",
-                   enabled: tab.url != nil, tint: browser.isBookmarked(tab.url) ? Theme.accent : Theme.text, action: toggleStar)
+                   enabled: tab.url != nil && tab.search == nil, tint: browser.isBookmarked(tab.url) ? Theme.accent : Theme.text, action: toggleStar)
                 .overlay(Burst(trigger: bursts))
             tabsButton
             mainMenu
@@ -168,7 +175,7 @@ struct BottomBar: View {
                     Button { browser.reopenClosed() } label: { Label("Открыть закрытую", systemImage: "arrow.uturn.backward") }
                 }
             }
-            if let url = tab.url {
+            if let url = tab.url, tab.search == nil {
                 Section {
                     ShareLink(item: url) { Label("Поделиться", systemImage: "square.and.arrow.up") }
                     Button {

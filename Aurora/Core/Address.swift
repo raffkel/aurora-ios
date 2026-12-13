@@ -1,11 +1,12 @@
 import Foundation
 
 enum SearchEngine: String, Codable, CaseIterable, Identifiable {
-    case google, duckduckgo, yandex, bing
+    case aurora, google, duckduckgo, yandex, bing
     var id: String { rawValue }
 
     var title: String {
         switch self {
+        case .aurora: return "Aurora"
         case .google: return "Google"
         case .duckduckgo: return "DuckDuckGo"
         case .yandex: return "Яндекс"
@@ -15,6 +16,7 @@ enum SearchEngine: String, Codable, CaseIterable, Identifiable {
 
     func searchURL(_ query: String) -> URL? {
         switch self {
+        case .aurora: return SearchQuery(text: query).url
         case .google: return Self.url("https://www.google.com/search", "q", query)
         case .duckduckgo: return Self.url("https://duckduckgo.com/", "q", query)
         case .yandex: return Self.url("https://yandex.ru/search/", "text", query)
@@ -22,17 +24,17 @@ enum SearchEngine: String, Codable, CaseIterable, Identifiable {
         }
     }
 
-    /// Все четыре сервиса отвечают одинаково: `[запрос, [подсказки]]`.
+    /// Все сервисы отвечают одинаково: `[запрос, [подсказки]]`.
     func suggestURL(_ query: String) -> URL? {
         switch self {
         case .google: return Self.url("https://suggestqueries.google.com/complete/search?client=firefox&ie=utf-8&oe=utf-8", "q", query)
-        case .duckduckgo: return Self.url("https://duckduckgo.com/ac/?type=list", "q", query)
+        case .aurora, .duckduckgo: return Self.url("https://duckduckgo.com/ac/?type=list", "q", query)
         case .yandex: return Self.url("https://suggest.yandex.ru/suggest-ff.cgi", "part", query)
         case .bing: return Self.url("https://api.bing.com/osjson.aspx", "query", query)
         }
     }
 
-    private static func url(_ base: String, _ name: String, _ query: String) -> URL? {
+    static func url(_ base: String, _ name: String, _ query: String) -> URL? {
         // URLQueryItem не трогает «+», и сервер прочёл бы его как пробел.
         let safe = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789")
         guard let value = query.addingPercentEncoding(withAllowedCharacters: safe) else { return nil }

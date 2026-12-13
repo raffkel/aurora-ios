@@ -14,6 +14,8 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     @Published var title = ""
     @Published var progress = 0.0
     @Published var isLoading = false
+    /// Сайт ещё ничего не прислал: вместо него заставка.
+    @Published private(set) var isOpening = false
     @Published var canGoBack = false
     @Published var canGoForward = false
     @Published var problem: PageProblem?
@@ -30,8 +32,15 @@ final class Tab: NSObject, ObservableObject, Identifiable {
 
     var displayTitle: String {
         guard let url else { return "Новая вкладка" }
+        if let search { return search.text }
         return title.isEmpty ? Address.host(url) : title
     }
+
+    /// Запрос, если открыта страница поиска Aurora.
+    var search: SearchQuery? { SearchQuery(url) }
+
+    /// Что стоит в адресной строке, когда её открывают.
+    var editText: String { search?.text ?? url?.absoluteString ?? "" }
 
     // MARK: Переходы
 
@@ -39,12 +48,14 @@ final class Tab: NSObject, ObservableObject, Identifiable {
         problem = nil
         url = target
         title = ""
+        isOpening = SearchQuery(target) == nil
         ensureWebView().load(URLRequest(url: target))
     }
 
     /// Загружает страницу, которая была сохранена или выгружена.
     func wake() {
         guard webView == nil, let url else { return }
+        isOpening = search == nil
         ensureWebView().load(URLRequest(url: url))
     }
 
@@ -89,6 +100,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
         webView?.removeFromSuperview()
         webView = nil
         isLoading = false
+        isOpening = false
         canGoBack = false
         canGoForward = false
     }
@@ -117,6 +129,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
         configuration.allowsInlineMediaPlayback = true
         configuration.allowsPictureInPictureMediaPlayback = true
         configuration.websiteDataStore = isPrivate ? Browser.privateData : .default()
+        configuration.setURLSchemeHandler(SearchHandler.shared, forURLScheme: SearchQuery.scheme)
         return makeWebView(configuration)
     }
 
@@ -176,6 +189,11 @@ extension Tab: WKNavigationDelegate {
         guard let target = action.request.url else { return .cancel }
         if action.shouldPerformDownload { return .download }
         let scheme = target.scheme?.lowercased() ?? ""
+        if scheme == SearchQuery.scheme {
+            // Строка запроса на странице поиска открывает адресную строку программы.
+            if target.absoluteString == SearchPage.editURL, SearchQuery(webView.url) != nil { browser?.editRequests.send() }
+            return SearchQuery(target) != nil && action.targetFrame?.isMainFrame == true ? .allow : .cancel
+        }
         guard Self.pageSchemes.contains(scheme) else {
             // Звонок, почта или чужая программа — только если человек сам нажал на ссылку.
             if action.navigationType == .linkActivated { _ = await UIApplication.shared.open(target) }
@@ -199,6 +217,7 @@ extension Tab: WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
         problem = nil
+        isOpening = false
         if let committed = webView.url, committed.scheme != "about" { url = committed }
     }
 
@@ -215,6 +234,8 @@ extension Tab: WKNavigationDelegate {
     }
 
     private func fail(_ error: Error) {
+        // Отменённый переход не убирает заставку, если следом уже начался другой.
+        if webView?.isLoading != true { isOpening = false }
         guard let found = PageProblem(error) else { return }
         let failed = (error as NSError).userInfo[NSURLErrorFailingURLErrorKey] as? URL
         problem = found
