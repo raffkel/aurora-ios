@@ -1,0 +1,284 @@
+import Combine
+import UIKit
+import WebKit
+
+/// Одна вкладка. Движок создаётся, только когда вкладку открывают, и его можно выгрузить.
+@MainActor
+final class Tab: NSObject, ObservableObject, Identifiable {
+    let id = UUID()
+    let isPrivate: Bool
+    weak var browser: Browser?
+
+    /// `nil` — новая вкладка с сиянием.
+    @Published var url: URL?
+    @Published var title = ""
+    @Published var progress = 0.0
+    @Published var isLoading = false
+    @Published var canGoBack = false
+    @Published var canGoForward = false
+    @Published var problem: PageProblem?
+    @Published var snapshot: UIImage?
+    @Published private(set) var webView: WKWebView?
+
+    private var watchers: Set<AnyCancellable> = []
+
+    init(url: URL? = nil, title: String = "", isPrivate: Bool = false) {
+        self.url = url
+        self.title = title
+        self.isPrivate = isPrivate
+    }
+
+    var displayTitle: String {
+        guard let url else { return "Новая вкладка" }
+        return title.isEmpty ? Address.host(url) : title
+    }
+
+    // MARK: Переходы
+
+    func open(_ target: URL) {
+        problem = nil
+        url = target
+        title = ""
+        ensureWebView().load(URLRequest(url: target))
+    }
+
+    /// Загружает страницу, которая была сохранена или выгружена.
+    func wake() {
+        guard webView == nil, let url else { return }
+        ensureWebView().load(URLRequest(url: url))
+    }
+
+    func reload() {
+        guard let url else { return }
+        // После ошибки у движка нет страницы, которую можно обновить.
+        if problem != nil || webView?.url == nil { open(url) } else { webView?.reload() }
+    }
+
+    /// За страницей ошибки ждёт прежний сайт: движок с него и не уходил.
+    var hidesPage: Bool { problem != nil && webView?.url != nil }
+
+    func goBack() {
+        if hidesPage {
+            url = webView?.url
+            title = webView?.title ?? ""
+            problem = nil
+        } else {
+            webView?.goBack()
+        }
+    }
+
+    func goForward() {
+        problem = nil
+        webView?.goForward()
+    }
+
+    func unload() {
+        guard webView != nil, !isLoading else { return }
+        drop()
+    }
+
+    func close() {
+        webView?.stopLoading()
+        drop()
+    }
+
+    private func drop() {
+        watchers = []
+        webView?.navigationDelegate = nil
+        webView?.uiDelegate = nil
+        webView?.removeFromSuperview()
+        webView = nil
+        isLoading = false
+        canGoBack = false
+        canGoForward = false
+    }
+
+    func takeSnapshot() {
+        guard let webView, url != nil, problem == nil, webView.bounds.width > 0 else { return }
+        let settings = WKSnapshotConfiguration()
+        settings.snapshotWidth = 360
+        webView.takeSnapshot(with: settings) { [weak self] image, _ in
+            if let image { self?.snapshot = image }
+        }
+    }
+
+    // MARK: Движок
+
+    /// Окну, которое открыла страница, нужны настройки от самой страницы.
+    func adopt(_ configuration: WKWebViewConfiguration) -> WKWebView {
+        // Иначе правила блокировки были бы общими с вкладкой, которая открыла окно.
+        configuration.userContentController = WKUserContentController()
+        return makeWebView(configuration)
+    }
+
+    private func ensureWebView() -> WKWebView {
+        if let webView { return webView }
+        let configuration = WKWebViewConfiguration()
+        configuration.allowsInlineMediaPlayback = true
+        configuration.allowsPictureInPictureMediaPlayback = true
+        configuration.websiteDataStore = isPrivate ? Browser.privateData : .default()
+        return makeWebView(configuration)
+    }
+
+    private func makeWebView(_ configuration: WKWebViewConfiguration) -> WKWebView {
+        let view = WKWebView(frame: .zero, configuration: configuration)
+        view.navigationDelegate = self
+        view.uiDelegate = self
+        view.allowsBackForwardNavigationGestures = true
+        view.backgroundColor = .clear
+        view.isOpaque = false
+        let refresh = UIRefreshControl()
+        refresh.addTarget(self, action: #selector(pulled(_:)), for: .valueChanged)
+        view.scrollView.refreshControl = refresh
+        watch(view)
+        webView = view
+        applyRules(for: url)
+        return view
+    }
+
+    @objc private func pulled(_ control: UIRefreshControl) {
+        reload()
+        control.endRefreshing()
+    }
+
+    private func watch(_ view: WKWebView) {
+        view.publisher(for: \.title).sink { [weak self] title in
+            guard let self, let title, !title.isEmpty else { return }
+            self.title = title
+            self.browser?.titleChanged(self)
+        }.store(in: &watchers)
+        view.publisher(for: \.url).sink { [weak self] url in
+            guard let self, let url, self.problem == nil, url.scheme != "about" else { return }
+            self.url = url
+        }.store(in: &watchers)
+        view.publisher(for: \.estimatedProgress).sink { [weak self] in self?.progress = $0 }.store(in: &watchers)
+        view.publisher(for: \.isLoading).sink { [weak self] in self?.isLoading = $0 }.store(in: &watchers)
+        view.publisher(for: \.canGoBack).sink { [weak self] in self?.canGoBack = $0 }.store(in: &watchers)
+        view.publisher(for: \.canGoForward).sink { [weak self] in self?.canGoForward = $0 }.store(in: &watchers)
+    }
+
+    /// Правила блокировки включаются и выключаются для каждого сайта отдельно.
+    func applyRules(for target: URL?) {
+        guard let webView, let browser else { return }
+        let controller = webView.configuration.userContentController
+        controller.removeAllContentRuleLists()
+        guard browser.isGuarded(target) else { return }
+        for rules in browser.blocker.rules { controller.add(rules) }
+    }
+}
+
+// MARK: - Навигация
+
+extension Tab: WKNavigationDelegate {
+    private static let pageSchemes: Set<String> = ["http", "https", "about", "data", "blob"]
+
+    func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
+        guard let target = action.request.url else { return .cancel }
+        if action.shouldPerformDownload { return .download }
+        let scheme = target.scheme?.lowercased() ?? ""
+        guard Self.pageSchemes.contains(scheme) else {
+            // Звонок, почта или чужая программа — только если человек сам нажал на ссылку.
+            if action.navigationType == .linkActivated { _ = await UIApplication.shared.open(target) }
+            return .cancel
+        }
+        if action.targetFrame?.isMainFrame == true { applyRules(for: target) }
+        return .allow
+    }
+
+    func webView(_ webView: WKWebView, decidePolicyFor response: WKNavigationResponse) async -> WKNavigationResponsePolicy {
+        response.canShowMIMEType ? .allow : .download
+    }
+
+    func webView(_ webView: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) {
+        download.delegate = browser
+    }
+
+    func webView(_ webView: WKWebView, navigationResponse: WKNavigationResponse, didBecome download: WKDownload) {
+        download.delegate = browser
+    }
+
+    func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+        problem = nil
+        if let committed = webView.url, committed.scheme != "about" { url = committed }
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        browser?.visited(self)
+    }
+
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        fail(error)
+    }
+
+    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        fail(error)
+    }
+
+    private func fail(_ error: Error) {
+        guard let found = PageProblem(error) else { return }
+        let failed = (error as NSError).userInfo[NSURLErrorFailingURLErrorKey] as? URL
+        problem = found
+        if let failed { url = failed }
+    }
+
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        // Системе не хватило памяти. Открытую страницу возвращаем сразу, остальные — когда понадобятся.
+        if browser?.activeID == id { webView.reload() } else { drop() }
+    }
+}
+
+// MARK: - Окна и вопросы страниц
+
+extension Tab: WKUIDelegate {
+    func webView(
+        _ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+        for action: WKNavigationAction, windowFeatures: WKWindowFeatures
+    ) -> WKWebView? {
+        browser?.openPopup(from: self, configuration: configuration, url: action.request.url)
+    }
+
+    func webViewDidClose(_ webView: WKWebView) {
+        browser?.close(self)
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo) async {
+        _ = await ask(message, frame: frame, cancel: false)
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo) async -> Bool {
+        await ask(message, frame: frame, cancel: true) != nil
+    }
+
+    func webView(
+        _ webView: WKWebView, runJavaScriptTextInputPanelWithPrompt prompt: String, defaultText: String?, initiatedByFrame frame: WKFrameInfo
+    ) async -> String? {
+        await ask(prompt, frame: frame, cancel: true, field: defaultText ?? "")
+    }
+
+    /// Ответ человека; `nil` — отказ. Страница обязана получить ответ, даже если окно показать негде.
+    private func ask(_ message: String, frame: WKFrameInfo, cancel: Bool, field: String? = nil) async -> String? {
+        guard browser?.activeID == id, let presenter = UIApplication.shared.topController else { return nil }
+        return await withCheckedContinuation { continuation in
+            let host = frame.securityOrigin.host
+            let alert = UIAlertController(title: host.isEmpty ? "Сообщение страницы" : host, message: message, preferredStyle: .alert)
+            if let field { alert.addTextField { $0.text = field } }
+            if cancel {
+                alert.addAction(UIAlertAction(title: "Отмена", style: .cancel) { _ in continuation.resume(returning: nil) })
+            }
+            alert.addAction(UIAlertAction(title: "ОК", style: .default) { [weak alert] _ in
+                continuation.resume(returning: alert?.textFields?.first?.text ?? "")
+            })
+            presenter.present(alert, animated: true)
+        }
+    }
+}
+
+extension UIApplication {
+    /// Экран, поверх которого сейчас можно показать окно.
+    var topController: UIViewController? {
+        let scene = connectedScenes.compactMap { $0 as? UIWindowScene }.first { $0.activationState == .foregroundActive }
+        var top = scene?.keyWindow?.rootViewController
+        while let next = top?.presentedViewController, !next.isBeingDismissed { top = next }
+        return top is UIAlertController ? nil : top
+    }
+}
