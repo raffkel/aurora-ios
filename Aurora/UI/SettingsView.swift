@@ -22,6 +22,9 @@ struct SettingsView: View {
                 Section("Вкладки") { Toggle("Восстанавливать при запуске", isOn: $browser.settings.restoreTabs) }
                 adblock
                 Section {
+                    NavigationLink("Открывать в Aurora") { LinksGuide() }
+                } header: { Text("Ссылки из других программ") }
+                Section {
                     Button("Удалить данные просмотра…", role: .destructive) { asksToClear = true }
                 } footer: { Text("Aurora для iPhone, версия \(Self.version)") }
             }

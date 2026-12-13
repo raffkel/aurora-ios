@@ -44,6 +44,15 @@ struct BrowserView: View {
         }
         .preferredColorScheme(scheme)
         .onAppear(perform: openDemoScreen)
+        .onOpenURL(perform: receive)
+    }
+
+    private func receive(_ link: URL) {
+        guard let url = Address.incoming(link) else { return }
+        isEditing = false
+        showsTabs = false
+        panel = nil
+        browser.openIncoming(url)
     }
 
     private var scheme: ColorScheme? {

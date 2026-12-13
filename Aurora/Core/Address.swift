@@ -81,6 +81,16 @@ enum Address {
         return parts.count == 4 && parts.allSatisfy { Int($0).map { (0...255).contains($0) } == true }
     }
 
+    /// Адрес из ссылки `aurora://open?url=…`. Позвать Aurora может любая программа и любой сайт, поэтому годятся только обычные страницы.
+    static func incoming(_ link: URL) -> URL? {
+        guard link.scheme?.lowercased() == "aurora", link.host?.lowercased() == "open",
+              let items = URLComponents(url: link, resolvingAgainstBaseURL: false)?.queryItems,
+              let text = items.first(where: { $0.name == "url" })?.value,
+              let url = URL(string: text), ["http", "https"].contains(url.scheme?.lowercased()), url.host?.isEmpty == false
+        else { return nil }
+        return url
+    }
+
     /// Имя узла без www — так сайт узнают люди.
     static func host(_ url: URL?) -> String {
         guard let host = url?.host?.lowercased() else { return "" }

@@ -46,6 +46,18 @@ jobs:
       - name: Снимки экранов
         run: bash tools/screens.sh "$SIMULATOR"
 
+      - name: Передача ссылок из Safari
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          set -o pipefail
+          mkdir -p screens/link
+          (n=100; while sleep 4; do n=$((n+1)); xcrun simctl io "$SIMULATOR" screenshot "screens/link/$n.png" >/dev/null 2>&1; done) &
+          camera=$!
+          trap 'kill $camera' EXIT
+          xcodebuild test -project Aurora.xcodeproj -scheme LinkFlow -destination "id=$SIMULATOR" \
+            -derivedDataPath build-link CODE_SIGN_IDENTITY=- 2>&1 | tee link.log | grep -E "error:|Test Case|\*\*"
+
       - name: Собрать программу для айфона
         run: |
           set -o pipefail
@@ -74,7 +86,9 @@ jobs:
         if: always()
         run: |
           mkdir -p out
-          cp -R test.log release.log screens Aurora.ipa out/ 2>/dev/null || true
+          for item in test.log link.log release.log screens Aurora.ipa; do
+            if [ -e "$item" ]; then cp -R "$item" out/; fi
+          done
           echo "$GITHUB_SHA ${{ job.status }}" > out/status.txt
           cd out
           git init -q -b ci-output

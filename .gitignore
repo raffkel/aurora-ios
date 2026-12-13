@@ -1,5 +1,6 @@
 *.xcodeproj
 Aurora/Resources/Info.plist
+Link/Info.plist
 build/
 DerivedData/
 .DS_Store
