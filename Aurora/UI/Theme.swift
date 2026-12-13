@@ -98,6 +98,9 @@ struct Wave: View {
 struct SiteBadge: View {
     let host: String
     var size: CGFloat = 44
+    /// У плиток буква и цвет свои: соседние не должны совпадать.
+    var letter: String?
+    var tint: Int?
 
     private static let palette: [(UInt32, UInt32)] = [
         (0xFF8DC0, 0xC93A70), (0xF0A04A, 0xB5600B), (0x8A7BFF, 0x5B45F2), (0x3FAEEA, 0x0F6FB0), (0x35BD96, 0x0E7A63), (0x6F7690, 0x3C4152),
@@ -105,12 +108,12 @@ struct SiteBadge: View {
 
     private var colors: [Color] {
         let sum = host.unicodeScalars.reduce(0) { ($0 &* 31 &+ Int($1.value)) & 0xFFFF }
-        let pair = Self.palette[sum % Self.palette.count]
+        let pair = Self.palette[(tint ?? sum) % Self.palette.count]
         return [Color(UIColor(hex: pair.0)), Color(UIColor(hex: pair.1))]
     }
 
     var body: some View {
-        Text(host.prefix(1).uppercased())
+        Text((letter ?? String(host.prefix(1))).uppercased())
             .font(.system(size: size * 0.42, weight: .semibold, design: .rounded))
             .foregroundColor(.white)
             .shadow(color: .black.opacity(0.3), radius: 1, y: 1)

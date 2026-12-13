@@ -4,7 +4,11 @@ set -euo pipefail
 phone="$1"
 app=app.aurora.browser
 mkdir -p screens
-xcrun simctl install "$phone" build/Build/Products/Debug-iphonesimulator/Aurora.app
+
+fresh() { # чистая установка: без вкладок и истории прошлой темы
+  xcrun simctl uninstall "$phone" "$app" || true
+  xcrun simctl install "$phone" build/Build/Products/Debug-iphonesimulator/Aurora.app
+}
 
 shoot() { # имя, пауза, параметры запуска
   local name="$1" pause="$2"
@@ -16,6 +20,7 @@ shoot() { # имя, пауза, параметры запуска
 }
 
 for theme in dark light; do
+  fresh
   shoot "home-$theme" 8 -theme "$theme"
   shoot "edit-$theme" 5 -theme "$theme" -screen edit
   shoot "library-$theme" 5 -theme "$theme" -screen library

@@ -91,10 +91,10 @@ struct NewTabView: View {
 
     private var tiles: some View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
-            ForEach(Self.tiles) { tile in
+            ForEach(Array(Self.tiles.enumerated()), id: \.element.id) { index, tile in
                 Button { browser.open(tile.url) } label: {
                     VStack(spacing: 8) {
-                        SiteBadge(host: Address.host(tile.url))
+                        SiteBadge(host: Address.host(tile.url), letter: String(tile.title.prefix(1)), tint: index)
                         Text(tile.title).font(.caption).lineLimit(1).foregroundColor(Theme.secondary)
                     }
                     .frame(maxWidth: .infinity, minHeight: 92)
