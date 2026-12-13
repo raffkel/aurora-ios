@@ -128,7 +128,7 @@ struct SidePanel: View {
                 .background(Theme.accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
                 .padding(.bottom, 12)
             Text("Ищите, не уходя с сайта").font(Theme.font(.headline, .semibold)).foregroundColor(Theme.text)
-            Text("Выдача останется здесь, даже когда вы откроете ссылку.").font(Theme.font(Theme.font(.subheadline))).foregroundColor(Theme.secondary)
+            Text("Выдача останется здесь, даже когда вы откроете ссылку.").font(Theme.font(.subheadline)).foregroundColor(Theme.secondary)
         }
         .multilineTextAlignment(.center)
         .padding(.horizontal, 32)
