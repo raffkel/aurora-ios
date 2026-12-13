@@ -85,6 +85,7 @@ struct BrowserView: View {
         if let url = launch.string(forKey: "open").flatMap({ URL(string: $0) }) { browser.newTab(url) }
         switch launch.string(forKey: "screen") {
         case "tabs": DispatchQueue.main.asyncAfter(deadline: .now() + 6) { openTabs() }
+        case "new": browser.newTab()
         case "edit": startEditing()
         case "side":
             browser.side.isOpen = true

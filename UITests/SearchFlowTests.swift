@@ -6,7 +6,7 @@ final class SearchFlowTests: XCTestCase {
 
     override func setUp() {
         continueAfterFailure = false
-        app.launchArguments = ["-theme", "dark"]
+        app.launchArguments = ["-theme", "dark", "-screen", "new"]
         app.launch()
     }
 

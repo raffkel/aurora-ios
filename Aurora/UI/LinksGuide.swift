@@ -22,8 +22,9 @@ struct LinksGuide: View {
                 }
             } footer: {
                 Text("В iOS 17 и старше раздел Safari лежит сразу в «Настройках». Выключить передачу ссылок можно там же или в самом Safari: меню страницы → «Открывать в Aurora».")
+                    .font(Theme.font(.footnote))
             }
-            Section("Telegram") {
+            Section(header: Text("Telegram").font(Theme.font(.footnote))) {
                 Text("Telegram открывает ссылки внутри себя. Чтобы они попадали в Aurora, выберите Safari в его настройках: «Данные и память» → «Открывать ссылки в».")
             }
         }
