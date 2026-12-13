@@ -55,7 +55,7 @@ struct FilterConverter {
     func rules() -> [Rule] {
         let hiding = hidingRules()
         let room = max(Self.limit - hiding.count - exceptions.count, 0)
-        return hiding + blocks.prefix(room) + exceptions
+        return hiding + Array(blocks.prefix(room)) + exceptions
     }
 
     func json() throws -> String {
