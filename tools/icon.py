@@ -5,6 +5,8 @@ from PIL import Image, ImageDraw
 
 SIZE, SCALE = 1024, 2
 TARGET = Path(__file__).parent.parent / "Aurora/Resources/Assets.xcassets/AppIcon.appiconset/icon.png"
+LINK_FOLDER = Path(__file__).parent.parent / "Link/Web"
+LINK_SIZES = (48, 96, 128, 256)
 # Узлы верхнего и нижнего края каждой ленты в сетке 256×256.
 RIBBONS = [
     ("#9B78F8", "#7C6BFF", 255, [(-10, 235), (30, 175), (70, 106), (150, 104), (205, 55), (266, -25)], [(-10, 262), (30, 232), (70, 150), (150, 152), (205, 135), (266, 70)]),
@@ -48,6 +50,8 @@ def main():
         ImageDraw.Draw(mask).polygon([(x * side / 256, y * side / 256) for x, y in outline], fill=alpha)
         icon.paste(gradient(side, rgb(left), rgb(right), vertical=False), mask=mask)
     icon.resize((SIZE, SIZE), Image.LANCZOS).save(TARGET, optimize=True)
+    for size in LINK_SIZES:
+        icon.resize((size, size), Image.LANCZOS).save(LINK_FOLDER / f"icon-{size}.png", optimize=True)
 
 
 if __name__ == "__main__":

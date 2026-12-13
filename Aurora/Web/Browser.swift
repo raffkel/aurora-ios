@@ -121,6 +121,11 @@ final class Browser: NSObject, ObservableObject {
 
     func open(_ url: URL) { (active ?? newTab()).open(url) }
 
+    /// Страница из другой программы: занимает пустую вкладку или открывается в новой, но никогда в приватной.
+    func openIncoming(_ url: URL) {
+        if let active, active.url == nil, !active.isPrivate { active.open(url) } else { newTab(url) }
+    }
+
     /// Системе не хватает памяти: оставляем только открытую страницу.
     func freeMemory() {
         for tab in tabs where tab.id != activeID { tab.unload() }

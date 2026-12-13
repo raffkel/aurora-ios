@@ -73,6 +73,17 @@ final class StateTests: XCTestCase {
     }
 
     @MainActor
+    func testIncomingPagesAvoidPrivateTabs() {
+        let browser = Browser(storage: Storage(folder: folder))
+        browser.openIncoming(url("https://a.com"))
+        XCTAssertEqual(browser.tabs.count, 1)
+        browser.newTab(isPrivate: true)
+        browser.openIncoming(url("https://b.com"))
+        XCTAssertEqual(browser.tabs.count, 3)
+        XCTAssertEqual(browser.active?.isPrivate, false)
+    }
+
+    @MainActor
     func testBookmarkCanBeRestored() {
         let browser = Browser(storage: Storage(folder: folder))
         let tab = browser.newTab(url("https://a.com"))

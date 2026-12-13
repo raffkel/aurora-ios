@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Открывать в Aurora",
+  "description": "Передаёт браузеру Aurora страницы, которые открылись по ссылке из другой программы.",
+  "version": "1.0",
+  "icons": { "48": "icon-48.png", "96": "icon-96.png", "128": "icon-128.png", "256": "icon-256.png" },
+  "permissions": ["storage", "activeTab"],
+  "action": { "default_popup": "popup.html", "default_icon": { "48": "icon-48.png", "96": "icon-96.png" } },
+  "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "run_at": "document_start" }]
+}

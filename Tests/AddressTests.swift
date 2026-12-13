@@ -34,6 +34,15 @@ final class AddressTests: XCTestCase {
         XCTAssertEqual(Address.pretty(try XCTUnwrap(URL(string: "https://www.example.com/a/"))), "example.com/a")
     }
 
+    func testIncomingLinksOpenOnlyPages() throws {
+        func incoming(_ text: String) throws -> String? { Address.incoming(try XCTUnwrap(URL(string: text)))?.absoluteString }
+        XCTAssertEqual(try incoming("aurora://open?url=https%3A%2F%2Fa.com%2F%3Fq%3D1%262%23top"), "https://a.com/?q=1&2#top")
+        XCTAssertEqual(try incoming("aurora://open?url=https%3A%2F%2Fa.com%2F%3Fq%3D%25D0%25BA%252B"), "https://a.com/?q=%D0%BA%2B")
+        for text in ["aurora://open?url=javascript%3Aalert(1)", "aurora://open?url=file%3A%2F%2F%2Fetc", "aurora://open", "aurora://other?url=https%3A%2F%2Fa.com", "https://a.com"] {
+            XCTAssertNil(try incoming(text), text)
+        }
+    }
+
     func testSuggestionsIgnoreBrokenReplies() {
         XCTAssertEqual(Address.parseSuggestions(Data(#"["ко",["кот","кофе"],[],{}]"#.utf8)), ["кот", "кофе"])
         XCTAssertEqual(Address.parseSuggestions(Data("<html>".utf8)), [])

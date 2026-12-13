@@ -15,6 +15,8 @@ targets:
     type: application
     platform: iOS
     sources: [Aurora]
+    dependencies:
+      - target: AuroraLink
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.aurora.browser
@@ -26,6 +28,10 @@ targets:
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleDevelopmentRegion: ru
+        # Ссылки aurora://open?url=… присылает расширение для Safari.
+        CFBundleURLTypes:
+          - CFBundleURLName: app.aurora.browser
+            CFBundleURLSchemes: [aurora]
         UILaunchScreen:
           UIColorName: Launch
         UISupportedInterfaceOrientations:
@@ -42,6 +48,35 @@ targets:
         NSMicrophoneUsageDescription: "Микрофон запросил сайт, который вы открыли."
         NSLocationWhenInUseUsageDescription: "Местоположение запросил сайт, который вы открыли."
         NSPhotoLibraryAddUsageDescription: "Нужно, чтобы сохранять картинки с сайтов в «Фото»."
+  AuroraLink:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Link
+        excludes: [Web]
+      - path: Link/Web
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.aurora.browser.link
+    info:
+      path: Link/Info.plist
+      properties:
+        CFBundleDisplayName: Открывать в Aurora
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: "$(PRODUCT_MODULE_NAME).LinkHandler"
+  AuroraUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: Aurora
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
   AuroraTests:
     type: bundle.unit-test
     platform: iOS
@@ -59,3 +94,11 @@ schemes:
         AuroraTests: [test]
     test:
       targets: [AuroraTests]
+  # Отдельно: идёт через настоящие «Настройки» и Safari, поэтому долго и зависит от версии iOS.
+  LinkFlow:
+    build:
+      targets:
+        Aurora: all
+        AuroraUITests: [test]
+    test:
+      targets: [AuroraUITests]
