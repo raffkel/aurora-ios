@@ -2,10 +2,12 @@ name: build
 
 on:
   push:
+    branches: [main]
   workflow_dispatch:
 
+# Запись нужна только последнему шагу: он обновляет ветку ci-output.
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: ${{ github.ref }}
@@ -39,15 +41,16 @@ jobs:
         run: |
           set -o pipefail
           xcodebuild test -project Aurora.xcodeproj -scheme Aurora -destination "id=$SIMULATOR" \
-            -derivedDataPath build CODE_SIGNING_ALLOWED=NO | tee test.log | grep -E "error:|warning: |Test Case|\*\*|^(easy|ru)" 
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | tee test.log | grep -E "error:|warning: |Test Case|\*\*|^(easy|ru)"
 
       - name: Снимки экранов
         run: bash tools/screens.sh "$SIMULATOR"
 
       - name: Собрать программу для айфона
         run: |
+          set -o pipefail
           xcodebuild build -project Aurora.xcodeproj -scheme Aurora -configuration Release \
-            -destination "generic/platform=iOS" -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet
+            -destination "generic/platform=iOS" -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet 2>&1 | tee release.log
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/Aurora.app Payload/
           zip -qry Aurora.ipa Payload
@@ -66,3 +69,17 @@ jobs:
             screens
             test.log
           if-no-files-found: ignore
+
+      - name: Сохранить журнал, снимки и программу в ветку ci-output
+        if: always()
+        run: |
+          mkdir -p out
+          cp -R test.log release.log screens Aurora.ipa out/ 2>/dev/null || true
+          echo "$GITHUB_SHA ${{ job.status }}" > out/status.txt
+          cd out
+          git init -q -b ci-output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Сборка $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" ci-output
