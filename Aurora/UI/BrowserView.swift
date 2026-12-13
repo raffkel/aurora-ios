@@ -41,10 +41,10 @@ struct BrowserView: View {
                 case .settings: SettingsView(browser: browser, blocker: browser.blocker)
                 }
             }
-            .environment(\.font, Theme.font(Theme.font(.body)))
+            .environment(\.font, Theme.font(.body))
             .preferredColorScheme(scheme)
         }
-        .environment(\.font, Theme.font(Theme.font(.body)))
+        .environment(\.font, Theme.font(.body))
         .preferredColorScheme(scheme)
         .onAppear(perform: openDemoScreen)
         .onOpenURL(perform: receive)
