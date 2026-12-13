@@ -1,0 +1,61 @@
+name: Aurora
+options:
+  bundleIdPrefix: app.aurora
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  Aurora:
+    type: application
+    platform: iOS
+    sources: [Aurora]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.aurora.browser
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Aurora/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Aurora
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleDevelopmentRegion: ru
+        UILaunchScreen:
+          UIColorName: Launch
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # Сайты по http открываются, но сама программа ходит в сеть только по https.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoadsInWebContent: true
+        # Загруженные файлы видны в программе «Файлы».
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        NSCameraUsageDescription: "Камеру запросил сайт, который вы открыли."
+        NSMicrophoneUsageDescription: "Микрофон запросил сайт, который вы открыли."
+        NSLocationWhenInUseUsageDescription: "Местоположение запросил сайт, который вы открыли."
+        NSPhotoLibraryAddUsageDescription: "Нужно, чтобы сохранять картинки с сайтов в «Фото»."
+  AuroraTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: Aurora
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Aurora:
+    build:
+      targets:
+        Aurora: all
+        AuroraTests: [test]
+    test:
+      targets: [AuroraTests]

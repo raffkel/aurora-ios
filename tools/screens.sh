@@ -1,0 +1,26 @@
+#!/bin/bash
+# Запускает сборку для тестов в симуляторе и снимает каждый экран в обеих темах.
+set -euo pipefail
+phone="$1"
+app=app.aurora.browser
+mkdir -p screens
+xcrun simctl install "$phone" build/Build/Products/Debug-iphonesimulator/Aurora.app
+
+shoot() { # имя, пауза, параметры запуска
+  local name="$1" pause="$2"
+  shift 2
+  xcrun simctl terminate "$phone" "$app" 2>/dev/null || true
+  xcrun simctl launch "$phone" "$app" "$@"
+  sleep "$pause"
+  xcrun simctl io "$phone" screenshot "screens/$name.png"
+}
+
+for theme in dark light; do
+  shoot "home-$theme" 8 -theme "$theme"
+  shoot "edit-$theme" 5 -theme "$theme" -screen edit
+  shoot "library-$theme" 5 -theme "$theme" -screen library
+  shoot "settings-$theme" 5 -theme "$theme" -screen settings
+  shoot "page-$theme" 20 -theme "$theme" -open https://ru.wikipedia.org/
+  shoot "tabs-$theme" 15 -theme "$theme" -screen tabs
+done
+shoot problem-dark 10 -theme dark -open https://no-such-site.invalid/

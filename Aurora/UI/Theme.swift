@@ -1,0 +1,123 @@
+import SwiftUI
+import UIKit
+
+/// Те же цвета, что у Aurora для Windows.
+enum Theme {
+    static let background = dynamic(dark: 0x050507, light: 0xFAFAFC)
+    static let chrome = dynamic(dark: 0x0C0C13, light: 0xF6F6F9)
+    static let panel = dynamic(dark: 0x14141C, light: 0xFFFFFF)
+    static let text = dynamic(dark: 0xF4F5F8, light: 0x0E0F14)
+    static let secondary = dynamic(dark: 0xA2A6B6, light: 0x5C6272)
+    static let tertiary = dynamic(dark: 0x868B9E, light: 0x666C7B)
+    static let accent = dynamic(dark: 0x8F81FF, light: 0x5B4BFF)
+    static let mint = dynamic(dark: 0x4FE3B0, light: 0x087A52)
+    static let danger = dynamic(dark: 0xFF6B63, light: 0xC9343A)
+    static let fill = tint(dark: 0.065, light: 0.05)
+    static let fillStrong = tint(dark: 0.11, light: 0.085)
+    static let line = tint(dark: 0.10, light: 0.09)
+
+    static let colors: [Color] = [0x7C6BFF, 0x6D84FF, 0x4FA8FF, 0x4FC6DB, 0x4FE3B0].map { Color(UIColor(hex: $0)) }
+    static let gradient = LinearGradient(colors: [colors[0], colors[2], colors[4]], startPoint: .leading, endPoint: .trailing)
+    /// Белый текст на полной «авроре» не читается, поэтому кнопка берёт её тёмную часть.
+    static let button = LinearGradient(
+        colors: [Color(UIColor(hex: 0x6A58F5)), Color(UIColor(hex: 0x3F6FE8))], startPoint: .leading, endPoint: .trailing)
+
+    private static func dynamic(dark: UInt32, light: UInt32) -> Color {
+        Color(UIColor { UIColor(hex: $0.userInterfaceStyle == .dark ? dark : light) })
+    }
+
+    private static func tint(dark: CGFloat, light: CGFloat) -> Color {
+        Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(white: 1, alpha: dark) : UIColor(hex: 0x101117).withAlphaComponent(light) })
+    }
+}
+
+extension UIColor {
+    convenience init(hex: UInt32) {
+        self.init(
+            red: CGFloat(hex >> 16 & 0xFF) / 255, green: CGFloat(hex >> 8 & 0xFF) / 255, blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
+    }
+}
+
+enum Motion {
+    static let quick = Animation.easeOut(duration: 0.15)
+    static let panel = Animation.spring(response: 0.36, dampingFraction: 0.86)
+}
+
+/// Нажатие одинаково во всей программе.
+struct PressStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var calm
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .contentShape(Rectangle())
+            .scaleEffect(configuration.isPressed && !calm ? 0.96 : 1)
+            .opacity(configuration.isPressed ? 0.75 : 1)
+            .animation(Motion.quick, value: configuration.isPressed)
+    }
+}
+
+struct PrimaryLabel: View {
+    let title: String
+
+    var body: some View {
+        Text(title)
+            .font(.body.weight(.semibold))
+            .foregroundColor(.white)
+            .padding(.horizontal, 24)
+            .frame(minHeight: 46)
+            .background(Theme.button, in: Capsule())
+    }
+}
+
+/// Знак Aurora — дуга северного сияния.
+struct WaveShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: rect.minX + rect.width * x, y: rect.minY + rect.height * y) }
+        var path = Path()
+        path.move(to: point(0, 1))
+        path.addCurve(to: point(0.5, 0), control1: point(0.263, 1), control2: point(0.289, 0))
+        path.addCurve(to: point(1, 1), control1: point(0.711, 0), control2: point(0.737, 1))
+        return path
+    }
+}
+
+struct Wave: View {
+    var size: CGFloat = 22
+    var drawn: CGFloat = 1
+
+    var body: some View {
+        WaveShape()
+            .trim(from: 0, to: drawn)
+            .stroke(Theme.gradient, style: StrokeStyle(lineWidth: size * 0.12, lineCap: .round))
+            .frame(width: size, height: size * 0.63)
+            .accessibilityHidden(true)
+    }
+}
+
+/// Сайт узнают по букве: цвет закреплён за именем.
+struct SiteBadge: View {
+    let host: String
+    var size: CGFloat = 44
+
+    private static let palette: [(UInt32, UInt32)] = [
+        (0xFF8DC0, 0xC93A70), (0xF0A04A, 0xB5600B), (0x8A7BFF, 0x5B45F2), (0x3FAEEA, 0x0F6FB0), (0x35BD96, 0x0E7A63), (0x6F7690, 0x3C4152),
+    ]
+
+    private var colors: [Color] {
+        let sum = host.unicodeScalars.reduce(0) { ($0 &* 31 &+ Int($1.value)) & 0xFFFF }
+        let pair = Self.palette[sum % Self.palette.count]
+        return [Color(UIColor(hex: pair.0)), Color(UIColor(hex: pair.1))]
+    }
+
+    var body: some View {
+        Text(host.prefix(1).uppercased())
+            .font(.system(size: size * 0.42, weight: .semibold, design: .rounded))
+            .foregroundColor(.white)
+            .shadow(color: .black.opacity(0.3), radius: 1, y: 1)
+            .frame(width: size, height: size)
+            .background(
+                LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing),
+                in: RoundedRectangle(cornerRadius: size * 0.28, style: .continuous))
+            .accessibilityHidden(true)
+    }
+}
