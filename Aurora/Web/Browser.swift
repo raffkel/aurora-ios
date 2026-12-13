@@ -218,7 +218,7 @@ final class Browser: NSObject, ObservableObject {
         closed = []
         storage.save("history", history)
         WKWebsiteDataStore.default().removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(), modifiedSince: .distantPast) { [weak self] in
-            self?.show("Данные просмотра удалены")
+            Task { @MainActor in self?.show("Данные просмотра удалены") }
         }
     }
 
