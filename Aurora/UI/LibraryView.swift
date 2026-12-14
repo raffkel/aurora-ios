@@ -92,7 +92,7 @@ struct LibraryView: View {
             Text(query.isEmpty ? (section == .bookmarks ? "Закладок пока нет" : "История пуста") : "Ничего не найдено")
                 .font(Theme.font(.headline, .bold)).foregroundColor(Theme.text)
             if query.isEmpty {
-                Text(section == .bookmarks ? "Нажмите на звезду под адресом, чтобы сохранить страницу." : "Здесь появятся открытые сайты.")
+                Text(section == .bookmarks ? "Нажмите на звезду у адреса, чтобы сохранить страницу." : "Здесь появятся открытые сайты.")
                     .font(Theme.font(.subheadline)).foregroundColor(Theme.secondary).multilineTextAlignment(.center)
             }
         }

@@ -93,6 +93,13 @@ enum Address {
         return url
     }
 
+    /// Ссылка, с которой систему попросили открыть Aurora: обычный адрес, файл или `aurora://`.
+    static func external(_ link: URL) -> URL? {
+        if link.isFileURL { return link }
+        if ["http", "https"].contains(link.scheme?.lowercased()), link.host?.isEmpty == false { return link }
+        return incoming(link)
+    }
+
     /// Имя узла без www — так сайт узнают люди.
     static func host(_ url: URL?) -> String {
         guard let host = url?.host?.lowercased() else { return "" }

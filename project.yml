@@ -49,6 +49,52 @@ targets:
         NSMicrophoneUsageDescription: "Микрофон запросил сайт, который вы открыли."
         NSLocationWhenInUseUsageDescription: "Местоположение запросил сайт, который вы открыли."
         NSPhotoLibraryAddUsageDescription: "Нужно, чтобы сохранять картинки с сайтов в «Фото»."
+  # Та же программа для Mac (Catalyst): своё окно в Aurora/Mac, остальное общее. Расширение для Safari там не нужно.
+  AuroraMac:
+    type: application
+    platform: iOS
+    sources: [Aurora]
+    settings:
+      base:
+        PRODUCT_NAME: Aurora
+        PRODUCT_MODULE_NAME: Aurora
+        PRODUCT_BUNDLE_IDENTIFIER: app.aurora.browser.mac
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIconMac
+        SUPPORTS_MACCATALYST: YES
+        DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER: NO
+        TARGETED_DEVICE_FAMILY: "2,6"
+        MACOSX_DEPLOYMENT_TARGET: "13.0"
+    info:
+      path: MacInfo/Info.plist
+      properties:
+        CFBundleDisplayName: Aurora
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleDevelopmentRegion: ru
+        LSApplicationCategoryType: public.app-category.productivity
+        # По этим двум записям macOS понимает, что программа — браузер.
+        CFBundleURLTypes:
+          - CFBundleURLName: Web site URL
+            CFBundleTypeRole: Viewer
+            CFBundleURLSchemes: [http, https]
+          - CFBundleURLName: app.aurora.browser
+            CFBundleTypeRole: Viewer
+            CFBundleURLSchemes: [aurora]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: HTML
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Default
+            LSItemContentTypes: [public.html, public.xhtml]
+        LSSupportsOpeningDocumentsInPlace: true
+        UIAppFonts: [Onest-Regular.ttf, Onest-Medium.ttf, Onest-SemiBold.ttf, Onest-Bold.ttf, Onest-ExtraBold.ttf]
+        UILaunchScreen:
+          UIColorName: Launch
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoadsInWebContent: true
+        NSCameraUsageDescription: "Камеру запросил сайт, который вы открыли."
+        NSMicrophoneUsageDescription: "Микрофон запросил сайт, который вы открыли."
+        NSLocationWhenInUseUsageDescription: "Местоположение запросил сайт, который вы открыли."
+        NSDownloadsFolderUsageDescription: "Сюда сохраняются файлы, которые вы скачиваете."
   AuroraLink:
     type: app-extension
     platform: iOS
@@ -88,6 +134,10 @@ targets:
       base:
         GENERATE_INFOPLIST_FILE: YES
 schemes:
+  AuroraMac:
+    build:
+      targets:
+        AuroraMac: all
   Aurora:
     build:
       targets:

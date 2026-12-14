@@ -25,9 +25,13 @@ struct SettingsView: View {
                     Toggle(isOn: $browser.settings.restoreTabs) { SettingLabel("Восстанавливать при запуске", "arrow.counterclockwise", tint: 1) }
                 }
                 adblock
+                #if targetEnvironment(macCatalyst)
+                DefaultBrowserSection()
+                #else
                 Section {
                     NavigationLink { LinksGuide() } label: { SettingLabel("Открывать в Aurora", "link", tint: 0) }
                 } header: { Text("Ссылки из других программ").font(Theme.font(.footnote, .semibold)) }
+                #endif
                 Section {
                     Button("Удалить данные просмотра…", role: .destructive) { asksToClear = true }
                 } footer: { signature }
@@ -56,12 +60,17 @@ struct SettingsView: View {
     private var signature: some View {
         VStack(spacing: 10) {
             Wave(size: 30)
-            Text("Aurora для iPhone, версия \(Self.version)").font(Theme.font(.footnote))
+            Text("Aurora для \(Self.device), версия \(Self.version)").font(Theme.font(.footnote))
         }
         .frame(maxWidth: .infinity)
         .padding(.top, 28)
     }
 
+    #if targetEnvironment(macCatalyst)
+    private static let device = "Mac"
+    #else
+    private static let device = "iPhone"
+    #endif
     private static let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
 
     private var adblock: some View {
@@ -84,7 +93,7 @@ struct SettingsView: View {
 }
 
 /// Строка настроек с цветным значком: раздел находится взглядом.
-private struct SettingLabel: View {
+struct SettingLabel: View {
     let title: String
     let icon: String
     let tint: Int

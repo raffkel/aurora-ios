@@ -54,4 +54,13 @@ final class AddressTests: XCTestCase {
         XCTAssertEqual(safeFileName(".."), "файл")
         XCTAssertEqual(safeFileName("отчёт.pdf"), "отчёт.pdf")
     }
+
+    func testExternalLinks() {
+        let page = URL(string: "https://example.com/a?b=1")!
+        XCTAssertEqual(Address.external(page), page)
+        XCTAssertEqual(Address.external(URL(string: "aurora://open?url=https%3A%2F%2Fexample.com%2F")!)?.host, "example.com")
+        XCTAssertEqual(Address.external(URL(fileURLWithPath: "/tmp/a.html"))?.isFileURL, true)
+        XCTAssertNil(Address.external(URL(string: "aurora://open?url=file%3A%2F%2F%2Fetc%2Fpasswd")!))
+        XCTAssertNil(Address.external(URL(string: "javascript:alert(1)")!))
+    }
 }

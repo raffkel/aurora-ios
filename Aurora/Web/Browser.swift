@@ -280,7 +280,7 @@ final class Browser: NSObject, ObservableObject {
 
 extension Browser: WKDownloadDelegate {
     func download(_ download: WKDownload, decideDestinationUsing response: URLResponse, suggestedFilename: String) async -> URL? {
-        let folder = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let folder = FileManager.default.urls(for: Self.downloadsPlace, in: .userDomainMask)[0]
         let target = Self.freePath(in: folder, name: safeFileName(suggestedFilename))
         downloads[ObjectIdentifier(download)] = target
         show("Загружается «\(target.lastPathComponent)»")
@@ -289,7 +289,7 @@ extension Browser: WKDownloadDelegate {
 
     func downloadDidFinish(_ download: WKDownload) {
         guard let file = downloads.removeValue(forKey: ObjectIdentifier(download)) else { return }
-        show("«\(file.lastPathComponent)» — в программе «Файлы», папка Aurora")
+        show("«\(file.lastPathComponent)» — \(Self.downloadsName)")
     }
 
     func download(_ download: WKDownload, didFailWithError error: Error, resumeData: Data?) {
@@ -297,6 +297,14 @@ extension Browser: WKDownloadDelegate {
         show("Файл не загрузился")
         log.error("загрузка: \(error.localizedDescription, privacy: .public)")
     }
+
+    #if targetEnvironment(macCatalyst)
+    private static let downloadsPlace = FileManager.SearchPathDirectory.downloadsDirectory
+    private static let downloadsName = "в папке «Загрузки»"
+    #else
+    private static let downloadsPlace = FileManager.SearchPathDirectory.documentDirectory
+    private static let downloadsName = "в программе «Файлы», папка Aurora"
+    #endif
 
     /// WebKit откажется писать поверх существующего файла.
     static func freePath(in folder: URL, name: String) -> URL {

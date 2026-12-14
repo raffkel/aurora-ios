@@ -4,6 +4,9 @@ import SwiftUI
 struct AuroraApp: App {
     @StateObject private var browser = Browser()
     @Environment(\.scenePhase) private var phase
+    #if targetEnvironment(macCatalyst)
+    @StateObject private var window = MacWindow()
+    #endif
 
     init() {
         // Заголовки окон рисует UIKit, и шрифт программы до них сам не доходит.
@@ -15,11 +18,23 @@ struct AuroraApp: App {
         }
     }
 
+    private var root: some View {
+        #if targetEnvironment(macCatalyst)
+        MacBrowserView(browser: browser, window: window)
+        #else
+        BrowserView(browser: browser)
+        #endif
+    }
+
     var body: some Scene {
         WindowGroup {
-            BrowserView(browser: browser)
+            root
                 .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)) { _ in browser.freeMemory() }
+                .onReceive(NotificationCenter.default.publisher(for: UIApplication.willTerminateNotification)) { _ in browser.saveAll() }
         }
+        #if targetEnvironment(macCatalyst)
+        .commands { MacCommands(browser: browser, window: window) }
+        #endif
         .onChange(of: phase) { phase in
             if phase == .background { browser.saveAll() }
         }

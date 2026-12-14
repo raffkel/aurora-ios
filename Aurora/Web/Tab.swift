@@ -53,7 +53,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
         snapshot = nil
         opening += 1
         isOpening = SearchQuery(target) == nil
-        ensureWebView().load(URLRequest(url: target))
+        load(target)
     }
 
     /// Загружает страницу, которая была сохранена или выгружена.
@@ -61,7 +61,12 @@ final class Tab: NSObject, ObservableObject, Identifiable {
         guard webView == nil, let url else { return }
         opening += 1
         isOpening = search == nil
-        ensureWebView().load(URLRequest(url: url))
+        load(url)
+    }
+
+    private func load(_ target: URL) {
+        let view = ensureWebView()
+        if target.isFileURL { view.loadFileURL(target, allowingReadAccessTo: target.deletingLastPathComponent()) } else { view.load(URLRequest(url: target)) }
     }
 
     func reload() {
@@ -134,6 +139,11 @@ final class Tab: NSObject, ObservableObject, Identifiable {
         configuration.allowsInlineMediaPlayback = true
         configuration.allowsPictureInPictureMediaPlayback = true
         configuration.websiteDataStore = isPrivate ? Browser.privateData : .default()
+        #if targetEnvironment(macCatalyst)
+        // Без этого сайты принимают движок за неизвестный и показывают урезанные страницы.
+        configuration.applicationNameForUserAgent = "Version/18.0 Safari/605.1.15"
+        configuration.preferences.isElementFullscreenEnabled = true
+        #endif
         configuration.setURLSchemeHandler(SearchHandler.shared, forURLScheme: SearchQuery.scheme)
         return makeWebView(configuration)
     }
@@ -145,14 +155,30 @@ final class Tab: NSObject, ObservableObject, Identifiable {
         view.allowsBackForwardNavigationGestures = true
         view.backgroundColor = .clear
         view.isOpaque = false
+        view.isFindInteractionEnabled = true
+        // На Mac страницу не тянут пальцем, а сам UIRefreshControl там роняет программу.
+        #if !targetEnvironment(macCatalyst)
         let refresh = UIRefreshControl()
         refresh.addTarget(self, action: #selector(pulled(_:)), for: .valueChanged)
         view.scrollView.refreshControl = refresh
+        #endif
         watch(view)
         webView = view
         applyRules(for: url)
         return view
     }
+
+    // MARK: Масштаб и поиск по странице
+
+    private static let zooms: ClosedRange<CGFloat> = 0.5...3
+
+    /// `nil` возвращает обычный размер.
+    func zoom(by factor: CGFloat?) {
+        guard let webView else { return }
+        webView.pageZoom = factor.map { min(max(webView.pageZoom * $0, Self.zooms.lowerBound), Self.zooms.upperBound) } ?? 1
+    }
+
+    func findOnPage() { webView?.findInteraction?.presentFindNavigator(showingReplace: false) }
 
     @objc private func pulled(_ control: UIRefreshControl) {
         reload()
@@ -199,6 +225,8 @@ extension Tab: WKNavigationDelegate {
             if target.absoluteString == SearchPage.editURL, SearchQuery(webView.url) != nil { browser?.editRequests.send() }
             return SearchQuery(target) != nil && action.targetFrame?.isMainFrame == true ? .allow : .cancel
         }
+        // Файл с диска открывает только сам человек, сайту он недоступен.
+        if target.isFileURL { return url?.isFileURL == true ? .allow : .cancel }
         guard Self.pageSchemes.contains(scheme) else {
             // Звонок, почта или чужая программа — только если человек сам нажал на ссылку.
             if action.navigationType == .linkActivated { _ = await UIApplication.shared.open(target) }

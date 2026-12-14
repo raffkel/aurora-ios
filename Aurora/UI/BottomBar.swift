@@ -81,21 +81,7 @@ struct BottomBar: View {
 
     @ViewBuilder private var guardButton: some View {
         if let url = tab.url, tab.search == nil, !Address.host(url).isEmpty {
-            let guarded = browser.isGuarded(url)
-            Menu {
-                Section(url.scheme == "https" ? "Соединение защищено" : "Соединение не защищено: не вводите здесь пароли") {
-                    if browser.settings.adblock {
-                        Button { browser.toggleGuard(tab) } label: {
-                            Label(guarded ? "Не блокировать рекламу здесь" : "Блокировать рекламу здесь", systemImage: guarded ? "shield.slash" : "shield")
-                        }
-                    }
-                }
-            } label: {
-                SwapIcon(name: url.scheme != "https" ? "lock.open" : guarded ? "checkmark.shield" : "lock")
-                    .foregroundColor(url.scheme != "https" ? Theme.danger : guarded ? Theme.mint : Theme.secondary)
-                    .frame(width: 46, height: 46)
-            }
-            .accessibilityLabel("Сведения о сайте")
+            GuardMenu(browser: browser, tab: tab, url: url)
         } else {
             Image(systemName: tab.isPrivate ? "eyeglasses" : "magnifyingglass")
                 .foregroundColor(Theme.secondary).frame(width: 46, height: 46).accessibilityHidden(true)
@@ -170,26 +156,7 @@ struct BottomBar: View {
 
     private var mainMenu: some View {
         Menu {
-            Section {
-                Button { browser.newTab() } label: { Label("Новая вкладка", systemImage: "plus") }
-                Button { browser.newTab(isPrivate: true) } label: { Label("Приватная вкладка", systemImage: "eyeglasses") }
-                if !browser.closed.isEmpty {
-                    Button { browser.reopenClosed() } label: { Label("Открыть закрытую", systemImage: "arrow.uturn.backward") }
-                }
-            }
-            if let url = tab.url, tab.search == nil {
-                Section {
-                    ShareLink(item: url) { Label("Поделиться", systemImage: "square.and.arrow.up") }
-                    Button {
-                        UIPasteboard.general.url = url
-                        browser.show("Ссылка скопирована")
-                    } label: { Label("Скопировать ссылку", systemImage: "link") }
-                }
-            }
-            Section {
-                Button { panel = .library } label: { Label("Закладки и история", systemImage: "book") }
-                Button { panel = .settings } label: { Label("Настройки", systemImage: "gearshape") }
-            }
+            MainMenu(browser: browser, tab: tab, panel: $panel)
         } label: {
             Image(systemName: "ellipsis").font(.system(size: 20, weight: .medium)).foregroundColor(Theme.text).frame(maxWidth: .infinity, minHeight: 46)
         }

@@ -42,6 +42,18 @@ enum Theme {
     }
 
     private static func size(_ style: Font.TextStyle) -> CGFloat {
+        #if targetEnvironment(macCatalyst)
+        switch style {
+        case .largeTitle: return 40
+        case .title2: return 25
+        case .title3: return 19
+        case .headline: return 15
+        case .subheadline: return 13
+        case .footnote: return 12
+        case .caption: return 11
+        default: return 14
+        }
+        #else
         switch style {
         case .largeTitle: return 36
         case .title2: return 25
@@ -51,6 +63,7 @@ enum Theme {
         case .caption: return 12
         default: return 17
         }
+        #endif
     }
 
     private static func dynamic(dark: UInt32, light: UInt32) -> Color {
@@ -59,6 +72,16 @@ enum Theme {
 
     private static func tint(dark: CGFloat, light: CGFloat) -> Color {
         Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(white: 1, alpha: dark) : UIColor(hex: 0x101117).withAlphaComponent(light) })
+    }
+}
+
+extension ThemeMode {
+    var scheme: ColorScheme? {
+        switch self {
+        case .dark: return .dark
+        case .light: return .light
+        case .system: return nil
+        }
     }
 }
 

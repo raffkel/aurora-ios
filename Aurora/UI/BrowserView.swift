@@ -74,13 +74,7 @@ struct BrowserView: View {
         browser.openIncoming(url)
     }
 
-    private var scheme: ColorScheme? {
-        switch browser.settings.theme {
-        case .dark: return .dark
-        case .light: return .light
-        case .system: return nil
-        }
-    }
+    private var scheme: ColorScheme? { browser.settings.theme.scheme }
 
     private func startEditing() {
         withAnimation(Motion.quick) { isEditing = true }
