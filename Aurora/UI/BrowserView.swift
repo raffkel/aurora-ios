@@ -60,6 +60,7 @@ struct BrowserView: View {
         .environment(\.font, Theme.font(.body))
         .preferredColorScheme(scheme)
         .onAppear(perform: openDemoScreen)
+        .onChange(of: entry, perform: turnPage)
         .onOpenURL(perform: receive)
         .onReceive(browser.editRequests) { startEditing() }
     }
@@ -110,10 +111,14 @@ struct BrowserView: View {
         guard entry == nil, browser.neighbour(offset) != nil else { return }
         entry = offset > 0 ? .trailing : .leading
         UISelectionFeedbackGenerator().selectionChanged()
-        // Уходящая страница должна узнать сторону до того, как её уберут.
+    }
+
+    /// Вызывается, когда сторона уже на экране: иначе уходящая страница о ней не узнает и просто исчезнет.
+    private func turnPage(_ edge: Edge?) {
+        guard let edge else { return }
         DispatchQueue.main.async {
-            withAnimation(Motion.zoom) { browser.step(offset) }
-            DispatchQueue.main.asyncAfter(deadline: .now() + Motion.zoomTime + 0.1) { entry = nil }
+            withAnimation(Motion.zoom) { browser.step(edge == .trailing ? 1 : -1) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + Motion.zoomTime + 0.2) { entry = nil }
         }
     }
 
