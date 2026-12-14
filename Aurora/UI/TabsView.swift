@@ -42,7 +42,7 @@ struct TabsView: View {
         #if DEBUG
         .onAppear {
             guard UserDefaults.standard.string(forKey: "screen") == "tour" else { return }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { if let first = browser.tabs.first { pick(first) } }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { finish() }
         }
         #endif
     }

@@ -121,7 +121,7 @@ struct BrowserView: View {
         case "tabs": DispatchQueue.main.asyncAfter(deadline: .now() + 6) { openTabs() }
         case "tour":
             DispatchQueue.main.asyncAfter(deadline: .now() + 10) { openTabs() }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 15) { step(1) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 15) { step(-1) }
             DispatchQueue.main.asyncAfter(deadline: .now() + 17) { startEditing() }
         case "new": browser.newTab()
         case "edit": startEditing()
