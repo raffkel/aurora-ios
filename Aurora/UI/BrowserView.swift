@@ -14,6 +14,9 @@ struct BrowserView: View {
     @State private var shot: UIImage?
     /// Край, с которого въезжает соседняя вкладка. `nil` — вкладка меняется сразу.
     @State private var entry: Edge?
+    /// Снимок уходящей страницы. Сам движок вместе с ней не едет: он пропадает с экрана сразу.
+    @State private var leaving: UIImage?
+    @State private var hasLeft = false
     @Environment(\.accessibilityReduceMotion) private var calm
 
     var body: some View {
@@ -26,6 +29,13 @@ struct BrowserView: View {
                             .environment(\.isSettled, entry != nil || tab.snapshot != nil)
                             .id(tab.id)
                             .transition(turn)
+                        if let leaving {
+                            Image(uiImage: leaving).resizable()
+                                .offset(x: hasLeft ? (entry == .trailing ? -pageFrame.width : pageFrame.width) : 0)
+                                .allowsHitTesting(false)
+                                .accessibilityHidden(true)
+                                .zIndex(1)
+                        }
                     }
                     .clipped()
                     .background(pageMeter)
@@ -98,7 +108,7 @@ struct BrowserView: View {
     private var turn: AnyTransition {
         guard let entry else { return .identity }
         if calm { return .opacity }
-        return .asymmetric(insertion: .move(edge: entry), removal: .move(edge: entry == .trailing ? .leading : .trailing))
+        return .asymmetric(insertion: .move(edge: entry), removal: .identity)
     }
 
     private func step(_ offset: Int) {
@@ -110,9 +120,17 @@ struct BrowserView: View {
     /// Вызывается, когда сторона уже на экране: иначе уходящая страница о ней не узнает и просто исчезнет.
     private func turnPage(_ edge: Edge?) {
         guard let edge else { return }
+        if !calm { leaving = ScreenShot.take(pageFrame) }
         DispatchQueue.main.async {
-            withAnimation(Motion.zoom) { browser.step(edge == .trailing ? 1 : -1) }
-            DispatchQueue.main.asyncAfter(deadline: .now() + Motion.zoomTime + 0.2) { entry = nil }
+            withAnimation(Motion.zoom) {
+                browser.step(edge == .trailing ? 1 : -1)
+                hasLeft = true
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + Motion.zoomTime + 0.2) {
+                entry = nil
+                leaving = nil
+                hasLeft = false
+            }
         }
     }
 

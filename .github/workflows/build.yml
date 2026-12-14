@@ -2,7 +2,7 @@ name: build
 
 on:
   push:
-    branches: [main]
+    branches: [main, mac]
   workflow_dispatch:
 
 # Запись нужна только последнему шагу: он обновляет ветку ci-output.

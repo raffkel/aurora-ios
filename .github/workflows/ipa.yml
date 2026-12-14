@@ -3,7 +3,7 @@ name: Быстрая сборка
 # Только файл для айфона, без тестов: они идут отдельно в build.yml.
 on:
   push:
-    branches: [main, fast]
+    branches: [main, mac]
   workflow_dispatch:
 
 permissions:
