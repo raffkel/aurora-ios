@@ -43,6 +43,7 @@ struct Burst: View {
 struct AuroraGlow: View {
     @Environment(\.accessibilityReduceMotion) private var calm
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.isSettled) private var isSettled
     @State private var lit = false
 
     var body: some View {
@@ -60,7 +61,7 @@ struct AuroraGlow: View {
         .ignoresSafeArea()
         .accessibilityHidden(true)
         .onAppear {
-            if calm { lit = true } else { withAnimation(.easeOut(duration: 1.4)) { lit = true } }
+            Motion.enter(instantly: calm || isSettled, .easeOut(duration: 1.4)) { lit = true }
         }
     }
 

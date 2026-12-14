@@ -93,7 +93,7 @@ struct TabsView: View {
         progress = 1
         DispatchQueue.main.async {
             withAnimation(Motion.zoom) { progress = 0 }
-            DispatchQueue.main.asyncAfter(deadline: .now() + Motion.zoomTime * 0.85, execute: close)
+            DispatchQueue.main.asyncAfter(deadline: .now() + Motion.zoomTime, execute: close)
         }
     }
 

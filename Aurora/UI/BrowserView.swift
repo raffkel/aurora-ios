@@ -21,9 +21,14 @@ struct BrowserView: View {
             Theme.chrome.ignoresSafeArea()
             if let tab = browser.active {
                 VStack(spacing: 0) {
-                    ZStack { PageView(browser: browser, tab: tab, search: startEditing).id(tab.id).transition(turn) }
-                        .clipped()
-                        .background(pageMeter)
+                    ZStack {
+                        PageView(browser: browser, tab: tab, search: startEditing)
+                            .environment(\.isSettled, entry != nil || tab.snapshot != nil)
+                            .id(tab.id)
+                            .transition(turn)
+                    }
+                    .clipped()
+                    .background(pageMeter)
                     BottomBar(browser: browser, tab: tab, edit: startEditing, tabs: openTabs, step: step, panel: $panel)
                 }
                 .ignoresSafeArea(.keyboard)
@@ -31,6 +36,7 @@ struct BrowserView: View {
             SidePanel(browser: browser, side: browser.side).zIndex(1)
             if showsTabs {
                 TabsView(browser: browser, page: pageFrame, shot: shot) { withAnimation(Motion.quick) { showsTabs = false } }
+                    .compositingGroup()
                     .transition(.opacity)
                     .zIndex(2)
             }
