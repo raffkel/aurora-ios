@@ -32,7 +32,7 @@ targets:
         CFBundleURLTypes:
           - CFBundleURLName: app.aurora.browser
             CFBundleURLSchemes: [aurora]
-        UIAppFonts: [Inter-Regular.ttf, Inter-SemiBold.ttf]
+        UIAppFonts: [Onest-Regular.ttf, Onest-Medium.ttf, Onest-SemiBold.ttf, Onest-Bold.ttf, Onest-ExtraBold.ttf]
         UILaunchScreen:
           UIColorName: Launch
         UISupportedInterfaceOrientations:

@@ -30,8 +30,12 @@ final class LinkFlowTests: XCTestCase {
     private func tap(_ name: String, in app: XCUIApplication) throws {
         let found = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", name)).firstMatch
         _ = found.waitForExistence(timeout: 6)
-        for _ in 0..<12 where !(found.exists && found.isHittable) { app.swipeUp() }
-        guard found.exists, found.isHittable else {
+        // У строки за краем экрана спрашивать isHittable нельзя: тест обрывается.
+        func isReady() -> Bool {
+            found.exists && !found.frame.isEmpty && app.frame.insetBy(dx: 0, dy: 60).contains(CGPoint(x: found.frame.midX, y: found.frame.midY)) && found.isHittable
+        }
+        for _ in 0..<12 where !isReady() { app.swipeUp() }
+        guard isReady() else {
             XCTFail("нет «\(name)»\n" + app.debugDescription)
             return
         }

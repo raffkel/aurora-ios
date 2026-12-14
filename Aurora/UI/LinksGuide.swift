@@ -14,7 +14,7 @@ struct LinksGuide: View {
             Section {
                 ForEach(Array(Self.steps.enumerated()), id: \.offset) { index, step in
                     HStack(alignment: .firstTextBaseline, spacing: 14) {
-                        Text(String(index + 1)).font(Theme.font(.headline, .semibold).monospacedDigit()).foregroundColor(Theme.accent)
+                        Text(String(index + 1)).font(Theme.font(.headline, .bold).monospacedDigit()).foregroundColor(Theme.accent)
                         Text(step)
                     }
                     .padding(.vertical, 4)
@@ -24,7 +24,7 @@ struct LinksGuide: View {
                 Text("В iOS 17 и старше раздел Safari лежит сразу в «Настройках». Выключить передачу ссылок можно там же или в самом Safari: меню страницы → «Открывать в Aurora».")
                     .font(Theme.font(.footnote))
             }
-            Section(header: Text("Telegram").font(Theme.font(.footnote))) {
+            Section(header: Text("Telegram").font(Theme.font(.footnote, .semibold))) {
                 Text("Telegram открывает ссылки внутри себя. Чтобы они попадали в Aurora, выберите Safari в его настройках: «Данные и память» → «Открывать ссылки в».")
             }
         }

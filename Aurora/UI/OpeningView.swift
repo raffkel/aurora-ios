@@ -17,7 +17,7 @@ struct OpeningView: View {
                     .scaleEffect(shown || calm ? 1 : 0.6)
                     .background { if !calm { ripples } }
                     .padding(.bottom, 26)
-                Text(Address.host(url)).font(Theme.font(.title2, .semibold)).foregroundColor(Theme.text).lineLimit(1).minimumScaleFactor(0.6)
+                Text(Address.host(url)).font(Theme.font(.title2, .heavy)).tracking(-0.5).foregroundColor(Theme.text).lineLimit(1).minimumScaleFactor(0.6)
                 Text(isSlow ? "Сайт отвечает дольше обычного. Ещё ждём…" : "Открываем…")
                     .font(Theme.font(.subheadline)).foregroundColor(Theme.secondary)
             }

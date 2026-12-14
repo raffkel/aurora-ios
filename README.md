@@ -47,3 +47,5 @@
 | `Link` | расширение для Safari |
 | `Tests`, `UITests` | тесты |
 | `tools` | значок и снимки экранов |
+
+Шрифт — [Onest](https://github.com/googlefonts/onest), лицензия SIL OFL 1.1: `Aurora/Resources/Fonts/OFL.txt`.

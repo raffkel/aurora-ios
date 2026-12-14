@@ -9,21 +9,21 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section(header: Text("Внешний вид").font(Theme.font(.footnote))) {
+                Section(header: Text("Внешний вид").font(Theme.font(.footnote, .semibold))) {
                     Picker("Тема", selection: $browser.settings.theme) { ForEach(ThemeMode.allCases) { Text($0.title).tag($0) } }
                         .pickerStyle(.segmented)
                 }
                 Section {
                     Picker("Поисковая система", selection: $browser.settings.engine) { ForEach(SearchEngine.allCases) { Text($0.title).tag($0) } }
                     Toggle("Подсказки поиска", isOn: $browser.settings.suggestions)
-                } header: { Text("Поиск").font(Theme.font(.footnote)) } footer: {
+                } header: { Text("Поиск").font(Theme.font(.footnote, .semibold)) } footer: {
                     Text(searchNote).font(Theme.font(.footnote))
                 }
-                Section(header: Text("Вкладки").font(Theme.font(.footnote))) { Toggle("Восстанавливать при запуске", isOn: $browser.settings.restoreTabs) }
+                Section(header: Text("Вкладки").font(Theme.font(.footnote, .semibold))) { Toggle("Восстанавливать при запуске", isOn: $browser.settings.restoreTabs) }
                 adblock
                 Section {
                     NavigationLink("Открывать в Aurora") { LinksGuide() }
-                } header: { Text("Ссылки из других программ").font(Theme.font(.footnote)) }
+                } header: { Text("Ссылки из других программ").font(Theme.font(.footnote, .semibold)) }
                 Section {
                     Button("Удалить данные просмотра…", role: .destructive) { asksToClear = true }
                 } footer: { Text("Aurora для iPhone, версия \(Self.version)").font(Theme.font(.footnote)) }
@@ -56,7 +56,7 @@ struct SettingsView: View {
             Toggle("Блокировать рекламу и слежку", isOn: $browser.settings.adblock)
             ForEach(browser.settings.allowedHosts, id: \.self) { Text($0).foregroundColor(Theme.secondary) }
                 .onDelete { browser.settings.allowedHosts.remove(atOffsets: $0) }
-        } header: { Text("Приватность").font(Theme.font(.footnote)) } footer: { Text(status).font(Theme.font(.footnote)) }
+        } header: { Text("Приватность").font(Theme.font(.footnote, .semibold)) } footer: { Text(status).font(Theme.font(.footnote)) }
     }
 
     private var status: String {
