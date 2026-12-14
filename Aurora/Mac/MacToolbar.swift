@@ -50,6 +50,7 @@ struct MacToolbar: View {
         }
         .menuStyle(.borderlessButton)
         .menuIndicator(.hidden)
+        .tint(Theme.text)
         .fixedSize()
         .accessibilityLabel("Меню")
     }

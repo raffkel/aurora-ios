@@ -46,7 +46,11 @@ struct MacBrowserView: View {
         }
         .onOpenURL { if let url = Address.external($0) { browser.openIncoming(url) } }
         .onReceive(browser.editRequests) { typing = true }
-        .onChange(of: browser.activeID) { _ in typing = false }
+        .onChange(of: browser.activeID) { _ in
+            typing = false
+            // Открыли пустую вкладку — можно сразу печатать. Поле адреса у неё своё, оно появится на следующем шаге.
+            if browser.active?.url == nil { DispatchQueue.main.async { typing = browser.active?.url == nil } }
+        }
     }
 
     private func page(_ tab: Tab) -> some View {
@@ -61,7 +65,7 @@ struct MacBrowserView: View {
                     .compositingGroup()
                     .transition(.opacity)
             }
-            if typing { suggestions }
+            if typing, !text.isEmpty || tab.url != nil { suggestions }
         }
         .clipped()
     }

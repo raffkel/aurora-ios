@@ -45,6 +45,12 @@ jobs:
             CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= 2>&1 | tee mac-debug.log | grep -E "error:|\*\*"
           bash tools/mac-screens.sh build/Build/Products/Debug-maccatalyst/Aurora.app | tee mac-run.log
 
+      - name: Клавиши и мышь
+        continue-on-error: true
+        run: |
+          brew install cliclick
+          bash tools/mac-touch.sh build/Build/Products/Debug-maccatalyst/Aurora.app | tee -a mac-run.log
+
       - name: Видит ли macOS браузер
         continue-on-error: true
         run: |

@@ -51,7 +51,7 @@ struct TabsView: View {
         VStack(spacing: 0) {
             ScrollViewReader { scroller in
                 ScrollView {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 14)], spacing: 14) {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: TabCard.minWidth), spacing: 14)], spacing: 14) {
                         ForEach(browser.tabs) { tab in
                             TabCard(browser: browser, tab: tab, isActive: tab.id == browser.activeID, open: { pick(tab) })
                                 .transition(calm ? .opacity : .scale(scale: 0.8).combined(with: .opacity))
@@ -112,6 +112,7 @@ struct TabsView: View {
             } label: {
                 Image(systemName: "ellipsis").foregroundColor(Theme.text).frame(width: 64, height: 50)
             }
+            .menuIndicator(.hidden)
             .accessibilityLabel("Действия с вкладками")
             Spacer()
             Button {
@@ -138,6 +139,14 @@ private struct TabCard: View {
     let isActive: Bool
     let open: () -> Void
 
+    // Карточка повторяет форму экрана: на айфоне она высокая, на Mac широкая.
+    #if targetEnvironment(macCatalyst)
+    static let minWidth: CGFloat = 240
+    private static let previewHeight: CGFloat = 165
+    #else
+    static let minWidth: CGFloat = 150
+    private static let previewHeight: CGFloat = 190
+    #endif
     private static let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
 
     var body: some View {
@@ -173,16 +182,16 @@ private struct TabCard: View {
 
     private var preview: some View {
         Color.clear
-            .frame(height: 190)
+            .frame(height: Self.previewHeight)
             .overlay(alignment: .top) {
                 if let image = tab.snapshot {
                     Image(uiImage: image).resizable().scaledToFill()
                 } else if tab.search != nil {
-                    Image(systemName: "magnifyingglass").font(.system(size: 34, weight: .medium)).foregroundColor(Theme.accent).frame(height: 190)
+                    Image(systemName: "magnifyingglass").font(.system(size: 34, weight: .medium)).foregroundColor(Theme.accent).frame(height: Self.previewHeight)
                 } else if let url = tab.url {
-                    SiteBadge(host: Address.host(url), size: 56).frame(height: 190)
+                    SiteBadge(host: Address.host(url), size: 56).frame(height: Self.previewHeight)
                 } else {
-                    Wave(size: 44).frame(height: 190)
+                    Wave(size: 44).frame(height: Self.previewHeight)
                 }
             }
             .clipped()

@@ -81,6 +81,7 @@ enum SearchStyle {
     .actions .main { color: #fff; font-weight: 600; background: linear-gradient(90deg, #6A58F5, #3F6FE8); }
     footer { margin-top: 20px; padding-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--text-2); }
 
+    @media (min-width: 820px) { header { padding-left: calc(50% - 374px); padding-right: calc(50% - 374px); } }
     .panel header { padding-top: 2px; }
     .panel nav a { padding: 0 12px; }
     .panel .images .list, .panel .images .wait, .panel .videos .list, .panel .videos .wait { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); }

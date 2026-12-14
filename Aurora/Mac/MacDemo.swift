@@ -25,6 +25,7 @@ enum MacDemo {
             browser.side.search("космос")
         case "library": window.panel = .library
         case "settings": window.panel = .settings
+        case "default": MacSystem.becomeDefaultBrowser { print("по умолчанию: \($0)") }
         case "tabs": window.openTabs(browser)
         default: break
         }

@@ -62,7 +62,11 @@ struct CardFramesKey: PreferenceKey {
 
 @MainActor
 enum ScreenShot {
+    #if targetEnvironment(macCatalyst)
+    private static let cardWidth: CGFloat = 640
+    #else
     private static let cardWidth: CGFloat = 360
+    #endif
 
     /// Часть окна, какой её видит человек: вместе с сайтом или новой вкладкой.
     static func take(_ area: CGRect) -> UIImage? {
