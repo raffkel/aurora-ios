@@ -56,7 +56,7 @@ final class FilterTests: XCTestCase {
     func testWebKitCompilesRealLists() async throws {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["REAL_LISTS"] == "1")
         for list in Blocker.lists {
-            let (data, _) = try await URLSession.shared.data(from: try XCTUnwrap(URL(string: list.url)))
+            let data = try await download(try XCTUnwrap(URL(string: list.url)))
             var converter = FilterConverter()
             converter.add(String(decoding: data, as: UTF8.self))
             let rules = try await WKContentRuleListStore.default().compileContentRuleList(
@@ -64,5 +64,18 @@ final class FilterTests: XCTestCase {
             XCTAssertNotNil(rules)
             print("\(list.name): \(converter.rules().count)")
         }
+    }
+
+    /// Обрыв связи на сервере сборки — не ошибка программы: три попытки, потом тест пропускается.
+    private func download(_ url: URL) async throws -> Data {
+        for _ in 0..<3 {
+            do {
+                return try await URLSession.shared.data(from: url).0
+            } catch let error as URLError {
+                print("Список не скачался: \(error.code.rawValue)")
+                try await Task.sleep(nanoseconds: 3_000_000_000)
+            }
+        }
+        throw XCTSkip("Нет связи с \(url.host ?? "сервером")")
     }
 }
