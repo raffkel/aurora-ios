@@ -34,3 +34,16 @@ for theme in dark light; do
 done
 shoot opening-dark 2 -theme dark -open https://10.255.255.1/
 shoot problem-dark 10 -theme dark -open https://no-such-site.invalid/
+
+# Ролик с анимациями: новая вкладка, полёт в карточку и обратно, листание вкладок, адресная строка.
+fresh
+xcrun simctl io "$phone" recordVideo --codec h264 --force screens/tour.mp4 &
+film=$!
+sleep 2
+xcrun simctl launch "$phone" "$app" -theme dark
+sleep 4
+xcrun simctl terminate "$phone" "$app"
+xcrun simctl launch "$phone" "$app" -theme dark -screen tour -open https://ru.wikipedia.org/
+sleep 21
+kill -INT "$film"
+wait "$film" || true

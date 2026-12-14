@@ -103,8 +103,12 @@ final class Browser: NSObject, ObservableObject {
 
     /// Соседняя вкладка: жест по адресной строке.
     func step(_ offset: Int) {
-        guard let index = tabs.firstIndex(where: { $0.id == activeID }), tabs.indices.contains(index + offset) else { return }
-        select(tabs[index + offset])
+        if let tab = neighbour(offset) { select(tab) }
+    }
+
+    func neighbour(_ offset: Int) -> Tab? {
+        guard let index = tabs.firstIndex(where: { $0.id == activeID }), tabs.indices.contains(index + offset) else { return nil }
+        return tabs[index + offset]
     }
 
     func openPopup(from opener: Tab, configuration: WKWebViewConfiguration, url: URL?) -> WKWebView? {

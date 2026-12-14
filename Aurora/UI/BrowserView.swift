@@ -10,21 +10,28 @@ struct BrowserView: View {
     @State private var isEditing = false
     @State private var showsTabs = false
     @State private var panel: Panel?
+    @State private var pageFrame = CGRect.zero
+    @State private var shot: UIImage?
+    /// Край, с которого въезжает соседняя вкладка. `nil` — вкладка меняется сразу.
+    @State private var entry: Edge?
+    @Environment(\.accessibilityReduceMotion) private var calm
 
     var body: some View {
         ZStack {
             Theme.chrome.ignoresSafeArea()
             if let tab = browser.active {
                 VStack(spacing: 0) {
-                    PageView(browser: browser, tab: tab, search: startEditing).id(tab.id)
-                    BottomBar(browser: browser, tab: tab, edit: startEditing, tabs: openTabs, panel: $panel)
+                    ZStack { PageView(browser: browser, tab: tab, search: startEditing).id(tab.id).transition(turn) }
+                        .clipped()
+                        .background(pageMeter)
+                    BottomBar(browser: browser, tab: tab, edit: startEditing, tabs: openTabs, step: step, panel: $panel)
                 }
                 .ignoresSafeArea(.keyboard)
             }
             SidePanel(browser: browser, side: browser.side).zIndex(1)
             if showsTabs {
-                TabsView(browser: browser) { withAnimation(Motion.panel) { showsTabs = false } }
-                    .transition(.opacity.combined(with: .scale(scale: 0.98)))
+                TabsView(browser: browser, page: pageFrame, shot: shot) { withAnimation(Motion.quick) { showsTabs = false } }
+                    .transition(.opacity)
                     .zIndex(2)
             }
             if isEditing {
@@ -73,8 +80,35 @@ struct BrowserView: View {
     }
 
     private func openTabs() {
-        browser.active?.takeSnapshot()
-        withAnimation(Motion.panel) { showsTabs = true }
+        let image = ScreenShot.take(pageFrame)
+        if let image, let small = ScreenShot.small(image) { browser.active?.snapshot = small }
+        shot = calm ? nil : image
+        withAnimation(Motion.quick) { showsTabs = true }
+    }
+
+    private var pageMeter: some View {
+        GeometryReader { area in
+            Color.clear
+                .onAppear { pageFrame = area.frame(in: .global) }
+                .onChange(of: area.frame(in: .global)) { pageFrame = $0 }
+        }
+    }
+
+    private var turn: AnyTransition {
+        guard let entry else { return .identity }
+        if calm { return .opacity }
+        return .asymmetric(insertion: .move(edge: entry), removal: .move(edge: entry == .trailing ? .leading : .trailing))
+    }
+
+    private func step(_ offset: Int) {
+        guard entry == nil, browser.neighbour(offset) != nil else { return }
+        entry = offset > 0 ? .trailing : .leading
+        UISelectionFeedbackGenerator().selectionChanged()
+        // Уходящая страница должна узнать сторону до того, как её уберут.
+        DispatchQueue.main.async {
+            withAnimation(Motion.zoom) { browser.step(offset) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + Motion.zoomTime + 0.1) { entry = nil }
+        }
     }
 
     /// Снимки экрана для проверки сборки: `-theme light -screen tabs -open https://…`.
@@ -85,6 +119,10 @@ struct BrowserView: View {
         if let url = launch.string(forKey: "open").flatMap({ URL(string: $0) }) { browser.newTab(url) }
         switch launch.string(forKey: "screen") {
         case "tabs": DispatchQueue.main.asyncAfter(deadline: .now() + 6) { openTabs() }
+        case "tour":
+            DispatchQueue.main.asyncAfter(deadline: .now() + 10) { openTabs() }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 15) { step(1) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 17) { startEditing() }
         case "new": browser.newTab()
         case "edit": startEditing()
         case "side":
@@ -100,6 +138,7 @@ struct BrowserView: View {
 
 struct ToastView: View {
     @ObservedObject var browser: Browser
+    @Environment(\.accessibilityReduceMotion) private var calm
 
     var body: some View {
         ZStack {
@@ -120,7 +159,7 @@ struct ToastView: View {
                 .overlay(Capsule().strokeBorder(Theme.line))
                 .shadow(color: .black.opacity(0.25), radius: 16, y: 8)
                 .padding(.horizontal, 20)
-                .transition(.opacity.combined(with: .move(edge: .bottom)))
+                .transition(calm ? .opacity : .opacity.combined(with: .offset(y: 24)))
                 .id(toast.id)
             }
         }

@@ -16,7 +16,7 @@ struct AddressEditor: View {
         VStack(spacing: 0) {
             field
             ScrollView {
-                VStack(alignment: .leading, spacing: 0) { suggestions }.padding(.vertical, 8)
+                VStack(alignment: .leading, spacing: 0) { suggestions }.padding(.vertical, 8).arrive()
             }
             .scrollDismissesKeyboard(.immediately)
         }

@@ -97,5 +97,7 @@ struct LibraryView: View {
             }
         }
         .padding(40)
+        .arrive()
+        .id(section)
     }
 }

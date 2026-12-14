@@ -28,7 +28,8 @@ enum SearchStyle {
     .count { padding: 4px 0 6px; font-size: .76rem; color: var(--text-3); }
     .item { animation: rise .42s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i) * 28ms); }
     @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-    .item:active { opacity: .65; }
+    .item { transition: transform .15s ease-out, opacity .15s ease-out; }
+    .item:active { opacity: .65; transform: scale(.98); }
     .item > span, .text > span { display: block; }
     .title { font-weight: 700; line-height: 1.35; letter-spacing: -.012em; overflow-wrap: anywhere; }
     .note { font-size: .76rem; line-height: 1.4; color: var(--text-3); }
@@ -83,6 +84,6 @@ enum SearchStyle {
     .panel header { padding-top: 2px; }
     .panel nav a { padding: 0 12px; }
     .panel .images .list, .panel .images .wait, .panel .videos .list, .panel .videos .wait { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); }
-    @media (prefers-reduced-motion: reduce) { .item, .notice, .ghost i { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .item, .notice, .ghost i { animation: none; } .item:active { transform: none; } }
     """
 }

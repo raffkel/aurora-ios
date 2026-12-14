@@ -14,19 +14,23 @@ struct SettingsView: View {
                         .pickerStyle(.segmented)
                 }
                 Section {
-                    Picker("Поисковая система", selection: $browser.settings.engine) { ForEach(SearchEngine.allCases) { Text($0.title).tag($0) } }
-                    Toggle("Подсказки поиска", isOn: $browser.settings.suggestions)
+                    Picker(selection: $browser.settings.engine) { ForEach(SearchEngine.allCases) { Text($0.title).tag($0) } } label: {
+                        SettingLabel("Поисковая система", "magnifyingglass", tint: 2)
+                    }
+                    Toggle(isOn: $browser.settings.suggestions) { SettingLabel("Подсказки поиска", "text.bubble", tint: 3) }
                 } header: { Text("Поиск").font(Theme.font(.footnote, .semibold)) } footer: {
                     Text(searchNote).font(Theme.font(.footnote))
                 }
-                Section(header: Text("Вкладки").font(Theme.font(.footnote, .semibold))) { Toggle("Восстанавливать при запуске", isOn: $browser.settings.restoreTabs) }
+                Section(header: Text("Вкладки").font(Theme.font(.footnote, .semibold))) {
+                    Toggle(isOn: $browser.settings.restoreTabs) { SettingLabel("Восстанавливать при запуске", "arrow.counterclockwise", tint: 1) }
+                }
                 adblock
                 Section {
-                    NavigationLink("Открывать в Aurora") { LinksGuide() }
+                    NavigationLink { LinksGuide() } label: { SettingLabel("Открывать в Aurora", "link", tint: 0) }
                 } header: { Text("Ссылки из других программ").font(Theme.font(.footnote, .semibold)) }
                 Section {
                     Button("Удалить данные просмотра…", role: .destructive) { asksToClear = true }
-                } footer: { Text("Aurora для iPhone, версия \(Self.version)").font(Theme.font(.footnote)) }
+                } footer: { signature }
             }
             .scrollContentBackground(.hidden)
             .background(Theme.background)
@@ -49,11 +53,20 @@ struct SettingsView: View {
         return "Поиск Aurora показывает выдачу сам, без рекламы. Запросы уходят в DuckDuckGo, Bing и Wikimedia Commons." + tips
     }
 
+    private var signature: some View {
+        VStack(spacing: 10) {
+            Wave(size: 30)
+            Text("Aurora для iPhone, версия \(Self.version)").font(Theme.font(.footnote))
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 28)
+    }
+
     private static let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?"
 
     private var adblock: some View {
         Section {
-            Toggle("Блокировать рекламу и слежку", isOn: $browser.settings.adblock)
+            Toggle(isOn: $browser.settings.adblock) { SettingLabel("Блокировать рекламу и слежку", "shield", tint: 4) }
             ForEach(browser.settings.allowedHosts, id: \.self) { Text($0).foregroundColor(Theme.secondary) }
                 .onDelete { browser.settings.allowedHosts.remove(atOffsets: $0) }
         } header: { Text("Приватность").font(Theme.font(.footnote, .semibold)) } footer: { Text(status).font(Theme.font(.footnote)) }
@@ -66,6 +79,32 @@ struct SettingsView: View {
         case .loading: return "Загружаю списки рекламы: в первый раз это занимает до минуты."
         case .ready: return "Списки EasyList, EasyPrivacy и RuAdList обновляются сами." + exceptions
         case .failed: return "Списки рекламы не загрузились. Aurora попробует снова при следующем запуске."
+        }
+    }
+}
+
+/// Строка настроек с цветным значком: раздел находится взглядом.
+private struct SettingLabel: View {
+    let title: String
+    let icon: String
+    let tint: Int
+
+    init(_ title: String, _ icon: String, tint: Int) {
+        self.title = title
+        self.icon = icon
+        self.tint = tint
+    }
+
+    var body: some View {
+        let colors = SiteBadge.palette[tint % SiteBadge.palette.count]
+        HStack(spacing: 12) {
+            Image(systemName: icon).font(.system(size: 14, weight: .semibold)).foregroundColor(.white)
+                .frame(width: 30, height: 30)
+                .background(
+                    LinearGradient(colors: [Color(UIColor(hex: colors.0)), Color(UIColor(hex: colors.1))], startPoint: .topLeading, endPoint: .bottomTrailing),
+                    in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                .accessibilityHidden(true)
+            Text(title)
         }
     }
 }
