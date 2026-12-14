@@ -6,6 +6,7 @@ struct NewTabView: View {
     let search: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var calm
+    @Environment(\.isSettled) private var isSettled
     @State private var shown = false
     /// Неспешное появление — один раз за запуск, дальше новая вкладка открывается быстро.
     @State private var pace = NewTabView.wasShown ? 0.03 : 0.1
@@ -32,7 +33,7 @@ struct NewTabView: View {
         }
         .onAppear {
             Self.wasShown = true
-            if calm { shown = true } else { withAnimation(.easeOut(duration: 0.8)) { shown = true } }
+            Motion.enter(instantly: calm || isSettled, .easeOut(duration: 0.8)) { shown = true }
         }
     }
 

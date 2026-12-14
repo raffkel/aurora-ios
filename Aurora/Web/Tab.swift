@@ -231,7 +231,15 @@ extension Tab: WKNavigationDelegate {
         let current = opening
         webView.callAsyncJavaScript(Self.waitForPaint, in: nil, in: .defaultClient) { [weak self] result in
             // Ошибка — страницу сменила другая: ждём её или конца срока.
-            if case .success = result { self?.reveal(current) }
+            guard case .success = result, let self, let view = self.webView else { return }
+            // Снимок готов, только когда страница дошла до экрана, а не просто нарисована внутри движка.
+            let settings = WKSnapshotConfiguration()
+            settings.snapshotWidth = 360
+            view.takeSnapshot(with: settings) { [weak self] image, _ in
+                guard let self, current == self.opening else { return }
+                if let image { self.snapshot = image }
+                self.reveal(current)
+            }
         }
         Task { [weak self] in
             try? await Task.sleep(nanoseconds: Self.paintLimit)

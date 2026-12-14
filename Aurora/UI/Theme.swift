@@ -100,10 +100,33 @@ struct SwapIcon: View {
     }
 }
 
+/// Страница уже была на экране и вернулась: появляться заново ей незачем.
+private struct SettledKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+extension EnvironmentValues {
+    var isSettled: Bool {
+        get { self[SettledKey.self] }
+        set { self[SettledKey.self] = newValue }
+    }
+}
+
+extension Motion {
+    /// Появление экрана. `instantly` показывает его сразу готовым, даже если вокруг идёт другая анимация.
+    static func enter(instantly: Bool, _ animation: Animation, _ change: () -> Void) {
+        guard instantly else { return withAnimation(animation, change) }
+        var still = Transaction()
+        still.disablesAnimations = true
+        withTransaction(still, change)
+    }
+}
+
 /// Появление по очереди: блок всплывает и становится резким.
 private struct Arrive: ViewModifier {
     let delay: Double
     @Environment(\.accessibilityReduceMotion) private var calm
+    @Environment(\.isSettled) private var isSettled
     @State private var shown = false
 
     func body(content: Content) -> some View {
@@ -111,7 +134,7 @@ private struct Arrive: ViewModifier {
             .opacity(shown ? 1 : 0)
             .blur(radius: shown || calm ? 0 : 4)
             .offset(y: shown || calm ? 0 : 12)
-            .onAppear { withAnimation(.easeOut(duration: 0.4).delay(calm ? 0 : delay)) { shown = true } }
+            .onAppear { Motion.enter(instantly: isSettled, .easeOut(duration: 0.4).delay(calm ? 0 : delay)) { shown = true } }
     }
 }
 
