@@ -22,15 +22,29 @@ enum Theme {
     static let button = LinearGradient(
         colors: [Color(UIColor(hex: 0x6A58F5)), Color(UIColor(hex: 0x3F6FE8))], startPoint: .leading, endPoint: .trailing)
 
-    /// Inter — тот же шрифт, что у Aurora для Windows. Растёт вместе с размером текста в «Настройках».
+    /// Onest: крупные заголовки — heavy, заголовки — bold, названия и кнопки — semibold, подписи — medium, текст — regular.
+    /// Растёт вместе с размером текста в «Настройках».
     static func font(_ style: Font.TextStyle, _ weight: Font.Weight = .regular) -> Font {
-        .custom(weight == .regular ? "Inter-Regular" : "Inter-SemiBold", size: size(style), relativeTo: style)
+        .custom(face(weight), size: size(style), relativeTo: style)
+    }
+
+    /// Буквы внутри значков: им расти некуда.
+    static func badge(_ size: CGFloat) -> Font { .custom(face(.bold), fixedSize: size) }
+
+    static func face(_ weight: Font.Weight) -> String {
+        switch weight {
+        case .heavy: return "Onest-ExtraBold"
+        case .bold: return "Onest-Bold"
+        case .semibold: return "Onest-SemiBold"
+        case .medium: return "Onest-Medium"
+        default: return "Onest-Regular"
+        }
     }
 
     private static func size(_ style: Font.TextStyle) -> CGFloat {
         switch style {
-        case .largeTitle: return 33
-        case .title2: return 22
+        case .largeTitle: return 36
+        case .title2: return 25
         case .title3: return 20
         case .subheadline: return 15
         case .footnote: return 13
@@ -131,7 +145,7 @@ struct SiteBadge: View {
 
     var body: some View {
         Text((letter ?? String(host.prefix(1))).uppercased())
-            .font(.system(size: size * 0.42, weight: .semibold, design: .rounded))
+            .font(Theme.badge(size * 0.42))
             .foregroundColor(.white)
             .shadow(color: .black.opacity(0.3), radius: 1, y: 1)
             .frame(width: size, height: size)

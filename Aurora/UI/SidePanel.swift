@@ -59,7 +59,7 @@ struct SidePanel: View {
 
     private var title: some View {
         HStack {
-            Text("Поиск").font(Theme.font(.title3, .semibold)).foregroundColor(Theme.text).accessibilityAddTraits(.isHeader)
+            Text("Поиск").font(Theme.font(.title3, .heavy)).foregroundColor(Theme.text).accessibilityAddTraits(.isHeader)
             Spacer()
             Button(action: close) {
                 Image(systemName: "xmark").font(.system(size: 14, weight: .semibold)).foregroundColor(Theme.secondary)
@@ -127,7 +127,7 @@ struct SidePanel: View {
                 .frame(width: 72, height: 72)
                 .background(Theme.accent.opacity(0.14), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
                 .padding(.bottom, 12)
-            Text("Ищите, не уходя с сайта").font(Theme.font(.headline, .semibold)).foregroundColor(Theme.text)
+            Text("Ищите, не уходя с сайта").font(Theme.font(.headline, .bold)).foregroundColor(Theme.text)
             Text("Выдача останется здесь, даже когда вы откроете ссылку.").font(Theme.font(.subheadline)).foregroundColor(Theme.secondary)
         }
         .multilineTextAlignment(.center)

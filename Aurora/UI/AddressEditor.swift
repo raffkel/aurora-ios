@@ -95,7 +95,7 @@ struct AddressEditor: View {
 
     @ViewBuilder private func links(_ items: [Bookmark], title: String) -> some View {
         if !items.isEmpty {
-            Text(title).font(Theme.font(.footnote, .semibold)).foregroundColor(Theme.tertiary)
+            Text(title).font(Theme.font(.footnote, .bold)).foregroundColor(Theme.tertiary)
                 .padding(.horizontal, 20).padding(.top, 16).padding(.bottom, 4)
                 .accessibilityAddTraits(.isHeader)
             ForEach(items) { item in

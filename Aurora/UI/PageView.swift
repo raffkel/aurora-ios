@@ -48,7 +48,7 @@ struct ProblemView: View {
     var body: some View {
         VStack(spacing: 10) {
             Wave(size: 72, drawn: 0.72).padding(.bottom, 20)
-            Text(problem.title).font(Theme.font(.title2, .semibold)).foregroundColor(Theme.text)
+            Text(problem.title).font(Theme.font(.title2, .heavy)).tracking(-0.5).foregroundColor(Theme.text)
             Text(problem.advice).font(Theme.font(.subheadline)).foregroundColor(Theme.secondary)
             Text(Address.host(url)).font(Theme.font(.footnote)).foregroundColor(Theme.tertiary).lineLimit(1)
             Button(action: retry) { PrimaryLabel(title: "Открыть снова") }.buttonStyle(PressStyle()).padding(.top, 18)

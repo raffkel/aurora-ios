@@ -156,7 +156,7 @@ struct BottomBar: View {
     private var tabsButton: some View {
         Button(action: tabs) {
             Text(browser.tabs.count > 99 ? "∞" : String(browser.tabs.count))
-                .font(.system(size: 13, weight: .semibold, design: .rounded)).monospacedDigit()
+                .font(Theme.badge(13)).monospacedDigit()
                 .foregroundColor(Theme.text)
                 .frame(width: 24, height: 24)
                 .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(Theme.text, lineWidth: 1.6))
