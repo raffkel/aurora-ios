@@ -29,6 +29,10 @@ keys 'keystroke "," using command down' 3
 snap 8-settings
 keys 'key code 53'
 keys 'keystroke "l" using command down'
+snap 9-address
+keys 'key code 53'
+cliclick c:450,330; sleep 2
+snap 9-address-click
 keys 'keystroke "https://github.com/raffkel/aurora-ios/archive/refs/heads/mac.zip"'
 keys 'key code 36' 3
 snap 9-download

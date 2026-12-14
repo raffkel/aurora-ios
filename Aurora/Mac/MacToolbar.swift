@@ -12,6 +12,8 @@ struct MacToolbar: View {
 
     @State private var bursts = 0
     static let addressWidth: CGFloat = 680
+    private static let prompt = "Поиск или адрес сайта"
+    private static let selectionDelay = 0.06
 
     var body: some View {
         HStack(spacing: 4) {
@@ -83,7 +85,7 @@ struct MacToolbar: View {
     }
 
     private var field: some View {
-        TextField("Поиск или адрес сайта", text: $text)
+        TextField(Self.prompt, text: $text)
             .textFieldStyle(.plain)
             .focused($typing)
             .multilineTextAlignment(typing ? .leading : .center)
@@ -93,9 +95,9 @@ struct MacToolbar: View {
             .textInputAutocapitalization(.never)
             .onSubmit(go)
             .onReceive(NotificationCenter.default.publisher(for: UITextField.textDidBeginEditingNotification)) { note in
-                guard typing, let field = note.object as? UITextField else { return }
-                // Адрес выделяется целиком: новый набирается поверх.
-                DispatchQueue.main.async { field.selectAll(nil) }
+                guard let field = note.object as? UITextField, field.placeholder == Self.prompt else { return }
+                // Адрес выделяется целиком: новый набирается поверх. Сначала имя сайта должно смениться полным адресом, иначе выделение слетит.
+                DispatchQueue.main.asyncAfter(deadline: .now() + Self.selectionDelay) { if field.isFirstResponder { field.selectAll(nil) } }
             }
             .background {
                 if typing { Button("") { typing = false }.keyboardShortcut(.cancelAction).opacity(0).accessibilityHidden(true) }
