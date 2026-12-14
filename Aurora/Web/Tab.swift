@@ -16,6 +16,8 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     @Published var isLoading = false
     /// Сайт ещё ничего не прислал: вместо него заставка.
     @Published private(set) var isOpening = false
+    /// Номер перехода, для которого показана заставка.
+    private var opening = 0
     @Published var canGoBack = false
     @Published var canGoForward = false
     @Published var problem: PageProblem?
@@ -49,6 +51,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
         url = target
         title = ""
         snapshot = nil
+        opening += 1
         isOpening = SearchQuery(target) == nil
         ensureWebView().load(URLRequest(url: target))
     }
@@ -56,6 +59,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     /// Загружает страницу, которая была сохранена или выгружена.
     func wake() {
         guard webView == nil, let url else { return }
+        opening += 1
         isOpening = search == nil
         ensureWebView().load(URLRequest(url: url))
     }
@@ -218,9 +222,37 @@ extension Tab: WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
         problem = nil
-        isOpening = false
+        if isOpening { revealWhenPainted(webView) }
         if let committed = webView.url, committed.scheme != "about" { url = committed }
     }
+
+    /// Первый ответ сайта — ещё не картинка. Заставка ждёт, пока на странице что-то появится, но не дольше трёх секунд.
+    private func revealWhenPainted(_ webView: WKWebView) {
+        let current = opening
+        webView.callAsyncJavaScript(Self.waitForPaint, in: nil, in: .defaultClient) { [weak self] result in
+            // Ошибка — страницу сменила другая: ждём её или конца срока.
+            if case .success = result { self?.reveal(current) }
+        }
+        Task { [weak self] in
+            try? await Task.sleep(nanoseconds: Self.paintLimit)
+            self?.reveal(current)
+        }
+    }
+
+    /// Заставку нового перехода старая страница не трогает.
+    private func reveal(_ number: Int) {
+        if number == opening { isOpening = false }
+    }
+
+    private static let paintLimit: UInt64 = 3_000_000_000
+    private static let waitForPaint = """
+        await new Promise(done => {
+            const painted = () => performance.getEntriesByName('first-contentful-paint').length > 0;
+            const check = () => painted() ? done() : setTimeout(check, 50);
+            check();
+        });
+        return true;
+        """
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         browser?.visited(self)
