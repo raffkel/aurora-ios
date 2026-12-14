@@ -280,22 +280,49 @@ final class Browser: NSObject, ObservableObject {
 
 extension Browser: WKDownloadDelegate {
     func download(_ download: WKDownload, decideDestinationUsing response: URLResponse, suggestedFilename: String) async -> URL? {
-        let folder = FileManager.default.urls(for: Self.downloadsPlace, in: .userDomainMask)[0]
-        let target = Self.freePath(in: folder, name: safeFileName(suggestedFilename))
+        let name = safeFileName(suggestedFilename)
+        // Движок пишет во временную папку: в «Загрузки» на Mac пускают только саму программу, да и недокачанное там ни к чему.
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        do {
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        } catch {
+            downloadFailed(error)
+            return nil
+        }
+        let target = folder.appendingPathComponent(name)
         downloads[ObjectIdentifier(download)] = target
-        show("Загружается «\(target.lastPathComponent)»")
+        show("Загружается «\(name)»")
         return target
     }
 
     func downloadDidFinish(_ download: WKDownload) {
         guard let file = downloads.removeValue(forKey: ObjectIdentifier(download)) else { return }
-        show("«\(file.lastPathComponent)» — \(Self.downloadsName)")
+        do {
+            let place = try Self.keep(file, in: FileManager.default.urls(for: Self.downloadsPlace, in: .userDomainMask)[0])
+            show("«\(place.lastPathComponent)» — \(Self.downloadsName)")
+        } catch {
+            downloadFailed(error)
+        }
     }
 
     func download(_ download: WKDownload, didFailWithError error: Error, resumeData: Data?) {
-        downloads.removeValue(forKey: ObjectIdentifier(download))
+        if let file = downloads.removeValue(forKey: ObjectIdentifier(download)) {
+            try? FileManager.default.removeItem(at: file.deletingLastPathComponent())
+        }
+        downloadFailed(error)
+    }
+
+    private func downloadFailed(_ error: Error) {
         show("Файл не загрузился")
         log.error("загрузка: \(error.localizedDescription, privacy: .public)")
+    }
+
+    /// Переносит скачанное в папку человека и убирает за собой временную.
+    static func keep(_ file: URL, in folder: URL) throws -> URL {
+        let place = freePath(in: folder, name: file.lastPathComponent)
+        try FileManager.default.moveItem(at: file, to: place)
+        try? FileManager.default.removeItem(at: file.deletingLastPathComponent())
+        return place
     }
 
     #if targetEnvironment(macCatalyst)

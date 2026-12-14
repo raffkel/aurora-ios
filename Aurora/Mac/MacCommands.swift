@@ -1,6 +1,15 @@
 #if targetEnvironment(macCatalyst)
 import SwiftUI
 
+/// Убирает пункты для документов: браузеру нечего дублировать и переименовывать.
+final class MacDelegate: UIResponder, UIApplicationDelegate {
+    override func buildMenu(with builder: UIMenuBuilder) {
+        super.buildMenu(with: builder)
+        guard builder.system == .main else { return }
+        for item in [UIMenu.Identifier.document, .openRecent] { builder.remove(menu: item) }
+    }
+}
+
 /// Строка меню и клавиши — те же, что в Safari и Chrome.
 struct MacCommands: Commands {
     @ObservedObject var browser: Browser

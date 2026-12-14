@@ -6,6 +6,7 @@ struct AuroraApp: App {
     @Environment(\.scenePhase) private var phase
     #if targetEnvironment(macCatalyst)
     @StateObject private var window = MacWindow()
+    @UIApplicationDelegateAdaptor(MacDelegate.self) private var delegate
     #endif
 
     init() {

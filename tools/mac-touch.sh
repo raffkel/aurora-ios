@@ -30,9 +30,12 @@ snap 8-settings
 keys 'key code 53'
 keys 'keystroke "l" using command down'
 keys 'keystroke "https://github.com/raffkel/aurora-ios/archive/refs/heads/mac.zip"'
-keys 'key code 36' 12
+keys 'key code 36' 3
 snap 9-download
+sleep 10
+snap 9-downloaded
 ls -la ~/Downloads
+log show --last 1m --info --predicate 'subsystem == "app.aurora.browser"' | tail -5
 keys 'keystroke "f" using command down'
 snap 10-find
 pkill -x Aurora; sleep 2

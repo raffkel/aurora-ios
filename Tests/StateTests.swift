@@ -115,4 +115,23 @@ final class StateTests: XCTestCase {
         let path = await Browser.freePath(in: folder, name: "a.pdf")
         XCTAssertEqual(path.lastPathComponent, "a 2.pdf")
     }
+
+    @MainActor
+    func testKeepsDownloadUnderFreeName() throws {
+        let files = FileManager.default
+        let root = files.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let folder = root.appendingPathComponent("Загрузки", isDirectory: true)
+        let temporary = root.appendingPathComponent("временная", isDirectory: true)
+        defer { try? files.removeItem(at: root) }
+        for place in [folder, temporary] { try files.createDirectory(at: place, withIntermediateDirectories: true) }
+        try Data("старый".utf8).write(to: folder.appendingPathComponent("отчёт.pdf"))
+        let file = temporary.appendingPathComponent("отчёт.pdf")
+        try Data("новый".utf8).write(to: file)
+
+        let kept = try Browser.keep(file, in: folder)
+
+        XCTAssertEqual(kept.lastPathComponent, "отчёт 2.pdf")
+        XCTAssertEqual(try Data(contentsOf: kept), Data("новый".utf8))
+        XCTAssertFalse(files.fileExists(atPath: temporary.path))
+    }
 }
