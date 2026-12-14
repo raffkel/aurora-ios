@@ -1,0 +1,77 @@
+name: Mac
+
+on:
+  push:
+    branches: [main, mac]
+  workflow_dispatch:
+
+# Запись нужна только последнему шагу: он обновляет ветку mac-output.
+permissions:
+  contents: write
+
+concurrency:
+  group: mac-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mac:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Собрать программу
+        run: |
+          set -o pipefail
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild build -project Aurora.xcodeproj -scheme AuroraMac -configuration Release \
+            -destination "generic/platform=macOS,variant=Mac Catalyst" -derivedDataPath build ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= 2>&1 | tee mac-release.log | grep -E "error:|\*\*"
+          app=build/Build/Products/Release-maccatalyst/Aurora.app
+          codesign --force --deep --sign - "$app"
+          codesign --verify --deep --strict "$app"
+          lipo -archs "$app/Contents/MacOS/Aurora"
+          mkdir dmg
+          cp -R "$app" dmg/
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname Aurora -srcfolder dmg -format UDZO -ov Aurora.dmg
+
+      - name: Проверочная сборка и экраны
+        run: |
+          set -o pipefail
+          xcodebuild build -project Aurora.xcodeproj -scheme AuroraMac -configuration Debug \
+            -destination "platform=macOS,variant=Mac Catalyst" -derivedDataPath build \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= 2>&1 | tee mac-debug.log | grep -E "error:|\*\*"
+          bash tools/mac-screens.sh build/Build/Products/Debug-maccatalyst/Aurora.app | tee mac-run.log
+
+      - name: Видит ли macOS браузер
+        continue-on-error: true
+        run: |
+          cp -R dmg/Aurora.app /Applications/
+          /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f /Applications/Aurora.app
+          printf '%s\n' 'import AppKit' \
+            'print("браузеры:", NSWorkspace.shared.urlsForApplications(toOpen: URL(string: "https://example.com/")!).map(\.path))' > browsers.swift
+          swift browsers.swift | tee -a mac-run.log
+          plutil -p /Applications/Aurora.app/Contents/Info.plist | tee mac-info.log
+          ls -R /Applications/Aurora.app/Contents | tee -a mac-info.log
+          open -a /Applications/Aurora.app https://example.com/
+          sleep 14
+          screencapture -x mac-screens/release-link.png
+          pgrep -x Aurora && echo "готовая программа открыла ссылку и работает" | tee -a mac-run.log
+
+      - name: Выложить в ветку mac-output
+        if: always()
+        run: |
+          mkdir out
+          for item in mac-release.log mac-debug.log mac-run.log mac-info.log mac-screens Aurora.dmg; do
+            if [ -e "$item" ]; then cp -R "$item" out/; fi
+          done
+          echo "$GITHUB_SHA ${{ job.status }}" > out/status.txt
+          cd out
+          git init -q -b mac-output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Сборка $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" mac-output
