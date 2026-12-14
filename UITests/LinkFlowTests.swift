@@ -20,9 +20,12 @@ final class LinkFlowTests: XCTestCase {
         try allowAllSites()
 
         XCUIDevice.shared.system.open(try XCTUnwrap(URL(string: "https://example.com/")))
-        let opened = try waitForOpenButton()
-        opened.tap()
-        XCTAssertTrue(aurora.wait(for: .runningForeground, timeout: 20), "Aurora не открылась")
+        // Пока Safari дорисовывает вопрос, нажатие может пройти мимо кнопки.
+        for _ in 0..<3 where aurora.state != .runningForeground {
+            try waitForOpenButton().tap()
+            if aurora.wait(for: .runningForeground, timeout: 10) { break }
+        }
+        XCTAssertEqual(aurora.state, .runningForeground, "Aurora не открылась")
         XCTAssertTrue(aurora.buttons["Адрес: example.com"].waitForExistence(timeout: 20), aurora.debugDescription)
         sleep(6)
     }
