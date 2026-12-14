@@ -44,10 +44,12 @@ struct ProblemView: View {
     let problem: PageProblem
     let url: URL?
     let retry: () -> Void
+    @State private var drawn: CGFloat = 0
 
     var body: some View {
         VStack(spacing: 10) {
-            Wave(size: 72, drawn: 0.72).padding(.bottom, 20)
+            // Дуга не доходит до конца, как и страница.
+            Wave(size: 72, drawn: drawn).padding(.bottom, 20).onAppear { withAnimation(.easeOut(duration: 0.9)) { drawn = 0.72 } }
             Text(problem.title).font(Theme.font(.title2, .heavy)).tracking(-0.5).foregroundColor(Theme.text)
             Text(problem.advice).font(Theme.font(.subheadline)).foregroundColor(Theme.secondary)
             Text(Address.host(url)).font(Theme.font(.footnote)).foregroundColor(Theme.tertiary).lineLimit(1)
@@ -55,6 +57,7 @@ struct ProblemView: View {
         }
         .multilineTextAlignment(.center)
         .padding(32)
+        .arrive()
         .frame(maxWidth: 460, maxHeight: .infinity)
         .frame(maxWidth: .infinity)
         .background(Theme.background)

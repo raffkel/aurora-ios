@@ -7,6 +7,9 @@ struct NewTabView: View {
 
     @Environment(\.accessibilityReduceMotion) private var calm
     @State private var shown = false
+    /// Неспешное появление — один раз за запуск, дальше новая вкладка открывается быстро.
+    @State private var pace = NewTabView.wasShown ? 0.03 : 0.1
+    private static var wasShown = false
 
     private static let tiles: [Bookmark] = [
         ("YouTube", "https://www.youtube.com/"), ("Википедия", "https://ru.wikipedia.org/"), ("GitHub", "https://github.com/"),
@@ -28,6 +31,7 @@ struct NewTabView: View {
             }
         }
         .onAppear {
+            Self.wasShown = true
             if calm { shown = true } else { withAnimation(.easeOut(duration: 0.8)) { shown = true } }
         }
     }
@@ -51,9 +55,10 @@ struct NewTabView: View {
             }
             .multilineTextAlignment(.center)
             .padding(.top, 22)
-            searchField
-            shelf("Быстрый доступ") { tiles }
-            if !browser.history.visits.isEmpty { shelf("Продолжить") { recent } }
+            .arrive(after: pace)
+            searchField.arrive(after: pace * 2)
+            shelf("Быстрый доступ") { tiles }.arrive(after: pace * 3)
+            if !browser.history.visits.isEmpty { shelf("Продолжить") { recent }.arrive(after: pace * 4) }
         }
     }
 
@@ -74,16 +79,18 @@ struct NewTabView: View {
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 20)
-            .frame(minHeight: 54)
-            .background(Theme.fillStrong, in: Capsule())
+            .frame(minHeight: 58)
+            .background(Theme.panel, in: Capsule())
             .overlay(Capsule().strokeBorder(Theme.line))
+            .overlay(Capsule().trim(from: 0, to: shown ? 1 : 0).stroke(Theme.gradient, lineWidth: 1.5).opacity(0.75))
+            .shadow(color: Theme.colors[0].opacity(0.22), radius: 22, y: 10)
         }
         .buttonStyle(PressStyle())
     }
 
     private func shelf<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(title).font(Theme.font(.footnote, .bold)).foregroundColor(Theme.tertiary).accessibilityAddTraits(.isHeader)
+            Text(title).font(Theme.font(.headline, .bold)).foregroundColor(Theme.text).accessibilityAddTraits(.isHeader)
             content()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -95,6 +102,8 @@ struct NewTabView: View {
                 Button { browser.open(tile.url) } label: {
                     VStack(spacing: 8) {
                         SiteBadge(host: Address.host(tile.url), letter: String(tile.title.prefix(1)), tint: index)
+                            .scaleEffect(shown || calm ? 1 : 0.6)
+                            .animation(Motion.panel.delay(pace * (3 + Double(index) * 0.5)), value: shown)
                         Text(tile.title).font(Theme.font(.caption, .medium)).lineLimit(1).foregroundColor(Theme.secondary)
                     }
                     .frame(maxWidth: .infinity, minHeight: 92)
@@ -126,6 +135,7 @@ struct NewTabView: View {
                 .font(Theme.font(.subheadline)).foregroundColor(Theme.secondary).multilineTextAlignment(.center)
             searchField.padding(.top, 16)
         }
+        .arrive(after: pace)
     }
 }
 

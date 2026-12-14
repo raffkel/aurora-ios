@@ -133,6 +133,7 @@ struct SidePanel: View {
         .multilineTextAlignment(.center)
         .padding(.horizontal, 32)
         .padding(.top, 56)
+        .arrive(after: 0.12)
     }
 
     private func pick(_ tip: String) {

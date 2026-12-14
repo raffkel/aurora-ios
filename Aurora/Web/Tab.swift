@@ -48,6 +48,7 @@ final class Tab: NSObject, ObservableObject, Identifiable {
         problem = nil
         url = target
         title = ""
+        snapshot = nil
         isOpening = SearchQuery(target) == nil
         ensureWebView().load(URLRequest(url: target))
     }

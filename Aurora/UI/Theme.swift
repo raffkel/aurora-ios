@@ -72,6 +72,51 @@ extension UIColor {
 enum Motion {
     static let quick = Animation.easeOut(duration: 0.15)
     static let panel = Animation.spring(response: 0.36, dampingFraction: 0.86)
+    /// Полёт страницы в карточку и листание вкладок: без отскока, иначе видны края.
+    static let zoom = Animation.spring(response: zoomTime, dampingFraction: 1)
+    static let zoomTime = 0.4
+    static let swap = Animation.spring(response: 0.3, dampingFraction: 1)
+}
+
+private struct Soften: ViewModifier {
+    let scale: CGFloat
+    let blur: CGFloat
+    let opacity: Double
+
+    func body(content: Content) -> some View { content.scaleEffect(scale).blur(radius: blur).opacity(opacity) }
+}
+
+/// Значок, который меняется на месте: старый растворяется, новый вырастает.
+struct SwapIcon: View {
+    let name: String
+    @Environment(\.accessibilityReduceMotion) private var calm
+
+    private static let morph = AnyTransition.modifier(
+        active: Soften(scale: 0.25, blur: 4, opacity: 0), identity: Soften(scale: 1, blur: 0, opacity: 1))
+
+    var body: some View {
+        ZStack { Image(systemName: name).id(name).transition(calm ? .opacity : Self.morph) }
+            .animation(Motion.swap, value: name)
+    }
+}
+
+/// Появление по очереди: блок всплывает и становится резким.
+private struct Arrive: ViewModifier {
+    let delay: Double
+    @Environment(\.accessibilityReduceMotion) private var calm
+    @State private var shown = false
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(shown ? 1 : 0)
+            .blur(radius: shown || calm ? 0 : 4)
+            .offset(y: shown || calm ? 0 : 12)
+            .onAppear { withAnimation(.easeOut(duration: 0.4).delay(calm ? 0 : delay)) { shown = true } }
+    }
+}
+
+extension View {
+    func arrive(after delay: Double = 0) -> some View { modifier(Arrive(delay: delay)) }
 }
 
 /// Нажатие одинаково во всей программе.
@@ -97,6 +142,7 @@ struct PrimaryLabel: View {
             .padding(.horizontal, 24)
             .frame(minHeight: 46)
             .background(Theme.button, in: Capsule())
+            .shadow(color: Theme.colors[0].opacity(0.35), radius: 14, y: 6)
     }
 }
 
@@ -133,7 +179,7 @@ struct SiteBadge: View {
     var letter: String?
     var tint: Int?
 
-    private static let palette: [(UInt32, UInt32)] = [
+    static let palette: [(UInt32, UInt32)] = [
         (0xFF8DC0, 0xC93A70), (0xF0A04A, 0xB5600B), (0x8A7BFF, 0x5B45F2), (0x3FAEEA, 0x0F6FB0), (0x35BD96, 0x0E7A63), (0x6F7690, 0x3C4152),
     ]
 

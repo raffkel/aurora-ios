@@ -6,6 +6,7 @@ struct BottomBar: View {
     @ObservedObject var tab: Tab
     let edit: () -> Void
     let tabs: () -> Void
+    let step: (Int) -> Void
     @Binding var panel: Panel?
 
     @State private var drag: CGFloat = 0
@@ -46,8 +47,8 @@ struct BottomBar: View {
         .clipShape(Capsule())
         .offset(x: calm ? 0 : drag)
         .simultaneousGesture(DragGesture(minimumDistance: 20).onChanged(dragged).onEnded(dropped))
-        .accessibilityAction(named: "Следующая вкладка") { browser.step(1) }
-        .accessibilityAction(named: "Предыдущая вкладка") { browser.step(-1) }
+        .accessibilityAction(named: "Следующая вкладка") { step(1) }
+        .accessibilityAction(named: "Предыдущая вкладка") { step(-1) }
     }
 
     private var caption: String? {
@@ -64,7 +65,7 @@ struct BottomBar: View {
     private func dropped(_ value: DragGesture.Value) {
         withAnimation(Motion.panel) { drag = 0 }
         let (x, y) = (value.translation.width, value.translation.height)
-        if abs(x) > Self.swipe, abs(x) > abs(y) { browser.step(x < 0 ? 1 : -1) } else if y < -Self.swipe { tabs() }
+        if abs(x) > Self.swipe, abs(x) > abs(y) { step(x < 0 ? 1 : -1) } else if y < -Self.swipe { tabs() }
     }
 
     private var progress: some View {
@@ -90,7 +91,7 @@ struct BottomBar: View {
                     }
                 }
             } label: {
-                Image(systemName: url.scheme != "https" ? "lock.open" : guarded ? "checkmark.shield" : "lock")
+                SwapIcon(name: url.scheme != "https" ? "lock.open" : guarded ? "checkmark.shield" : "lock")
                     .foregroundColor(url.scheme != "https" ? Theme.danger : guarded ? Theme.mint : Theme.secondary)
                     .frame(width: 46, height: 46)
             }
@@ -104,7 +105,7 @@ struct BottomBar: View {
     @ViewBuilder private var reloadButton: some View {
         if tab.url != nil {
             Button(action: reloadOrStop) {
-                Image(systemName: tab.isLoading ? "xmark" : "arrow.clockwise").foregroundColor(Theme.secondary).frame(width: 46, height: 46)
+                SwapIcon(name: tab.isLoading ? "xmark" : "arrow.clockwise").foregroundColor(Theme.secondary).frame(width: 46, height: 46)
             }
             .buttonStyle(PressStyle())
             .accessibilityLabel(tab.isLoading ? "Остановить" : "Обновить")
@@ -145,7 +146,7 @@ struct BottomBar: View {
         _ icon: String, _ label: String, enabled: Bool, tint: Color = Theme.text, action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            Image(systemName: icon).font(.system(size: 20)).foregroundColor(enabled ? tint : Theme.tertiary.opacity(0.5))
+            SwapIcon(name: icon).font(.system(size: 20, weight: .medium)).foregroundColor(enabled ? tint : Theme.tertiary.opacity(0.5))
                 .frame(maxWidth: .infinity, minHeight: 46)
         }
         .buttonStyle(PressStyle())
@@ -157,6 +158,7 @@ struct BottomBar: View {
         Button(action: tabs) {
             Text(browser.tabs.count > 99 ? "∞" : String(browser.tabs.count))
                 .font(Theme.badge(13)).monospacedDigit()
+                .contentTransition(.numericText()).animation(Motion.swap, value: browser.tabs.count)
                 .foregroundColor(Theme.text)
                 .frame(width: 24, height: 24)
                 .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(Theme.text, lineWidth: 1.6))
@@ -189,7 +191,7 @@ struct BottomBar: View {
                 Button { panel = .settings } label: { Label("Настройки", systemImage: "gearshape") }
             }
         } label: {
-            Image(systemName: "ellipsis").font(.system(size: 20)).foregroundColor(Theme.text).frame(maxWidth: .infinity, minHeight: 46)
+            Image(systemName: "ellipsis").font(.system(size: 20, weight: .medium)).foregroundColor(Theme.text).frame(maxWidth: .infinity, minHeight: 46)
         }
         .accessibilityLabel("Меню")
     }
