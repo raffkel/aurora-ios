@@ -11,6 +11,7 @@ final class SearchHandler: NSObject, WKURLSchemeHandler {
     private struct Saved {
         let date: Date
         let items: [SearchItem]
+        let answer: SearchAnswer?
     }
 
     /// Выдача по запросу: возврат с сайта не должен искать заново. Живёт только в памяти.
@@ -56,15 +57,25 @@ final class SearchHandler: NSObject, WKURLSchemeHandler {
 
     private func results(_ query: SearchQuery, refresh: Bool) async -> String {
         let key = query.scope.rawValue + " " + query.text
-        if !refresh, let saved = cache[key], -saved.date.timeIntervalSinceNow < Self.freshness { return SearchPage.results(query, saved.items) }
+        if !refresh, let saved = cache[key], -saved.date.timeIntervalSinceNow < Self.freshness {
+            return SearchPage.results(query, saved.items, answer: saved.answer)
+        }
         do {
+            // Ответ из Википедии ищется одновременно с выдачей и только во «Всём».
+            async let answer = Self.answer(for: query)
             let items = try await Search.find(query)
+            let found = await answer
             if cache.count >= Self.cacheLimit { cache = [:] }
-            if !items.isEmpty { cache[key] = Saved(date: Date(), items: items) }
-            return SearchPage.results(query, items)
+            if !items.isEmpty { cache[key] = Saved(date: Date(), items: items, answer: found) }
+            return SearchPage.results(query, items, answer: found)
         } catch {
             return SearchPage.failure(query, error as? SearchProblem ?? .unreadable)
         }
+    }
+
+    private static func answer(for query: SearchQuery) async -> SearchAnswer? {
+        guard query.scope == .web, !query.isPanel else { return nil }
+        return await Answers.find(query.text, load: Search.fetch)
     }
 
     private func sendFont(_ name: String, _ url: URL, _ task: WKURLSchemeTask) {

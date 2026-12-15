@@ -2,7 +2,7 @@ import Foundation
 
 /// Разбор ответов источников. Чужой текст отсюда выходит без тегов, а в страницу попадает экранированным.
 enum SearchParser {
-    private static let webLimit = 20, imageLimit = 24, videoLimit = 16, newsLimit = 15
+    private static let webLimit = 20, imageLimit = 35, videoLimit = 16, newsLimit = 15
 
     // MARK: Сайты
 
@@ -59,6 +59,19 @@ enum SearchParser {
     }
 
     // MARK: Картинки
+
+    private struct BingImage: Decodable { var purl: String?, murl: String?, turl: String?, t: String? }
+
+    /// Картинки Bing: данные карточки лежат JSON-ом в её атрибуте `m`, как и на компьютере.
+    static func bingImages(_ body: String) -> [SearchItem] {
+        let found = body.components(separatedBy: "class=\"iusc\"").dropFirst().compactMap { card -> SearchItem? in
+            guard let raw = between(card, " m=\"", "\""),
+                  let item = try? JSONDecoder().decode(BingImage.self, from: Data(unescape(raw).utf8)),
+                  let thumb = item.turl.flatMap(secure), let url = item.purl.flatMap(page) else { return nil }
+            return SearchItem(title: clean(item.t ?? ""), url: url, note: Address.host(url), image: thumb, full: item.murl.flatMap(secure))
+        }
+        return Array(found.prefix(imageLimit))
+    }
 
     private struct Commons: Decodable {
         struct Query: Decodable { var pages: [String: Page] }

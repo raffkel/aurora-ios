@@ -40,13 +40,13 @@ enum SearchPage {
         SearchScope.allCases.map { scope in
             let url = SearchQuery(text: query.text, scope: scope, isPanel: query.isPanel).url?.absoluteString ?? ""
             let mark = scope == query.scope ? " class=\"on\" aria-current=\"page\"" : ""
-            return "<a href=\"\(escape(url))\"\(mark)>\(scope.title)</a>"
+            return "<a href=\"\(escape(url))\"\(mark)>\(icons[scope] ?? "")\(scope.title)</a>"
         }.joined()
     }
 
     // MARK: Вторая часть
 
-    static func results(_ query: SearchQuery, _ items: [SearchItem]) -> String {
+    static func results(_ query: SearchQuery, _ items: [SearchItem], answer: SearchAnswer? = nil) -> String {
         guard !items.isEmpty else {
             return finish(notice("Ничего не нашлось", "По запросу «\(query.text)» ничего нет. Попробуйте другие слова или другой раздел.", google(query)))
         }
@@ -54,13 +54,30 @@ enum SearchPage {
             let link = query.scope == .images ? "\(imageURL)?i=\(index)" : item.url.absoluteString
             return "<a class=\"item\" href=\"\(escape(link))\" style=\"--i:\(min(index, staggered))\">\(content(item, query))</a>"
         }
-        let list = "<p class=\"count\">\(query.scope.count(items.count))</p><div class=\"list\">\(rows.joined())</div>"
+        let card = answer.map { self.answer($0, query) } ?? ""
+        let list = card + "<p class=\"count\">\(query.scope.count(items.count))</p><div class=\"list\">\(rows.joined())</div>"
         return finish(list + "<footer>Не нашлось нужное? \(google(query))</footer>")
     }
 
     static func failure(_ query: SearchQuery, _ problem: SearchProblem) -> String {
         let again = "<a class=\"main\" href=\"\(escape(query.url?.absoluteString ?? ""))\">Повторить</a>"
         return finish(notice("Поиск не ответил", problem.text, again + google(query)))
+    }
+
+    /// Карточка «что это такое» над выдачей, как на компьютере.
+    private static func answer(_ answer: SearchAnswer, _ query: SearchQuery) -> String {
+        let picture = answer.image.map { "<span class=\"pic\"><img alt=\"\" src=\"\(escape($0.absoluteString))\"></span>" } ?? ""
+        let subtitle = answer.subtitle.isEmpty ? "" : "<p class=\"subtitle\">\(escape(answer.subtitle))</p>"
+        let related = answer.related.compactMap { title -> String? in
+            guard let url = SearchQuery(text: title).url else { return nil }
+            return "<a href=\"\(escape(url.absoluteString))\">\(escape(title))</a>"
+        }
+        let more = related.isEmpty ? "" : "<h3>Смотрите также</h3><div class=\"related\">\(related.joined())</div>"
+        return """
+        <section class="answer"><header><div><h2>\(escape(answer.title))</h2>\(subtitle)</div>\(picture)</header>\
+        <p class="text">\(marked(answer.text, answer.title))</p>\
+        <a class="source" href="\(escape(answer.url.absoluteString))"><i>W</i>Подробнее в Википедии</a>\(more)</section>
+        """
     }
 
     private static func finish(_ body: String) -> String { "<style>.wait{display:none!important}</style>\(body)</main></body></html>" }
@@ -83,7 +100,7 @@ enum SearchPage {
             let snippet = item.snippet.isEmpty ? "" : "<span class=\"snippet\">\(marked(item.snippet, query.text))</span>"
             return from(item.url) + title + snippet
         case .images:
-            return "<span class=\"pic\">\(image)</span>" + title
+            return "<span class=\"pic\">\(image)</span>" + title + (item.note.isEmpty ? "" : "<span class=\"by\">\(escape(item.note))</span>")
         case .videos:
             let time = item.duration.isEmpty ? "" : "<b>\(escape(item.duration))</b>"
             return "<span class=\"pic\">\(image)\(time)</span>" + title + note
@@ -121,6 +138,13 @@ enum SearchPage {
         [("&", "&amp;"), ("<", "&lt;"), (">", "&gt;"), ("\"", "&quot;"), ("'", "&#39;")]
             .reduce(text) { $0.replacingOccurrences(of: $1.0, with: $1.1) }
     }
+
+    private static let icons: [SearchScope: String] = [
+        .web: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"4\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/><rect x=\"13.5\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1.5\"/></svg>",
+        .images: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"14\" rx=\"2.5\"/><circle cx=\"9\" cy=\"10\" r=\"1.6\"/><path d=\"m20.5 16-4.5-4.5L7 19\"/></svg>",
+        .videos: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 5.5v13l10.5-6.5z\"/></svg>",
+        .news: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 3.5h7l4.5 4.5v12.5H7z\"/><path d=\"M14 3.5V8h4.5M10 13h5.5M10 16.5h5.5\"/></svg>",
+    ]
 
     private static let lens = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m16.5 16.5 4 4\"/></svg>"
 }

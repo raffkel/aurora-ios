@@ -3,24 +3,24 @@ import UIKit
 
 /// Те же цвета, что у Aurora для Windows.
 enum Theme {
-    static let background = dynamic(dark: 0x050507, light: 0xFAFAFC)
-    static let chrome = dynamic(dark: 0x0C0C13, light: 0xF6F6F9)
-    static let panel = dynamic(dark: 0x14141C, light: 0xFFFFFF)
-    static let text = dynamic(dark: 0xF4F5F8, light: 0x0E0F14)
-    static let secondary = dynamic(dark: 0xA2A6B6, light: 0x5C6272)
-    static let tertiary = dynamic(dark: 0x868B9E, light: 0x666C7B)
-    static let accent = dynamic(dark: 0x8F81FF, light: 0x5B4BFF)
+    static let background = dynamic(dark: 0x07050F, light: 0xF8F6FD)
+    static let chrome = dynamic(dark: 0x0C0917, light: 0xFFFFFF)
+    static let panel = dynamic(dark: 0x120E22, light: 0xFFFFFF)
+    static let text = dynamic(dark: 0xF5F2FD, light: 0x0E0F14)
+    static let secondary = dynamic(dark: 0xB7AFCF, light: 0x5C6272)
+    static let tertiary = dynamic(dark: 0x9289AE, light: 0x666C7B)
+    static let accent = dynamic(dark: 0x9D78FF, light: 0x6D3BF0)
     static let mint = dynamic(dark: 0x4FE3B0, light: 0x087A52)
     static let danger = dynamic(dark: 0xFF6B63, light: 0xC9343A)
     static let fill = tint(dark: 0.065, light: 0.05)
     static let fillStrong = tint(dark: 0.11, light: 0.085)
     static let line = tint(dark: 0.10, light: 0.09)
 
-    static let colors: [Color] = [0x7C6BFF, 0x6D84FF, 0x4FA8FF, 0x4FC6DB, 0x4FE3B0].map { Color(UIColor(hex: $0)) }
+    static let colors: [Color] = [0xA55CFF, 0x6F55FF, 0x3E7BFF, 0x4FA8FF, 0x4FE3B0].map { Color(UIColor(hex: $0)) }
     static let gradient = LinearGradient(colors: [colors[0], colors[2], colors[4]], startPoint: .leading, endPoint: .trailing)
     /// Белый текст на полной «авроре» не читается, поэтому кнопка берёт её тёмную часть.
     static let button = LinearGradient(
-        colors: [Color(UIColor(hex: 0x6A58F5)), Color(UIColor(hex: 0x3F6FE8))], startPoint: .leading, endPoint: .trailing)
+        colors: [Color(UIColor(hex: 0x7442F5)), Color(UIColor(hex: 0x5A28DB))], startPoint: .top, endPoint: .bottom)
 
     /// Onest: крупные заголовки — heavy, заголовки — bold, названия и кнопки — semibold, подписи — medium, текст — regular.
     /// Растёт вместе с размером текста в «Настройках».
@@ -71,7 +71,7 @@ enum Theme {
     }
 
     private static func tint(dark: CGFloat, light: CGFloat) -> Color {
-        Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(white: 1, alpha: dark) : UIColor(hex: 0x101117).withAlphaComponent(light) })
+        Color(UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: 0xA892FF).withAlphaComponent(dark * 1.25) : UIColor(hex: 0x101117).withAlphaComponent(light) })
     }
 }
 

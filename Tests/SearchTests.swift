@@ -46,6 +46,44 @@ final class SearchTests: XCTestCase {
         XCTAssertEqual(SearchParser.commons(Data("{}".utf8)), [])
     }
 
+    func testBingImagesKeepPageOriginalAndSite() {
+        let body = #"<a class="iusc" m="{&quot;purl&quot;:&quot;https://www.a.ru/cats?x=1&amp;y=2&quot;,&quot;murl&quot;:&quot;http://a.ru/cat.jpg&quot;,&quot;turl&quot;:&quot;http://ts3.mm.bing.net/th?id=1&quot;,&quot;t&quot;:&quot;Рыжий &amp;lt;b&amp;gt;кот&quot;}"></a><a class="iusc" m="{&quot;purl&quot;:&quot;javascript:alert(1)&quot;,&quot;turl&quot;:&quot;https://t/2&quot;}"></a><a class="iusc" m="{сломано"></a>"#
+        let images = SearchParser.bingImages(body)
+        XCTAssertEqual(images.count, 1)
+        XCTAssertEqual(images[0].url.absoluteString, "https://www.a.ru/cats?x=1&y=2")
+        XCTAssertEqual(images[0].full?.absoluteString, "https://a.ru/cat.jpg")
+        XCTAssertEqual(images[0].image?.absoluteString, "https://ts3.mm.bing.net/th?id=1")
+        XCTAssertEqual(images[0].note, "a.ru")
+        XCTAssertEqual(SearchParser.bingImages("<html>"), [])
+    }
+
+    func testAnswerSubjectAndTitleMatch() {
+        XCTAssertEqual(Answers.subject("Что такое магнитный поток?"), "магнитный поток")
+        XCTAssertEqual(Answers.subject("космос википедия"), "космос")
+        XCTAssertTrue(Answers.isAbout("Магнитный поток", "магнитного потока"))
+        XCTAssertTrue(Answers.isAbout("Rust (язык программирования)", "rust"))
+        XCTAssertFalse(Answers.isAbout("История магнитных исследований в России", "магнитный"))
+        XCTAssertEqual(Answers.subtitle("программа UNIX. Название унаследовано"), "Программа UNIX")
+    }
+
+    func testAnswerSkipsListsOfMeaningsAndShortensText() {
+        let long = String(repeating: "Слово слово слово слово. ", count: 30)
+        let json = #"{"query":{"pages":[{"ns":0,"title":"Лук","fullurl":"https://ru.wikipedia.org/wiki/1","extract":"Лук — это растение семейства луковых, известное с древности.","pageprops":{"disambiguation":""}},{"ns":0,"index":1,"title":"Космос","fullurl":"https://ru.wikipedia.org/wiki/2","extract":"\#(long)","thumbnail":{"source":"https://t/1.png"}}]}}"#
+        let answers = Answers.pages(Data(json.utf8)).compactMap(Answers.answer)
+        XCTAssertEqual(answers.map(\.title), ["Космос"])
+        XCTAssertLessThanOrEqual(answers[0].text.count, 421)
+        XCTAssertTrue(answers[0].text.hasSuffix("."))
+        XCTAssertEqual(answers[0].image?.absoluteString, "https://t/1.png")
+    }
+
+    func testAnswerCardIsEscapedAndLinksRelatedSearches() {
+        let answer = SearchAnswer(title: "<b>Кот</b>", text: "Кот — животное.", url: URL(string: "https://ru.wikipedia.org/wiki/Кот")!, related: ["Кошка"])
+        let page = SearchPage.results(SearchQuery(text: "кот"), [SearchItem(title: "A", url: URL(string: "https://a.com/")!)], answer: answer)
+        XCTAssertTrue(page.contains("&lt;b&gt;Кот&lt;/b&gt;"))
+        XCTAssertTrue(page.contains("Подробнее в Википедии"))
+        XCTAssertTrue(page.contains("aurora://search?q="))
+    }
+
     func testImagesOpenViewerInsteadOfSite() {
         let query = SearchQuery(text: "кот", scope: .images)
         let item = SearchItem(title: "Кот", url: URL(string: "https://commons.wikimedia.org/wiki/File:Cat.jpg")!)

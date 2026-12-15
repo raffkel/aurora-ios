@@ -108,6 +108,11 @@ enum Search {
         switch query.scope {
         case .web: return try await web(query.text)
         case .images:
+            let bing = "https://www.bing.com/images/async?first=0&count=35&mmasync=1&setlang=ru&cc=RU"
+            if let data = try? await load(bing, "q", query.text) {
+                let found = SearchParser.bingImages(text(data))
+                if !found.isEmpty { return found }
+            }
             let base = "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=24&prop=imageinfo&iiprop=url&iiurlwidth=480&format=json"
             return SearchParser.commons(try await load(base, "gsrsearch", query.text))
         case .videos: return try await videos(query.text)
@@ -151,6 +156,13 @@ enum Search {
             log.error("поиск: \(error.localizedDescription, privacy: .public)")
             throw error.code == .timedOut ? SearchProblem.slow : SearchProblem.offline
         }
+    }
+
+    /// Загрузка для краткого ответа: сбой — просто нет карточки.
+    static func fetch(_ url: URL) async -> Data? {
+        guard let (data, response) = try? await session.data(from: url),
+              (response as? HTTPURLResponse).map({ (200..<300).contains($0.statusCode) }) ?? true, data.count <= sizeLimit else { return nil }
+        return data
     }
 
     /// Подсказки к набранному. Без сети их просто не будет.
