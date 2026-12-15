@@ -212,8 +212,10 @@ final class Tab: NSObject, ObservableObject, Identifiable {
         guard let webView, let browser else { return }
         let controller = webView.configuration.userContentController
         controller.removeAllContentRuleLists()
+        controller.removeAllUserScripts()
         guard browser.isGuarded(target) else { return }
         for rules in browser.blocker.rules { controller.add(rules) }
+        controller.addUserScript(AdScripts.youtube)
     }
 }
 

@@ -12,11 +12,14 @@ final class Blocker: ObservableObject {
         ("easylist", "https://easylist.to/easylist/easylist.txt"),
         ("easyprivacy", "https://easylist.to/easylist/easyprivacy.txt"),
         ("ruadlist", "https://easylist-downloads.adblockplus.org/advblock.txt"),
+        // AdGuard: русские сайты и реклама, которую показывают только телефонам.
+        ("adguard-russian", "https://filters.adtidy.org/extension/safari/filters/1.txt"),
+        ("adguard-mobile", "https://filters.adtidy.org/extension/safari/filters/11.txt"),
     ]
     private static let maxAge: TimeInterval = 4 * 24 * 3600
     private static let updatedKey = "filtersUpdated"
     /// Меняется вместе с правилами перевода: старые скомпилированные списки тогда не годятся.
-    private static let version = 1
+    private static let version = 2
 
     @Published private(set) var state: State = .loading
     private(set) var rules: [WKContentRuleList] = []

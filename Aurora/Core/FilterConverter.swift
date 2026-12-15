@@ -36,8 +36,13 @@ struct FilterConverter {
     private static let content = ["image", "style-sheet", "script", "font", "raw", "svg-document", "media"]
     private static let types = [
         "image": ["image"], "stylesheet": ["style-sheet"], "script": ["script"], "font": ["font"],
-        "media": ["media"], "xmlhttprequest": ["raw"], "websocket": ["raw"], "ping": ["raw"],
+        "media": ["media"], "xmlhttprequest": ["raw"], "websocket": ["raw"], "ping": ["raw"], "other": ["raw"],
+        "object": ["media"], "subdocument": ["document"],
     ]
+    /// Не меняют, что блокировать, — их можно просто не учитывать.
+    private static let harmless: Set<String> = ["important", "match-case", "~match-case"]
+    /// Расширенный синтаксис AdGuard и uBlock: сценарии, стили, `:has()`. Safari его не выполнит.
+    private static let extended = try? NSRegularExpression(pattern: "#[%?$@+]|\\$\\$")
 
     private var blocks: [Rule] = []
     private var exceptions: [Rule] = []
@@ -68,11 +73,12 @@ struct FilterConverter {
 
     private mutating func addLine(_ line: String) {
         guard !line.isEmpty, !line.hasPrefix("!"), !line.hasPrefix("["), line.allSatisfy(\.isASCII) else { return }
+        let whole = NSRange(line.startIndex..., in: line)
         if line.contains("#@#") {
             spared.formUnion(line.components(separatedBy: "#@#").dropFirst())
         } else if line.contains("##") {
             addHiding(line)
-        } else if !line.contains("#?#"), !line.contains("#$#") {
+        } else if Self.extended?.firstMatch(in: line, range: whole) == nil {
             addNetwork(line)
         }
     }
@@ -112,19 +118,23 @@ struct FilterConverter {
     /// `false` — среди условий есть такое, которое Safari выразить не может.
     private static func apply(_ options: [String], to trigger: inout Rule.Trigger) -> Bool {
         var types: [String] = []
-        for option in options {
-            if option == "third-party" || option == "~first-party" {
+        for option in options where !harmless.contains(option) {
+            if ["third-party", "3p", "~first-party", "~1p"].contains(option) {
                 trigger.loadType = ["third-party"]
-            } else if option == "~third-party" || option == "first-party" {
+            } else if ["~third-party", "~3p", "first-party", "1p"].contains(option) {
                 trigger.loadType = ["first-party"]
             } else if option.hasPrefix("domain=") {
                 guard applyDomains(String(option.dropFirst(7)), to: &trigger) else { return false }
             } else if let known = Self.types[option] {
                 types += known
+                // Рамка внутри страницы, но никогда не сама страница, которую открыл человек.
+                if option == "subdocument" { trigger.loadContext = ["child-frame"] }
             } else {
                 return false
             }
         }
+        // Рамки нельзя смешать с остальным: условие «внутри страницы» задело бы и картинки.
+        if trigger.loadContext != nil, types != ["document"] { return false }
         if !types.isEmpty { trigger.resourceType = Array(Set(types)).sorted() }
         return true
     }
@@ -195,12 +205,20 @@ struct FilterConverter {
         )
     }
 
-    /// Только `.класс` и `#id`: одна ошибка в селекторе отменила бы всю пачку.
+    /// Класс, id или атрибут — `.ad`, `#box`, `[data-ad]`, `a[href*="ads."]`, `div.x > .y`.
+    private static let part = #"(?:[.#][A-Za-z_][A-Za-z0-9_-]*|\[[A-Za-z_][A-Za-z0-9_-]*(?:[*^$|~]?="[^"\\\[\]]*")?\])"#
+    private static let compound = "(?:[A-Za-z][A-Za-z0-9]*\(part)*|\(part)+)"
+    private static let selectorShape = try? NSRegularExpression(pattern: "^\(compound)(?:(?: | > | \\+ | ~ )\(compound))*$")
+    private static let partShape = try? NSRegularExpression(pattern: part)
+    private static let longestSelector = 200
+
+    /// Только то, что точно поймёт Safari: одна ошибка в селекторе отменила бы всю пачку.
+    /// Голый тег вроде `div` спрятал бы полсайта, поэтому нужен хотя бы класс, id или атрибут.
     static func isSimpleSelector(_ selector: String) -> Bool {
-        guard let mark = selector.first, mark == "." || mark == "#" else { return false }
-        let name = selector.dropFirst()
-        guard let first = name.first, first.isLetter || first == "_" else { return false }
-        return name.allSatisfy { $0.isLetter || $0.isNumber || $0 == "-" || $0 == "_" }
+        let range = NSRange(selector.startIndex..., in: selector)
+        guard selector.count <= longestSelector, selector.allSatisfy(\.isASCII),
+              selectorShape?.firstMatch(in: selector, range: range) != nil else { return false }
+        return partShape?.firstMatch(in: selector, range: range) != nil
     }
 
     private static func isDomain(_ text: String) -> Bool {

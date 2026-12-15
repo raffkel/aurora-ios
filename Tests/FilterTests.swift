@@ -19,9 +19,20 @@ final class FilterTests: XCTestCase {
     }
 
     func testSkipsWhatSafariCannotExpress() {
-        for line in ["! note", "[Adblock Plus 2.0]", "/ad[0-9]+/", "||a.com^$popup", "||a.com^$redirect=x", "a.com#?#div:has(b)", "##div > .x", "ad"] {
+        for line in ["! note", "[Adblock Plus 2.0]", "/ad[0-9]+/", "||a.com^$popup", "||a.com^$redirect=x", "a.com#?#div:has(b)", "##div", "##.a:has(b)", "a.com#%#//scriptlet(\"x\")", "a.com#$#.x { color: red }", "##div[style=\"a\"] .\"x", "ad"] {
             XCTAssertTrue(rules(line).isEmpty, line)
         }
+    }
+
+    func testRicherSelectorsAndOptions() throws {
+        let hidden = rules("##.ad\n##div.promo > .x\n##a[href*=\"ads.example\"]\n##[data-ad]").map(\.action.selector)
+        XCTAssertEqual(hidden, [#".ad, div.promo > .x, a[href*="ads.example"], [data-ad]"#])
+        let frame = try XCTUnwrap(rules("||ads.example.com^$subdocument,3p").first)
+        XCTAssertEqual(frame.trigger.resourceType, ["document"])
+        XCTAssertEqual(frame.trigger.loadContext, ["child-frame"])
+        XCTAssertEqual(frame.trigger.loadType, ["third-party"])
+        XCTAssertEqual(rules("||ads.example.com^$important,script").first?.trigger.resourceType, ["script"])
+        XCTAssertTrue(rules("||ads.example.com^$subdocument,image").isEmpty)
     }
 
     func testExceptionsComeLast() {
@@ -44,8 +55,8 @@ final class FilterTests: XCTestCase {
     @MainActor
     func testWebKitCompilesRules() async throws {
         var converter = FilterConverter()
-        converter.add("||ads.com^$third-party,script\n/ban*ner.$image,domain=a.com\n@@||ok.com^$domain=~b.com\n##.ad\na.com##.x\n|https://t.co/px|\n&ad_box=")
-        XCTAssertEqual(converter.rules().count, 7)
+        converter.add("||ads.com^$third-party,script\n/ban*ner.$image,domain=a.com\n@@||ok.com^$domain=~b.com\n##.ad\n##a[href*=\"ad.\"] > div.x\na.com##.x\n|https://t.co/px|\n&ad_box=\n||frames.com^$subdocument")
+        XCTAssertEqual(converter.rules().count, 8)
         let list = try await WKContentRuleListStore.default().compileContentRuleList(
             forIdentifier: "test", encodedContentRuleList: try converter.json())
         XCTAssertNotNil(list)
