@@ -122,9 +122,14 @@ enum Answers {
     }
 
     private static func firstParagraph(_ extract: String) -> String? {
-        let hidden: Set<Character> = ["\u{301}", "\u{2061}", "\u{200B}"]
+        // Ударение срастается с буквой в один символ, поэтому убирать его нужно по кодам, а не по буквам.
+        let hidden: Set<Unicode.Scalar> = ["\u{301}", "\u{2061}", "\u{200B}"]
         return extract.components(separatedBy: "\n").lazy
-            .map { line in String(line.filter { !hidden.contains($0) }).split(whereSeparator: \.isWhitespace).joined(separator: " ") }
+            .map { line in
+                var scalars = String.UnicodeScalarView()
+                scalars.append(contentsOf: line.unicodeScalars.filter { !hidden.contains($0) })
+                return String(scalars).split(whereSeparator: \.isWhitespace).joined(separator: " ")
+            }
             .first { $0.count > 30 }
     }
 

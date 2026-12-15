@@ -17,8 +17,13 @@ final class SearchFlowTests: XCTestCase {
         let pictures = app.webViews.links["Картинки"]
         XCTAssertTrue(pictures.waitForExistence(timeout: 20), app.debugDescription)
         pictures.tap()
+        // Картинка открывается в просмотре, а на сайт — по кнопке.
         openFirstResult()
-        XCTAssertTrue(app.buttons["Адрес: commons.wikimedia.org"].waitForExistence(timeout: 30), app.debugDescription)
+        let visit = app.buttons["Перейти на сайт"]
+        XCTAssertTrue(visit.waitForExistence(timeout: 15), app.debugDescription)
+        XCTAssertTrue(app.buttons["Скачать"].exists)
+        visit.tap()
+        XCTAssertTrue(address.waitForExistence(timeout: 30), app.debugDescription)
         app.buttons["Назад"].tap()
         XCTAssertTrue(app.buttons["Запрос: rust"].waitForExistence(timeout: 15), app.debugDescription)
         // Строка на самой странице тоже нажимается.
@@ -32,17 +37,19 @@ final class SearchFlowTests: XCTestCase {
     func testSidePanelKeepsResults() {
         app.buttons["Поиск сбоку"].tap()
         type("moon", into: app.textFields["Что найти?"])
-        let pictures = app.webViews.links["Картинки"]
-        XCTAssertTrue(pictures.waitForExistence(timeout: 20), app.debugDescription)
-        pictures.tap()
         openFirstResult()
-        XCTAssertTrue(app.buttons["Адрес: commons.wikimedia.org"].waitForExistence(timeout: 30), app.debugDescription)
+        XCTAssertTrue(address.waitForExistence(timeout: 30), app.debugDescription)
         XCTAssertFalse(app.buttons["Закрыть поиск"].exists)
         app.buttons["Поиск сбоку"].tap()
         XCTAssertTrue(result.waitForExistence(timeout: 10), app.debugDescription)
         sleep(3)
         app.buttons["Закрыть поиск"].tap()
-        XCTAssertTrue(app.buttons["Адрес: commons.wikimedia.org"].waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(address.waitForExistence(timeout: 5), app.debugDescription)
+    }
+
+    /// Адресная строка с открытым сайтом, какой бы он ни был.
+    private var address: XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Адрес: '")).firstMatch
     }
 
     /// Ссылка на результат — первая после четырёх разделов.

@@ -16,7 +16,7 @@ enum SearchStyle {
     a { color: inherit; text-decoration: none; }
     svg { width: 1.15rem; height: 1.15rem; flex: none; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
 
-    header { position: sticky; top: 0; z-index: 2; padding: 12px 16px 10px; background: var(--head); -webkit-backdrop-filter: blur(20px) saturate(1.5); border-bottom: 1px solid var(--line); }
+    body > header { position: sticky; top: 0; z-index: 2; padding: 12px 16px 10px; background: var(--head); -webkit-backdrop-filter: blur(20px) saturate(1.5); border-bottom: 1px solid var(--line); }
     .bar { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 18px; margin-bottom: 10px; border-radius: 25px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line), 0 6px 20px rgba(0,0,0,.12); }
     .bar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     nav { display: flex; gap: 4px; overflow-x: auto; margin: 0 -16px; padding: 0 16px; }
@@ -100,8 +100,8 @@ enum SearchStyle {
     .actions .main { color: #fff; font-weight: 600; background: var(--button); }
     footer { margin-top: 20px; padding-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--text-2); }
 
-    @media (min-width: 820px) { header { padding-left: calc(50% - 374px); padding-right: calc(50% - 374px); } }
-    .panel header { padding-top: 2px; }
+    @media (min-width: 820px) { body > header { padding-left: calc(50% - 374px); padding-right: calc(50% - 374px); } }
+    .panel > header { padding-top: 2px; }
     .panel nav a { padding: 0 12px; }
     .panel .images .list, .panel .images .wait, .panel .videos .list, .panel .videos .wait { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); }
     .panel nav a svg { display: none; }

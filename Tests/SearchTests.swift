@@ -74,6 +74,8 @@ final class SearchTests: XCTestCase {
         XCTAssertLessThanOrEqual(answers[0].text.count, 421)
         XCTAssertTrue(answers[0].text.hasSuffix("."))
         XCTAssertEqual(answers[0].image?.absoluteString, "https://t/1.png")
+        let accented = #"{"query":{"pages":[{"ns":0,"title":"Космос","fullurl":"https://ru.wikipedia.org/wiki/3","extract":"Ко\u0301смос — всё пространство за пределами атмосферы Земли."}]}}"#
+        XCTAssertEqual(Answers.pages(Data(accented.utf8)).compactMap(Answers.answer).first?.text, "Космос — всё пространство за пределами атмосферы Земли.")
     }
 
     func testAnswerCardIsEscapedAndLinksRelatedSearches() {
