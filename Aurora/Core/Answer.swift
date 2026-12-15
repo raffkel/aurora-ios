@@ -140,13 +140,17 @@ enum Answers {
     static func shorten(_ text: String) -> String {
         guard text.count > maxChars else { return text }
         let head = String(text.prefix(maxChars))
-        if let range = head.range(of: "[.!?](?= [А-ЯЁA-Z«])", options: [.regularExpression, .backwards]),
-           head.distance(from: head.startIndex, to: range.lowerBound) > 60 {
-            return String(head[...range.lowerBound])
+        // Последний конец предложения: за точкой пробел и заглавная буква.
+        let whole = NSRange(head.startIndex..., in: head)
+        if let last = sentenceEnd?.matches(in: head, range: whole).last, last.range.location > 60,
+           let range = Range(last.range, in: head) {
+            return String(head[..<range.upperBound])
         }
         let cut = head.range(of: " ", options: .backwards).map { String(head[..<$0.lowerBound]) } ?? head
         return cut.trimmingCharacters(in: CharacterSet(charactersIn: ",;:— ")) + "…"
     }
+
+    private static let sentenceEnd = try? NSRegularExpression(pattern: "[.!?](?= [А-ЯЁA-Z«])")
 
     private static func encode(_ text: String) -> String {
         var allowed = CharacterSet.alphanumerics
