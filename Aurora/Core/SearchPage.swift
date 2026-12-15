@@ -4,6 +4,16 @@ import Foundation
 enum SearchPage {
     /// Нажатие на строку в шапке: программа открывает свою адресную строку.
     static let editURL = "aurora://edit"
+    /// Нажатие на картинку: программа открывает свой просмотр, а на сайт — по кнопке. `aurora://image?i=3`.
+    static let imageURL = "aurora://image"
+
+    /// Номер картинки из адреса просмотра.
+    static func imageIndex(_ url: URL?) -> Int? {
+        guard let url, url.absoluteString.hasPrefix(imageURL + "?"),
+              let value = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "i" })?.value
+        else { return nil }
+        return Int(value).flatMap { $0 >= 0 ? $0 : nil }
+    }
     private static let staggered = 10
     private static let ghosts = 8
 
@@ -41,7 +51,8 @@ enum SearchPage {
             return finish(notice("Ничего не нашлось", "По запросу «\(query.text)» ничего нет. Попробуйте другие слова или другой раздел.", google(query)))
         }
         let rows = items.enumerated().map { index, item in
-            "<a class=\"item\" href=\"\(escape(item.url.absoluteString))\" style=\"--i:\(min(index, staggered))\">\(content(item, query))</a>"
+            let link = query.scope == .images ? "\(imageURL)?i=\(index)" : item.url.absoluteString
+            return "<a class=\"item\" href=\"\(escape(link))\" style=\"--i:\(min(index, staggered))\">\(content(item, query))</a>"
         }
         let list = "<p class=\"count\">\(query.scope.count(items.count))</p><div class=\"list\">\(rows.joined())</div>"
         return finish(list + "<footer>Не нашлось нужное? \(google(query))</footer>")

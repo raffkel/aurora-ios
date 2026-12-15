@@ -37,6 +37,8 @@ final class Browser: NSObject, ObservableObject {
     @Published var download: DownloadCard?
     /// Файл, открытый в просмотре после скачивания.
     @Published var preview: PreviewFile?
+    /// Картинки из выдачи, открытые в просмотре.
+    @Published var gallery: Gallery?
     private var historySave: Task<Void, Never>?
 
     init(storage: Storage = .standard) {

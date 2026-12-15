@@ -17,6 +17,11 @@ final class SearchHandler: NSObject, WKURLSchemeHandler {
     private var cache: [String: Saved] = [:]
     private var running: [ObjectIdentifier: Task<Void, Never>] = [:]
 
+    /// Картинки последней выдачи по запросу — для просмотра, даже если она уже устарела.
+    func images(for query: SearchQuery) -> [SearchItem] {
+        cache[SearchScope.images.rawValue + " " + query.text]?.items ?? []
+    }
+
     func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
         // Чужой сайт не может встроить поиск в себя: отвечаем только своей странице.
         guard let url = task.request.url, task.request.mainDocumentURL?.scheme == SearchQuery.scheme else {

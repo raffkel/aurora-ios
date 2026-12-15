@@ -64,6 +64,12 @@ final class Tab: NSObject, ObservableObject, Identifiable {
         load(url)
     }
 
+    /// Скачивает файл по адресу так же, как ссылку со страницы: с карточкой и просмотром.
+    func download(_ target: URL) {
+        guard let webView, let browser else { return }
+        webView.startDownload(using: URLRequest(url: target)) { $0.delegate = browser }
+    }
+
     private func load(_ target: URL) {
         let view = ensureWebView()
         if target.isFileURL { view.loadFileURL(target, allowingReadAccessTo: target.deletingLastPathComponent()) } else { view.load(URLRequest(url: target)) }
@@ -223,6 +229,9 @@ extension Tab: WKNavigationDelegate {
         if scheme == SearchQuery.scheme {
             // Строка запроса на странице поиска открывает адресную строку программы.
             if target.absoluteString == SearchPage.editURL, SearchQuery(webView.url) != nil { browser?.editRequests.send() }
+            if let index = SearchPage.imageIndex(target), let query = SearchQuery(webView.url) {
+                browser?.showImages(SearchHandler.shared.images(for: query), at: index)
+            }
             return SearchQuery(target) != nil && action.targetFrame?.isMainFrame == true ? .allow : .cancel
         }
         // Файл с диска открывает только сам человек, сайту он недоступен.

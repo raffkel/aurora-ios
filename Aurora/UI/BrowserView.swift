@@ -58,7 +58,8 @@ struct BrowserView: View {
         }
         .overlay(alignment: .bottom) { ToastView(browser: browser).padding(.bottom, 124).ignoresSafeArea(.keyboard) }
         .overlay(alignment: .bottom) { DownloadCardView(browser: browser).padding(.bottom, 116).ignoresSafeArea(.keyboard) }
-        .sheet(item: $browser.preview) { FilePreview(file: $0.url).ignoresSafeArea() }
+        .sheet(item: browser.gallery == nil ? $browser.preview : .constant(nil)) { FilePreview(file: $0.url).ignoresSafeArea() }
+        .fullScreenCover(item: $browser.gallery) { ImageViewer(browser: browser, gallery: $0) }
         .sheet(item: $panel) { panel in
             Group {
                 switch panel {
@@ -148,6 +149,10 @@ struct BrowserView: View {
             DispatchQueue.main.asyncAfter(deadline: .now() + 10) { openTabs() }
             DispatchQueue.main.asyncAfter(deadline: .now() + 15) { step(-1) }
             DispatchQueue.main.asyncAfter(deadline: .now() + 17) { startEditing() }
+        case "gallery":
+            DispatchQueue.main.asyncAfter(deadline: .now() + 10) {
+                if let query = SearchQuery(browser.active?.url) { browser.showImages(SearchHandler.shared.images(for: query), at: 0) }
+            }
         case "new": browser.newTab()
         case "edit": startEditing()
         case "side":

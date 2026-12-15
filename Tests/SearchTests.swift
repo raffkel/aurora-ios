@@ -46,6 +46,17 @@ final class SearchTests: XCTestCase {
         XCTAssertEqual(SearchParser.commons(Data("{}".utf8)), [])
     }
 
+    func testImagesOpenViewerInsteadOfSite() {
+        let query = SearchQuery(text: "кот", scope: .images)
+        let item = SearchItem(title: "Кот", url: URL(string: "https://commons.wikimedia.org/wiki/File:Cat.jpg")!)
+        let page = SearchPage.results(query, [item, item])
+        XCTAssertTrue(page.contains("href=\"aurora://image?i=1\""))
+        XCTAssertFalse(page.contains("href=\"https://commons"))
+        XCTAssertEqual(SearchPage.imageIndex(URL(string: "aurora://image?i=7")), 7)
+        XCTAssertNil(SearchPage.imageIndex(URL(string: "aurora://image?i=-1")))
+        XCTAssertNil(SearchPage.imageIndex(URL(string: "aurora://edit")))
+    }
+
     func testVideos() throws {
         let json = #"{"results":[{"content":"https://www.youtube.com/watch?v=1","title":"Т","duration":"1:02","uploader":"К","images":{"medium":"https://t/1"}},{"title":"без ссылки"}]}"#
         let items = try SearchParser.videos(Data(json.utf8))

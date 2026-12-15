@@ -63,7 +63,7 @@ enum SearchParser {
     private struct Commons: Decodable {
         struct Query: Decodable { var pages: [String: Page] }
         struct Page: Decodable { var title: String?, index: Int?, imageinfo: [Info]? }
-        struct Info: Decodable { var thumburl: String?, descriptionurl: String? }
+        struct Info: Decodable { var thumburl: String?, descriptionurl: String?, url: String? }
         var query: Query?
     }
 
@@ -73,7 +73,9 @@ enum SearchParser {
         let found = pages.sorted { ($0.index ?? .max) < ($1.index ?? .max) }.compactMap { item -> SearchItem? in
             guard let info = item.imageinfo?.first, let image = info.thumburl.flatMap(secure) else { return nil }
             let name = (item.title ?? "Без названия").replacingOccurrences(of: "File:", with: "").replacingOccurrences(of: "_", with: " ")
-            return SearchItem(title: (name as NSString).deletingPathExtension, url: info.descriptionurl.flatMap(page) ?? image, image: image)
+            return SearchItem(
+                title: (name as NSString).deletingPathExtension, url: info.descriptionurl.flatMap(page) ?? image, image: image,
+                full: info.url.flatMap(secure))
         }
         return Array(found.prefix(imageLimit))
     }

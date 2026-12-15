@@ -39,7 +39,8 @@ struct MacBrowserView: View {
         .ignoresSafeArea()
         .overlay(alignment: .bottom) { ToastView(browser: browser).padding(.bottom, 28) }
         .overlay(alignment: .bottomTrailing) { DownloadCardView(browser: browser).frame(maxWidth: 420).padding([.bottom, .trailing], 20) }
-        .sheet(item: $browser.preview) { FilePreview(file: $0.url).ignoresSafeArea() }
+        .sheet(item: browser.gallery == nil ? $browser.preview : .constant(nil)) { FilePreview(file: $0.url).ignoresSafeArea() }
+        .fullScreenCover(item: $browser.gallery) { ImageViewer(browser: browser, gallery: $0) }
         .sheet(item: $window.panel) { sheet($0) }
         .modifier(MacControls(scheme: browser.settings.theme.scheme))
         .onAppear {
