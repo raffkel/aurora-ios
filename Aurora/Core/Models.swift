@@ -18,6 +18,8 @@ struct Settings: Codable, Equatable {
     var adblock = true
     var suggestions = true
     var restoreTabs = true
+    /// Показывать скачанный файл сразу, как он готов.
+    var openDownloads = true
     /// Сайты, на которых реклама не блокируется.
     var allowedHosts: [String] = []
     /// Когда появился свой поиск, номер стал вторым.
@@ -36,6 +38,7 @@ extension Settings {
         adblock = try box.decodeIfPresent(Bool.self, forKey: .adblock) ?? adblock
         suggestions = try box.decodeIfPresent(Bool.self, forKey: .suggestions) ?? suggestions
         restoreTabs = try box.decodeIfPresent(Bool.self, forKey: .restoreTabs) ?? restoreTabs
+        openDownloads = try box.decodeIfPresent(Bool.self, forKey: .openDownloads) ?? openDownloads
         allowedHosts = try box.decodeIfPresent([String].self, forKey: .allowedHosts) ?? allowedHosts
     }
 }

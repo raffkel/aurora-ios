@@ -57,6 +57,8 @@ struct BrowserView: View {
             }
         }
         .overlay(alignment: .bottom) { ToastView(browser: browser).padding(.bottom, 124).ignoresSafeArea(.keyboard) }
+        .overlay(alignment: .bottom) { DownloadCardView(browser: browser).padding(.bottom, 116).ignoresSafeArea(.keyboard) }
+        .sheet(item: $browser.preview) { FilePreview(file: $0.url).ignoresSafeArea() }
         .sheet(item: $panel) { panel in
             Group {
                 switch panel {

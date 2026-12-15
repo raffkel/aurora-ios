@@ -31,7 +31,12 @@ final class Browser: NSObject, ObservableObject {
     /// Страница поиска просит открыть адресную строку.
     let editRequests = PassthroughSubject<Void, Never>()
     private let storage: Storage
-    private var downloads: [ObjectIdentifier: URL] = [:]
+    /// Идущие загрузки: куда пишет движок и какая карточка за ними следит.
+    var pending: [ObjectIdentifier: PendingDownload] = [:]
+    /// Карточка последней загрузки над нижней панелью.
+    @Published var download: DownloadCard?
+    /// Файл, открытый в просмотре после скачивания.
+    @Published var preview: PreviewFile?
     private var historySave: Task<Void, Never>?
 
     init(storage: Storage = .standard) {
@@ -274,75 +279,4 @@ final class Browser: NSObject, ObservableObject {
     }
 
     func hideToast() { toast = nil }
-}
-
-// MARK: - Загрузки
-
-extension Browser: WKDownloadDelegate {
-    func download(_ download: WKDownload, decideDestinationUsing response: URLResponse, suggestedFilename: String) async -> URL? {
-        let name = safeFileName(suggestedFilename)
-        // Движок пишет во временную папку: в «Загрузки» на Mac пускают только саму программу, да и недокачанное там ни к чему.
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
-        do {
-            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        } catch {
-            downloadFailed(error)
-            return nil
-        }
-        let target = folder.appendingPathComponent(name)
-        downloads[ObjectIdentifier(download)] = target
-        show("Загружается «\(name)»")
-        return target
-    }
-
-    func downloadDidFinish(_ download: WKDownload) {
-        guard let file = downloads.removeValue(forKey: ObjectIdentifier(download)) else { return }
-        do {
-            let place = try Self.keep(file, in: FileManager.default.urls(for: Self.downloadsPlace, in: .userDomainMask)[0])
-            show("«\(place.lastPathComponent)» — \(Self.downloadsName)")
-        } catch {
-            downloadFailed(error)
-        }
-    }
-
-    func download(_ download: WKDownload, didFailWithError error: Error, resumeData: Data?) {
-        if let file = downloads.removeValue(forKey: ObjectIdentifier(download)) {
-            try? FileManager.default.removeItem(at: file.deletingLastPathComponent())
-        }
-        downloadFailed(error)
-    }
-
-    private func downloadFailed(_ error: Error) {
-        show("Файл не загрузился")
-        log.error("загрузка: \(error.localizedDescription, privacy: .public)")
-    }
-
-    /// Переносит скачанное в папку человека и убирает за собой временную.
-    static func keep(_ file: URL, in folder: URL) throws -> URL {
-        let place = freePath(in: folder, name: file.lastPathComponent)
-        try FileManager.default.moveItem(at: file, to: place)
-        try? FileManager.default.removeItem(at: file.deletingLastPathComponent())
-        return place
-    }
-
-    #if targetEnvironment(macCatalyst)
-    private static let downloadsPlace = FileManager.SearchPathDirectory.downloadsDirectory
-    private static let downloadsName = "в папке «Загрузки»"
-    #else
-    private static let downloadsPlace = FileManager.SearchPathDirectory.documentDirectory
-    private static let downloadsName = "в программе «Файлы», папка Aurora"
-    #endif
-
-    /// WebKit откажется писать поверх существующего файла.
-    static func freePath(in folder: URL, name: String) -> URL {
-        let base = (name as NSString).deletingPathExtension
-        let type = (name as NSString).pathExtension
-        var candidate = folder.appendingPathComponent(name)
-        var number = 2
-        while FileManager.default.fileExists(atPath: candidate.path) {
-            candidate = folder.appendingPathComponent("\(base) \(number)" + (type.isEmpty ? "" : "." + type))
-            number += 1
-        }
-        return candidate
-    }
 }

@@ -24,6 +24,11 @@ struct SettingsView: View {
                 Section(header: Text("Вкладки").font(Theme.font(.footnote, .semibold))) {
                     Toggle(isOn: $browser.settings.restoreTabs) { SettingLabel("Восстанавливать при запуске", "arrow.counterclockwise", tint: 1) }
                 }
+                Section {
+                    Toggle(isOn: $browser.settings.openDownloads) { SettingLabel("Открывать после скачивания", "arrow.down.circle", tint: 2) }
+                } header: { Text("Загрузки").font(Theme.font(.footnote, .semibold)) } footer: {
+                    Text("Файлы сохраняются \(Browser.downloadsName)").font(Theme.font(.footnote))
+                }
                 adblock
                 #if targetEnvironment(macCatalyst)
                 DefaultBrowserSection()

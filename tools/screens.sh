@@ -32,6 +32,11 @@ for theme in dark light; do
   shoot "side-$theme" 12 -theme "$theme" -screen side
   shoot "tabs-$theme" 15 -theme "$theme" -screen tabs
 done
+# Загрузка: карточка с ходом, затем просмотр файла.
+fresh
+shoot download-going 4 -theme dark -open https://github.com/raffkel/aurora-ios/archive/refs/heads/mac.zip
+sleep 8
+xcrun simctl io "$phone" screenshot screens/download-done.png
 shoot opening-dark 2 -theme dark -open https://10.255.255.1/
 shoot problem-dark 10 -theme dark -open https://no-such-site.invalid/
 

@@ -30,6 +30,23 @@ final class StateTests: XCTestCase {
         XCTAssertEqual(history.visits.count, History.limit)
     }
 
+    func testOldSettingsOpenDownloadsByDefault() throws {
+        let old = try JSONDecoder().decode(Settings.self, from: Data(#"{"theme":"light","adblock":false}"#.utf8))
+        XCTAssertTrue(old.openDownloads)
+        XCTAssertFalse(old.adblock)
+    }
+
+    func testDownloadCardStatusFollowsProgress() {
+        var card = DownloadCard(name: "a.zip")
+        XCTAssertEqual(card.status, "Начинаю загрузку")
+        card.fraction = 0.426
+        XCTAssertEqual(card.status, "43 %")
+        card.state = .done
+        XCTAssertEqual(card.status, "Скачано")
+        card.state = .failed
+        XCTAssertEqual(card.status, "Не загрузилось")
+    }
+
     func testStorageRoundTripAndBrokenFile() throws {
         let storage = Storage(folder: folder)
         XCTAssertEqual(storage.load("settings", default: Settings()), Settings())
