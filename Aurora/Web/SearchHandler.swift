@@ -17,6 +17,10 @@ final class SearchHandler: NSObject, WKURLSchemeHandler {
     /// Выдача по запросу: возврат с сайта не должен искать заново. Живёт только в памяти.
     private var cache: [String: Saved] = [:]
     private var running: [ObjectIdentifier: Task<Void, Never>] = [:]
+    /// Ответ нейронки над выдачей: настройка из программы.
+    var aiEnabled = true
+    /// Готовые ответы нейронки: возврат на выдачу не спрашивает её заново.
+    private var aiCache: [String: String] = [:]
 
     /// Картинки последней выдачи по запросу — для просмотра, даже если она уже устарела.
     func images(for query: SearchQuery) -> [SearchItem] {
@@ -49,16 +53,44 @@ final class SearchHandler: NSObject, WKURLSchemeHandler {
         send(head: "text/html; charset=utf-8", url, task)
         task.didReceive(Data(SearchPage.head(query).utf8))
         let refresh = task.request.cachePolicy == .reloadIgnoringLocalCacheData
-        let body = await results(query, refresh: refresh)
-        guard running.removeValue(forKey: key) != nil else { return }
+        let wantsAI = aiEnabled && query.scope == .web && !query.isPanel
+        let (body, items) = await results(query, refresh: refresh, ai: wantsAI)
+        guard running[key] != nil else { return }
         task.didReceive(Data(body.utf8))
+        if wantsAI, !items.isEmpty { await writeAI(query, items, task, key, refresh: refresh) }
+        guard running.removeValue(forKey: key) != nil else { return }
         task.didFinish()
     }
 
-    private func results(_ query: SearchQuery, refresh: Bool) async -> String {
+    /// Ответ нейронки дописывается в открытую страницу по мере написания.
+    private func writeAI(_ query: SearchQuery, _ items: [SearchItem], _ task: WKURLSchemeTask, _ key: ObjectIdentifier, refresh: Bool) async {
+        let name = query.text
+        if !refresh, let saved = aiCache[name] {
+            task.didReceive(Data(SearchPage.aiDone(AiAnswer.html(saved, items)).utf8))
+            return
+        }
+        var text = ""
+        do {
+            for try await piece in AiAnswer.stream(query.text, items) {
+                guard running[key] != nil else { return }
+                if text.isEmpty { task.didReceive(Data(SearchPage.aiStarted.utf8)) }
+                text += piece
+                task.didReceive(Data(SearchPage.aiPiece(piece).utf8))
+            }
+            guard running[key] != nil else { return }
+            if aiCache.count >= Self.cacheLimit { aiCache = [:] }
+            aiCache[name] = text
+            task.didReceive(Data(SearchPage.aiDone(AiAnswer.html(text, items)).utf8))
+        } catch {
+            guard running[key] != nil else { return }
+            task.didReceive(Data(SearchPage.aiFailed((error as? AiAnswer.Failure)?.text ?? AiAnswer.Failure.broken.text).utf8))
+        }
+    }
+
+    private func results(_ query: SearchQuery, refresh: Bool, ai: Bool) async -> (String, [SearchItem]) {
         let key = query.scope.rawValue + " " + query.text
         if !refresh, let saved = cache[key], -saved.date.timeIntervalSinceNow < Self.freshness {
-            return SearchPage.results(query, saved.items, answer: saved.answer)
+            return (SearchPage.results(query, saved.items, answer: saved.answer, ai: ai), saved.items)
         }
         do {
             // Ответ из Википедии ищется одновременно с выдачей и только во «Всём».
@@ -67,9 +99,9 @@ final class SearchHandler: NSObject, WKURLSchemeHandler {
             let found = await answer
             if cache.count >= Self.cacheLimit { cache = [:] }
             if !items.isEmpty { cache[key] = Saved(date: Date(), items: items, answer: found) }
-            return SearchPage.results(query, items, answer: found)
+            return (SearchPage.results(query, items, answer: found, ai: ai && !items.isEmpty), items)
         } catch {
-            return SearchPage.failure(query, error as? SearchProblem ?? .unreadable)
+            return (SearchPage.failure(query, error as? SearchProblem ?? .unreadable), [])
         }
     }
 

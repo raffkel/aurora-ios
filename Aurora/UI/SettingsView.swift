@@ -9,15 +9,18 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                AccountRow(account: browser.account)
                 Section(header: Text("Внешний вид").font(Theme.font(.footnote, .semibold))) {
                     Picker("Тема", selection: $browser.settings.theme) { ForEach(ThemeMode.allCases) { Text($0.title).tag($0) } }
                         .pickerStyle(.segmented)
+                    Toggle(isOn: $browser.settings.splash) { SettingLabel("Заставка при запуске", "sparkles", tint: 2) }
                 }
                 Section {
                     Picker(selection: $browser.settings.engine) { ForEach(SearchEngine.allCases) { Text($0.title).tag($0) } } label: {
                         SettingLabel("Поисковая система", "magnifyingglass", tint: 2)
                     }
                     Toggle(isOn: $browser.settings.suggestions) { SettingLabel("Подсказки поиска", "text.bubble", tint: 3) }
+                    Toggle(isOn: $browser.settings.aiAnswers) { SettingLabel("Ответ нейронки в поиске", "wand.and.stars", tint: 0) }
                 } header: { Text("Поиск").font(Theme.font(.footnote, .semibold)) } footer: {
                     Text(searchNote).font(Theme.font(.footnote))
                 }
@@ -59,7 +62,8 @@ struct SettingsView: View {
     private var searchNote: String {
         let tips = " В приватных вкладках подсказки выключены."
         guard browser.settings.engine == .aurora else { return "Набранный текст отправляется поисковой системе." + tips }
-        return "Поиск Aurora показывает выдачу сам, без рекламы. Запросы уходят в DuckDuckGo, Bing и Wikimedia Commons." + tips
+        let ai = browser.settings.aiAnswers ? " Нейронке Pollinations уходят запрос и начало выдачи." : ""
+        return "Поиск Aurora показывает выдачу сам, без рекламы. Запросы уходят в DuckDuckGo, Bing и Wikimedia Commons." + ai + tips
     }
 
     private var signature: some View {
@@ -93,6 +97,28 @@ struct SettingsView: View {
         case .loading: return "Загружаю списки рекламы: в первый раз это занимает до минуты."
         case .ready: return "Списки EasyList, EasyPrivacy и RuAdList обновляются сами." + exceptions
         case .failed: return "Списки рекламы не загрузились. Aurora попробует снова при следующем запуске."
+        }
+    }
+}
+
+/// Аккаунт вверху настроек: аватарка, имя и состояние синхронизации.
+private struct AccountRow: View {
+    @ObservedObject var account: Account
+
+    var body: some View {
+        Section {
+            NavigationLink { AccountView(account: account) } label: {
+                HStack(spacing: 14) {
+                    AvatarView(account: account, size: 52)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(account.isSignedIn ? account.displayName : "Войти в аккаунт")
+                            .font(Theme.font(.headline, .semibold)).foregroundColor(Theme.text).lineLimit(1)
+                        Text(account.isSignedIn ? account.state.text : "Закладки, история и профиль на всех устройствах")
+                            .font(Theme.font(.footnote)).foregroundColor(Theme.secondary).lineLimit(2)
+                    }
+                }
+                .padding(.vertical, 4)
+            }
         }
     }
 }

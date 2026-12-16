@@ -24,6 +24,10 @@ struct Settings: Codable, Equatable {
     var allowedHosts: [String] = []
     /// Когда появился свой поиск, номер стал вторым.
     var edition = 2
+    /// Заставка при каждом запуске. Первый раз она показывается сама.
+    var splash = false
+    /// Ответ нейронки над выдачей: бесплатный сервис, без ключа.
+    var aiAnswers = true
 }
 
 extension Settings {
@@ -40,6 +44,8 @@ extension Settings {
         restoreTabs = try box.decodeIfPresent(Bool.self, forKey: .restoreTabs) ?? restoreTabs
         openDownloads = try box.decodeIfPresent(Bool.self, forKey: .openDownloads) ?? openDownloads
         allowedHosts = try box.decodeIfPresent([String].self, forKey: .allowedHosts) ?? allowedHosts
+        splash = try box.decodeIfPresent(Bool.self, forKey: .splash) ?? splash
+        aiAnswers = try box.decodeIfPresent(Bool.self, forKey: .aiAnswers) ?? aiAnswers
     }
 }
 
@@ -68,7 +74,8 @@ struct Session: Codable, Equatable {
 
 /// История: каждый адрес встречается один раз, свежие — в начале.
 struct History: Codable, Equatable {
-    static let limit = 2000
+    /// Как на компьютере: иначе старые страницы из облака считались бы удалёнными здесь.
+    static let limit = 3000
     private(set) var visits: [Visit] = []
 
     mutating func record(_ url: URL, title: String, date: Date = Date()) {
@@ -84,6 +91,11 @@ struct History: Codable, Equatable {
 
     mutating func remove(_ url: URL) { visits.removeAll { $0.url == url } }
     mutating func clear() { visits = [] }
+
+    /// Историю прислал аккаунт: свежие — в начале.
+    mutating func replace(_ list: [Visit]) {
+        visits = Array(list.sorted { $0.date > $1.date }.prefix(Self.limit))
+    }
 
     func search(_ text: String, limit: Int = .max) -> [Visit] {
         let query = text.trimmingCharacters(in: .whitespaces)

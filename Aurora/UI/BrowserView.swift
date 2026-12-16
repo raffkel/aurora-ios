@@ -10,6 +10,11 @@ struct BrowserView: View {
     @State private var isEditing = false
     @State private var showsTabs = false
     @State private var panel: Panel?
+    /// Первый запуск или включено в настройках. При снимках экранов — только по просьбе.
+    @State private var showsSplash = BrowserView.isDemo ? UserDefaults.standard.string(forKey: "screen") == "splash" : !UserDefaults.standard.bool(forKey: BrowserView.splashKey)
+    static let splashKey = "splash-shown"
+    /// Запуск для снимков и тестов: тема передаётся параметром.
+    static var isDemo: Bool { UserDefaults.standard.string(forKey: "theme") != nil }
     @State private var pageFrame = CGRect.zero
     @State private var shot: UIImage?
     /// Край, с которого въезжает соседняя вкладка. `nil` — вкладка меняется сразу.
@@ -55,6 +60,16 @@ struct BrowserView: View {
                     .transition(.opacity)
                     .zIndex(3)
             }
+            if !showsSplash, !Self.isDemo || UserDefaults.standard.string(forKey: "screen") == "welcome" {
+                AccountGate(account: browser.account).zIndex(4)
+            }
+            if showsSplash {
+                SplashView {
+                    showsSplash = false
+                    UserDefaults.standard.set(true, forKey: Self.splashKey)
+                }
+                .zIndex(5)
+            }
         }
         .overlay(alignment: .bottom) { ToastView(browser: browser).padding(.bottom, 124).ignoresSafeArea(.keyboard) }
         .overlay(alignment: .bottom) { DownloadCardView(browser: browser).padding(.bottom, 116).ignoresSafeArea(.keyboard) }
@@ -72,7 +87,10 @@ struct BrowserView: View {
         }
         .environment(\.font, Theme.font(.body))
         .preferredColorScheme(scheme)
-        .onAppear(perform: openDemoScreen)
+        .onAppear {
+            if browser.settings.splash, !Self.isDemo { showsSplash = true }
+            openDemoScreen()
+        }
         .onChange(of: entry, perform: turnPage)
         .onOpenURL(perform: receive)
         .onReceive(browser.editRequests) { startEditing() }
@@ -163,6 +181,17 @@ struct BrowserView: View {
         default: break
         }
         #endif
+    }
+}
+
+/// Окно входа при первом запуске, пока человек не вошёл или не нажал «Позже».
+private struct AccountGate: View {
+    @ObservedObject var account: Account
+
+    var body: some View {
+        if account.asksToSignIn, !account.isSignedIn {
+            WelcomeView(account: account).transition(.opacity)
+        }
     }
 }
 

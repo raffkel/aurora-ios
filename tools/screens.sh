@@ -31,7 +31,9 @@ for theme in dark light; do
   shoot "news-$theme" 12 -theme "$theme" -open "aurora://search?q=%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81&t=news"
   shoot "side-$theme" 12 -theme "$theme" -screen side
   shoot "tabs-$theme" 15 -theme "$theme" -screen tabs
+  shoot "welcome-$theme" 6 -theme "$theme" -screen welcome
 done
+shoot splash-dark 1 -theme dark -screen splash
 # Просмотр картинки из выдачи.
 shoot gallery-dark 16 -theme dark -screen gallery -open "aurora://search?q=%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81&t=images"
 # Загрузка: карточка с ходом, затем просмотр файла.

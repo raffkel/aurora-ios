@@ -46,7 +46,8 @@ enum SearchPage {
 
     // MARK: Вторая часть
 
-    static func results(_ query: SearchQuery, _ items: [SearchItem], answer: SearchAnswer? = nil) -> String {
+    /// С `ai` страница остаётся открытой: следом по частям придёт ответ нейронки.
+    static func results(_ query: SearchQuery, _ items: [SearchItem], answer: SearchAnswer? = nil, ai: Bool = false) -> String {
         guard !items.isEmpty else {
             return finish(notice("Ничего не нашлось", "По запросу «\(query.text)» ничего нет. Попробуйте другие слова или другой раздел.", google(query)))
         }
@@ -56,7 +57,25 @@ enum SearchPage {
         }
         let card = answer.map { self.answer($0, query) } ?? ""
         let list = card + "<p class=\"count\">\(query.scope.count(items.count))</p><div class=\"list\">\(rows.joined())</div>"
-        return finish(list + "<footer>Не нашлось нужное? \(google(query))</footer>")
+        let body = list + "<footer>Не нашлось нужное? \(google(query))</footer>"
+        return ai ? hideWait + body + aiOpen : finish(body)
+    }
+
+    // MARK: Ответ нейронки
+
+    /// Карточка стоит в конце разметки, а на экране — над выдачей: текст дописывается в неё, пока выдача уже видна.
+    private static let aiOpen = "<section class=\"ai\" aria-live=\"polite\"><h2><i></i>Ответ нейронки</h2><p class=\"think\">Нейронка пишет ответ</p><p class=\"draft\">"
+    private static let aiClose = "<style>.ai .draft,.ai .think{display:none}</style></main></body></html>"
+    static let aiStarted = "<style>.ai .think{display:none}</style>"
+
+    static func aiPiece(_ text: String) -> String { escape(text) }
+
+    static func aiDone(_ html: String) -> String {
+        "</p><div class=\"final\">\(html)</div><p class=\"by\">Нейронка может ошибаться: проверяйте по источникам</p></section>" + aiClose
+    }
+
+    static func aiFailed(_ text: String) -> String {
+        "</p><p class=\"fail\">\(escape(text))</p></section>" + aiClose
     }
 
     static func failure(_ query: SearchQuery, _ problem: SearchProblem) -> String {
@@ -80,7 +99,8 @@ enum SearchPage {
         """
     }
 
-    private static func finish(_ body: String) -> String { "<style>.wait{display:none!important}</style>\(body)</main></body></html>" }
+    private static let hideWait = "<style>.wait{display:none!important}</style>"
+    private static func finish(_ body: String) -> String { "\(hideWait)\(body)</main></body></html>" }
 
     private static func notice(_ title: String, _ text: String, _ actions: String) -> String {
         "<section class=\"notice\"><div class=\"halo\">\(lens)</div><h1>\(title)</h1><p>\(escape(text))</p><div class=\"actions\">\(actions)</div></section>"

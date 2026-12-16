@@ -38,6 +38,8 @@ struct AuroraApp: App {
         #endif
         .onChange(of: phase) { phase in
             if phase == .background { browser.saveAll() }
+            // Вернулись в программу: заодно забираем то, что поменяли на компьютере.
+            if phase == .active { browser.account.start() }
         }
     }
 }

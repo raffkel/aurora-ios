@@ -27,6 +27,8 @@ final class Browser: NSObject, ObservableObject {
     @Published var settings: Settings { didSet { settingsChanged(from: oldValue) } }
 
     let blocker = Blocker()
+    /// Аккаунт: закладки и история синхронизируются с компьютером и плеером Lyra.
+    let account = Account()
     let side = SideSearch()
     /// Страница поиска просит открыть адресную строку.
     let editRequests = PassthroughSubject<Void, Never>()
@@ -48,8 +50,11 @@ final class Browser: NSObject, ObservableObject {
         history = storage.load("history", default: History())
         super.init()
         side.browser = self
+        account.browser = self
+        SearchHandler.shared.aiEnabled = settings.aiAnswers
         restore()
         blocker.onReady = { [weak self] in self?.refreshRules() }
+        account.start()
         Task { await blocker.start() }
     }
 
@@ -177,6 +182,7 @@ final class Browser: NSObject, ObservableObject {
     /// Программу свернули: больше такой возможности может не быть.
     func saveAll() {
         historySave?.cancel()
+        account.changed()
         storage.save("history", history)
         saveSession()
     }
@@ -187,6 +193,7 @@ final class Browser: NSObject, ObservableObject {
         guard !tab.isPrivate, tab.problem == nil, let url = tab.url, url.scheme?.hasPrefix("http") == true else { return }
         history.record(url, title: tab.displayTitle)
         saveHistorySoon()
+        account.changed()
         saveSession()
     }
 
@@ -198,6 +205,7 @@ final class Browser: NSObject, ObservableObject {
     func removeVisit(_ visit: Visit) {
         history.remove(visit.url)
         saveHistorySoon()
+        account.changed()
     }
 
     private func saveHistorySoon() {
@@ -218,6 +226,7 @@ final class Browser: NSObject, ObservableObject {
         } else {
             bookmarks.insert(Bookmark(url: url, title: tab.displayTitle), at: 0)
             storage.save("bookmarks", bookmarks)
+            account.changed()
             show("Добавлено в закладки")
         }
     }
@@ -226,11 +235,59 @@ final class Browser: NSObject, ObservableObject {
         guard let index = bookmarks.firstIndex(of: bookmark) else { return }
         bookmarks.remove(at: index)
         storage.save("bookmarks", bookmarks)
+        account.changed()
         show("Закладка удалена") { [weak self] in
             guard let self else { return }
             self.bookmarks.insert(bookmark, at: min(index, self.bookmarks.count))
             self.storage.save("bookmarks", self.bookmarks)
+            self.account.changed()
         }
+    }
+
+    // MARK: Аккаунт
+
+    /// Свои закладки и история в облачном формате. Число посещений телефон не считает: берём известное.
+    func accountSnapshot(remote: Snapshot, base: Snapshot?) -> Snapshot {
+        var counts: [String: Int] = [:]
+        for visit in (base?.history ?? []) + remote.history { counts[visit.url] = max(counts[visit.url] ?? 0, visit.visits) }
+        let marks = bookmarks.map { CloudBookmark(url: $0.url.absoluteString, title: $0.title) }
+        let visits = history.visits.map { visit in
+            CloudVisit(url: visit.url.absoluteString, title: visit.title, visits: max(counts[visit.url.absoluteString] ?? 1, 1),
+                       last_visit: Int(visit.date.timeIntervalSince1970))
+        }
+        // Настройки компьютера телефон не трогает: передаёт их как есть.
+        let settings = remote.settings.isEmpty ? (base?.settings ?? [:]) : remote.settings
+        return Snapshot(settings: settings, bookmarks: marks, history: visits)
+    }
+
+    func applyAccount(_ merged: Merge.Result, from local: Snapshot) {
+        let target = merged.snapshot
+        if target.bookmarks != local.bookmarks {
+            bookmarks = target.bookmarks.compactMap { mark in URL(string: mark.url).map { Bookmark(url: $0, title: mark.title) } }
+            storage.save("bookmarks", bookmarks)
+        }
+        if target.history != local.history || !merged.dropHistory.isEmpty {
+            history.replace(target.history.compactMap { visit in
+                URL(string: visit.url).map { Visit(url: $0, title: visit.title, date: Date(timeIntervalSince1970: TimeInterval(visit.last_visit))) }
+            })
+            storage.save("history", history)
+        }
+    }
+
+    /// Выход из аккаунта: на устройстве не остаётся ни закладок, ни истории, ни входов на сайтах.
+    func wipeAccountData() {
+        historySave?.cancel()
+        bookmarks = []
+        history.clear()
+        closed = []
+        storage.save("bookmarks", bookmarks)
+        storage.save("history", history)
+        let old = tabs
+        tabs = []
+        old.forEach { $0.close() }
+        newTab()
+        WKWebsiteDataStore.default().removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(), modifiedSince: .distantPast) {}
+        forgetPrivateData()
     }
 
     func clearData() {
@@ -248,6 +305,7 @@ final class Browser: NSObject, ObservableObject {
         guard settings != old else { return }
         storage.save("settings", settings)
         if settings.adblock != old.adblock || settings.allowedHosts != old.allowedHosts { refreshRules() }
+        SearchHandler.shared.aiEnabled = settings.aiAnswers
     }
 
     func isGuarded(_ url: URL?) -> Bool {

@@ -47,6 +47,13 @@ struct MainMenu: View {
                     UIPasteboard.general.url = url
                     browser.show("Ссылка скопирована")
                 } label: { Label("Скопировать ссылку", systemImage: "link") }
+                Button { Translator.toggle(tab, browser: browser) } label: {
+                    switch tab.translation {
+                    case .off: Label("Перевести на русский", systemImage: "character.bubble")
+                    case .busy: Label("Перевожу… Показать оригинал", systemImage: "character.bubble")
+                    case .on: Label("Показать оригинал", systemImage: "character.bubble.fill")
+                    }
+                }
             }
         }
         Section {

@@ -23,6 +23,10 @@ final class Tab: NSObject, ObservableObject, Identifiable {
     @Published var problem: PageProblem?
     @Published var snapshot: UIImage?
     @Published private(set) var webView: WKWebView?
+    /// Перевод страницы на русский: выключен, идёт или готов.
+    @Published var translation: Translation = .off
+    /// Номер текущего перевода: ответ для прежней страницы отбрасывается.
+    var translationRun = 0
 
     private var watchers: Set<AnyCancellable> = []
 
@@ -261,6 +265,8 @@ extension Tab: WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
         problem = nil
+        translationRun += 1
+        translation = .off
         if isOpening { revealWhenPainted(webView) }
         if let committed = webView.url, committed.scheme != "about" { url = committed }
     }

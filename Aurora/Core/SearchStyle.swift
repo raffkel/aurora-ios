@@ -105,6 +105,25 @@ enum SearchStyle {
     .panel nav a { padding: 0 12px; }
     .panel .images .list, .panel .images .wait, .panel .videos .list, .panel .videos .wait { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); }
     .panel nav a svg { display: none; }
+    main.web:has(> .ai) { display: flex; flex-direction: column; }
+    main.web:has(> .ai) > .answer { order: -2; }
+    main.web:has(> .ai) > .ai { order: -1; }
+    .ai { margin: 0 0 16px; padding: 16px 18px 14px; border-radius: 20px; background: radial-gradient(70% 80% at 0 0, var(--soft), transparent), var(--panel); box-shadow: inset 0 0 0 1px var(--line-2), var(--hairline); animation: rise .42s cubic-bezier(.2,.8,.2,1) backwards; }
+    .ai h2 { display: flex; align-items: center; gap: 8px; font-size: .78rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-2); }
+    .ai h2 i { width: 9px; height: 9px; border-radius: 50%; background: linear-gradient(135deg, #A55CFF, #3E7BFF 60%, #4FE3B0); box-shadow: 0 0 10px var(--glow); }
+    .ai .think { margin-top: 10px; font-size: .92rem; color: var(--text-3); animation: breathe 1.4s ease-in-out infinite alternate; }
+    @keyframes breathe { from { opacity: .45; } to { opacity: 1; } }
+    .ai .draft { margin-top: 10px; font-size: .95rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ai .draft:empty { display: none; }
+    .ai .final { margin-top: 10px; font-size: .95rem; line-height: 1.55; overflow-wrap: anywhere; -webkit-user-select: text; text-wrap: pretty; }
+    .ai .final p + p, .ai .final ul + p, .ai .final p + ul { margin-top: 8px; }
+    .ai .final ul { padding-left: 20px; }
+    .ai .final li + li { margin-top: 4px; }
+    .ai .final b { font-weight: 600; }
+    .ai .final code { font-size: .88em; padding: 1px 5px; border-radius: 6px; background: var(--fill-2); }
+    .ai sup a { display: inline-block; min-width: 18px; margin-left: 2px; padding: 0 4px; border-radius: 6px; font-size: .7rem; font-weight: 600; line-height: 1.5; text-align: center; color: var(--link); background: var(--fill-2); }
+    .ai .by, .ai .fail { margin-top: 10px; font-size: .8rem; color: var(--text-3); }
+    @media (prefers-reduced-motion: reduce) { .ai, .ai .think { animation: none; } }
     @media (prefers-reduced-motion: reduce) { .item, .notice, .answer, .ghost i { animation: none; } nav a:active, .related a:active { transform: none; } .item:active { transform: none; } }
     """
 }
