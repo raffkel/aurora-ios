@@ -44,7 +44,9 @@ jobs:
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | tee test.log | grep -E "error:|warning: |Test Case|\*\*|^(easy|ru)"
 
       - name: Снимки экранов
-        run: bash tools/screens.sh "$SIMULATOR"
+        run: |
+          set -o pipefail
+          bash -x tools/screens.sh "$SIMULATOR" 2>&1 | tee screens.log
 
       - name: Поиск нажатиями
         continue-on-error: true
@@ -98,7 +100,7 @@ jobs:
         if: always()
         run: |
           mkdir -p out
-          for item in test.log search.log link.log release.log screens Aurora.ipa; do
+          for item in test.log screens.log search.log link.log release.log screens Aurora.ipa; do
             if [ -e "$item" ]; then cp -R "$item" out/; fi
           done
           echo "$GITHUB_SHA ${{ job.status }}" > out/status.txt
