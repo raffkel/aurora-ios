@@ -1,0 +1,723 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild build -project Aurora.xcodeproj -scheme AuroraMac -configuration Debug -destination "platform=macOS,variant=Mac Catalyst" -derivedDataPath build CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = -
+    CODE_SIGN_STYLE = Manual
+    DEVELOPMENT_TEAM = 
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, variant:Mac Catalyst, id:8026018e00fd523ee098bc4a1a62b4aeed8c6311, name:My Mac }
+{ platform:macOS, arch:x86_64, variant:Mac Catalyst, id:8026018e00fd523ee098bc4a1a62b4aeed8c6311, name:My Mac }
+note: Using codesigning identity override: -
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (1 target)
+    Target 'AuroraMac' in project 'Aurora' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: c2a58ad2a420eb4ff77876af0e4e9527
+Build description path: /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/XCBuildData/c2a58ad2a420eb4ff77876af0e4e9527.xcbuilddata
+CreateBuildDirectory /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst
+    cd /Users/runner/work/aurora-ios/aurora-ios/Aurora.xcodeproj
+    builtin-create-build-directory /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst
+
+CreateBuildDirectory /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-maccatalyst
+    cd /Users/runner/work/aurora-ios/aurora-ios/Aurora.xcodeproj
+    builtin-create-build-directory /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-maccatalyst
+
+WriteAuxiliaryFile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/Aurora-aa40d2eda387253a1de019e0e77d2c76-VFS-maccatalyst/all-product-headers.yaml
+    cd /Users/runner/work/aurora-ios/aurora-ios/Aurora.xcodeproj
+    write-file /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/Aurora-aa40d2eda387253a1de019e0e77d2c76-VFS-maccatalyst/all-product-headers.yaml
+
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk /Users/runner/work/aurora-ios/aurora-ios/build/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache
+    cd /Users/runner/work/aurora-ios/aurora-ios/Aurora.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -o /Users/runner/work/aurora-ios/aurora-ios/build/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache
+
+WriteAuxiliaryFile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/AuroraMac_const_extract_protocols.json (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    write-file /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/AuroraMac_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/AuroraMac-OutputFileMap.json (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    write-file /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/AuroraMac-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.SwiftFileList (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    write-file /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.SwiftConstValuesFileList (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    write-file /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.LinkFileList (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    write-file /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources/Entitlements.plist (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    write-file /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources/Entitlements.plist
+
+WriteAuxiliaryFile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora.hmap (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    write-file /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora.hmap
+
+WriteAuxiliaryFile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora.DependencyStaticMetadataFileList (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    write-file /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora.DependencyMetadataFileList (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    write-file /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-project-headers.hmap (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    write-file /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-own-target-headers.hmap (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    write-file /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-generated-files.hmap (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    write-file /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-all-target-headers.hmap (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    write-file /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-all-non-framework-target-headers.hmap (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    write-file /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-DebugDylibPath-normal-arm64.txt (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    write-file /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-DebugDylibInstallName-normal-arm64.txt (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    write-file /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-DebugDylibInstallName-normal-arm64.txt
+
+MkDir /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    /bin/mkdir -p /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources
+
+MkDir /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/MacOS (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    /bin/mkdir -p /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/MacOS
+
+MkDir /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    /bin/mkdir -p /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents
+
+MkDir /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    /bin/mkdir -p /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app
+
+ProcessProductPackaging "" /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora.app.xcent (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+    Entitlements:
+    
+    {
+    "com.apple.security.get-task-allow" = 1;
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora.app.xcent
+
+ProcessProductPackagingDER /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora.app.xcent /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora.app.xcent.der (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    /usr/bin/derq query -f xml -i /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora.app.xcent -o /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora.app.xcent.der --raw
+
+Ld /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/MacOS/__preview.dylib normal (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-macabi -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -O0 -L/Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/usr/lib -L/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.RP8XW4/Metal.xctoolchain/usr/lib/swift/maccatalyst -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/usr/lib -L/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.RP8XW4/Metal.xctoolchain/usr/lib/swift/maccatalyst -F/Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/System/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/System/Library/SubFrameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/System/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/System/Library/SubFrameworks -install_name @rpath/Aurora.debug.dylib -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora_dependency_info.dat -Xlinker -no_adhoc_codesign -o /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/MacOS/__preview.dylib
+/Users/runner/work/aurora-ios/aurora-ios/Aurora.xcodeproj: AuroraMac: ld: warning: search path '/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.RP8XW4/Metal.xctoolchain/usr/lib/swift/maccatalyst' not found
+
+MkDir /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/assetcatalog_output/unthinned (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    /bin/mkdir -p /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/assetcatalog_output/thinned (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    /bin/mkdir -p /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Assets.xcassets (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Assets.xcassets --compile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/assetcatalog_generated_info.plist --app-icon AppIconMac --ui-framework-family uikit --enable-on-demand-resources NO --development-region en --target-device mac --minimum-deployment-target 16.0 --platform macosx --bundle-identifier app.aurora.browser.mac --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CpResource /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources/Onest-SemiBold.ttf /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Fonts/Onest-SemiBold.ttf (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Fonts/Onest-SemiBold.ttf /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources
+
+CpResource /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources/Onest-Regular.ttf /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Fonts/Onest-Regular.ttf (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Fonts/Onest-Regular.ttf /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources
+
+CpResource /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources/Onest-Medium.ttf /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Fonts/Onest-Medium.ttf (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Fonts/Onest-Medium.ttf /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources
+
+CpResource /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources/Onest-ExtraBold.ttf /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Fonts/Onest-ExtraBold.ttf (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Fonts/Onest-ExtraBold.ttf /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources
+
+CpResource /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources/Onest-Bold.ttf /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Fonts/Onest-Bold.ttf (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Fonts/Onest-Bold.ttf /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources
+
+CpResource /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources/OFL.txt /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Fonts/OFL.txt (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Fonts/OFL.txt /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources
+
+CopyPlistFile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources/Info.plist /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Info.plist (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-copyPlist --outdir /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources -- /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Info.plist
+
+CompileAssetCatalogVariant thinned /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Assets.xcassets (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Assets.xcassets --compile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/assetcatalog_generated_info.plist_thinned --app-icon AppIconMac --ui-framework-family uikit --enable-on-demand-resources NO --development-region en --target-device mac --minimum-deployment-target 16.0 --platform macosx
+/* com.apple.actool.compilation-results */
+/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/assetcatalog_output/thinned/AppIconMac.icns
+/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver AuroraMac normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Aurora -Onone @/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -target arm64-apple-ios16.0-macabi -g -module-cache-path /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/aurora-ios/aurora-ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst -F /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst -Fsystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/System/Library/Frameworks -Fsystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/System/Library/SubFrameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/aurora-ios/aurora-ios/build/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache -output-file-map /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/AuroraMac-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/AuroraMac_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-generated-files.hmap -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-own-target-headers.hmap -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-project-headers.hmap -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/include -Xcc -isystem -Xcc /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/usr/include -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora-Swift.h -working-directory /Users/runner/work/aurora-ios/aurora-ios -experimental-emit-module-separately -disable-cmo
+
+LinkAssetCatalog /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Assets.xcassets (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-linkAssetCatalog --thinned /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources --plist-output /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources/Assets.car (in target 'AuroraMac' from project 'Aurora')
+note: Emplaced /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources/AppIconMac.icns (in target 'AuroraMac' from project 'Aurora')
+
+ProcessInfoPlistFile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Info.plist /Users/runner/work/aurora-ios/aurora-ios/MacInfo/Info.plist (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-infoPlistUtility /Users/runner/work/aurora-ios/aurora-ios/MacInfo/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/PkgInfo -expandbuildsettings -platform macosx -additionalcontentfile /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/assetcatalog_generated_info.plist -o /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Info.plist
+adding entry for "NSSupportsAutomaticTermination" => 1
+adding entry for "NSSupportsSuddenTermination" => 1
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/_SwiftConcurrencyShims-2SYZKAEB7NRTS1XBRQYVFHHDX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/ptrcheck-7X6XEA1A5JI9MUMWUIA40WC1V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/_AvailabilityInternal-2DMN67UFNF08DKH9J1OIQI5Z4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/_Builtin_float-CMPO1OZ6EVHDDLUDYQQP9OCD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/SwiftShims-4BOH2FT6C6DS4MGB6P67CTSE0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/_Builtin_stdbool-E03I1UJN1VRWGE13CLB4IOHNM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/_DarwinFoundation1-7O05QYWFJLFNO27Y0HJSQO7TM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/DeveloperToolsSupport-6VRIZK5HYQ12JAHY35JJ43UM6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/ptrauth-59B8X1RTMLFZ7FYGJCRTLRG2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/_Builtin_stdarg-KE2K3LG9D232POISF9V859NN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/_Builtin_stddef-2G36T78OYRRWJ9EUUUOQY2ZVZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/ExtensionFoundation-CMG3C7D0OBM4SVVWPJRU0A56K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/_Builtin_limits-CA7PEIUBJJHY38UMGIKYDTJIE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/_DarwinFoundation2-BNSF5QVXMS0D2W0ULJGWECIDK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/_Builtin_tgmath-8YNEH53RDZ139L6188CTG47XX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/sys_types-AGWZASJWFJ3TZMVNCG166P4HQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/_Builtin_stdint-6CHJ3WSKC7VE778ENTDHRSUJW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/_Builtin_intrinsics-BVJEX6HLOYP8N7QU9QGSZZ2A9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/OpenGL-3PG8T475BM8HW7AQ6VWJTVV7Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/_Builtin_stdatomic-CEXRXZ232BMFUUF6MD6BSO6TF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/libDER-YIW9ZAZJDBQL0H7UVBIFGK1I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/_DarwinFoundation3-8C7X67YLCVOXGX7BSKU5G8F94.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/CommonCrypto-9PKP63YZEIVFZFBB4C8PQYGGS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/_Builtin_inttypes-6KSJEG0IU1Y3DA0YMRDV3QX2U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/Darwin-4KO6BEMJ65BLS8F3LQLLTLEMP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/simd-2IVKWEM4K8ZVUTV6V9CSK59J4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/MachO-54RBNXQTUEG4JDXROL8AAWRF4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/CUPS-59AWR9U1WJJCW7WB81YTGB4U3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/libkern-9L9E60DHY3XFAJUO1779NUQ2Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/ObjectiveC-9ZLWZ4SKCP6NBSRU8BKRKSE39.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/launch-AHS2F3Q7D8E07BRJVYXSUSRG3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/Spatial-DCP00JM7FXCNYMVR2H3BGP3XH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/os_object-3RQUL0VIEQ8BSMMG9I6MAZCWK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/os_workgroup-821XYZB6YN5QOAGRRMI4RR7T5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/Dispatch-2E4ZQ6YNYHS7IEO7E10LOTS7N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/XPC-DJJ4FPOYXNO55DRUBQCNUGDWS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/CoreFoundation-1YUATCW75FUBODNHCK0H3L74H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/dnssd-23FE3422IWI974DFQ5B2L2UWT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/os-A5SDUA92FMJ7VLIO20620PICV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/Security-C0ZU5WG951IE8HK2H65T6KDTO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/ColorSync-C1FOYG0TX66ZXKMX8G9JCYNR4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/CoreAudioTypes-BKR3O28K5XAYWICP21PZAD3S0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/IOKit-6W9QY0QYHS8DPYE6XP2AXJ734.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/CFNetwork-41ANG2OSFQFKPWFVMLFJPANJZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/DiskArbitration-7OYS0SDY7AOQ5N4ZSALQDLM8A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/CoreGraphics-47WTBVF8FA4LFOMUIWX7WFAEX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/CoreServices-F41XWEEVBZGCZL4VS4HCE5ML1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/CoreText-1W12YUPOTBJ1HCZE299TC3MOT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/ImageIO-A56RYBNB8JNIZWCGJQWS4ZU7R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/Foundation-BHNROSX9DMS9ATX9ABXF5C5JH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/ApplicationServices-3X1HK2K7O3OTU0V5S2BHP3ZX4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/Network-72R6WTIV0MZPQXSFY0CBY4K3X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/_LocationEssentials-2DMWSE0MI1VL1JAMECKRGE40R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/UserNotifications-92N5OJEZO0Y5J0UY1TDV3FPK8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/CoreLocation-3OPKP315ZPTA0ZNRDAE4U2BYD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/UIUtilities-CH79RHDFDJLANSURP5V38GC7J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/UniformTypeIdentifiers-EZCRL3464BC4QPGZ9EAG4WCVJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/FileProvider-6INPN5II0BTLVHR3RXPACBBOS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/DataDetection-7O191YNPD54Q4R4AZF8H751RS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/CoreTransferable-AM1Q23W7AB2DTOZYM0BTWTQ7Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/CoreAudio-AXFUX4TRS2DMCAWNB2FSEPXMH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/Accessibility-1GWKHL0ZOCE88H4EKCBYE158T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/QuickLookThumbnailing-3DE5V6F8EYS6B2U7XMDI3XZYA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/CoreMIDI-ADM0EVG7B5HS95HHL2GU55TPM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/IOSurface-JMYT0ZYI7F8O1MGO0L790FGA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/OSLog-DI2M8DE7G9WJDVV2EALBT8V3P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/Symbols-RSI2I3GW0LOO08S4SRCPLOBL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/Metal-8GUPH1UJW1V3B86G5AKOCH3WD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/AVRouting-1GXTNPF0SUE0MQYCWSIY42EDE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/AudioToolbox-602AOMF8J17FUYEQKF5M1LB8Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/LocalAuthentication-C9RBCRJ5TVAZ5HN2XSP56P331.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/CoreData-9XE7G1SGK0BCV81SN094TZF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/CoreVideo-2FTB4GVEHDHDBTIEXR5FYQXKS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/CoreImage-4QBW3TSQ8ED1SDJU1CTNWVUQA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/QuartzCore-3VKTAV2VVAYES51DLEXUNXMEQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/CoreMedia-3GOKJQFQTNSTQC43X94UKMUIB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/SwiftUICore-8N48LUTTTE9USBES5AZ8D0RTB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/AVFAudio-8B8RHQYYGVWT4M7XY7OXEU4F1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/MediaToolbox-A9W593OR6ZQRBATE5802KEF6S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/AppKit-3II8NJ3MEAWQAWHLDEV61CSL6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/AVFoundation-BUKE9RW57565UL90ON5HVN4P6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/Photos-1EH3YS9ZXJYHAV9P4E95FHFNZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/UIKit-77WCI688BBP5QWSYHXQFXP0A1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/WebKit-B4GUABQ83D6R67H9C1SUII2TA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/PDFKit-1K89KR0VCQPN10499DC3ICIF9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/SwiftUI-8SJ7HRGFIV69WN6DTVBIKTPRQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/PhotosUI-7QNP8VRLUX5HHTETSLJ36U29D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/QuickLook-9DJC4QHU8IR401FUKLZL411DX.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Aurora (in target 'AuroraMac' from project 'Aurora')
+
+EmitSwiftModule normal arm64 (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 Compiling\ Account.swift,\ AccountView.swift,\ AdScripts.swift,\ Address.swift,\ AddressEditor.swift,\ AddressSuggestions.swift,\ AiAnswer.swift,\ Answer.swift,\ AuroraApp.swift,\ Blocker.swift,\ BottomBar.swift,\ Browser.swift,\ BrowserView.swift,\ Cloud.swift,\ DownloadCard.swift,\ Downloads.swift,\ Effects.swift,\ FilterConverter.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Account/Account.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/AccountView.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Web/AdScripts.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Core/Address.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/AddressEditor.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/AddressSuggestions.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Core/AiAnswer.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Core/Answer.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/App/AuroraApp.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Web/Blocker.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/BottomBar.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Web/Browser.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/BrowserView.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Account/Cloud.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/DownloadCard.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Web/Downloads.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/Effects.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Core/FilterConverter.swift (in target 'AuroraMac' from project 'Aurora')
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Account/Account.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/AccountView.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Web/AdScripts.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Core/Address.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/AddressEditor.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/AddressSuggestions.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Core/AiAnswer.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Core/Answer.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/App/AuroraApp.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Web/Blocker.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/BottomBar.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Web/Browser.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/BrowserView.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Account/Cloud.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/DownloadCard.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Web/Downloads.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/Effects.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Core/FilterConverter.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 Compiling\ Search.swift,\ SearchHandler.swift,\ SearchPage.swift,\ SearchParser.swift,\ SearchStyle.swift,\ SettingsView.swift,\ SidePanel.swift,\ SideSearch.swift,\ Snapshot.swift,\ SplashView.swift,\ Storage.swift,\ Tab.swift,\ TabsView.swift,\ Theme.swift,\ Translator.swift,\ Vault.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Core/Search.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Web/SearchHandler.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Core/SearchPage.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Core/SearchParser.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Core/SearchStyle.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/SettingsView.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/SidePanel.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Web/SideSearch.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Account/Snapshot.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/SplashView.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Core/Storage.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Web/Tab.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/TabsView.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/Theme.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Web/Translator.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Account/Vault.swift /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'AuroraMac' from project 'Aurora')
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Core/Search.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Web/SearchHandler.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Core/SearchPage.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Core/SearchParser.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Core/SearchStyle.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/SettingsView.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/SidePanel.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Web/SideSearch.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Account/Snapshot.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/SplashView.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Core/Storage.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Web/Tab.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/TabsView.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/Theme.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Web/Translator.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Account/Vault.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 Compiling\ Flight.swift,\ ImageViewer.swift,\ Keychain.swift,\ LibraryView.swift,\ LinksGuide.swift,\ MacBrowserView.swift,\ MacCommands.swift,\ MacDemo.swift,\ MacSystem.swift,\ MacTabStrip.swift,\ MacToolbar.swift,\ Menus.swift,\ Models.swift,\ NewTabView.swift,\ OpeningView.swift,\ PageProblem.swift,\ PageView.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/Flight.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/ImageViewer.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Account/Keychain.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/LibraryView.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/LinksGuide.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Mac/MacBrowserView.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Mac/MacCommands.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Mac/MacDemo.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Mac/MacSystem.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Mac/MacTabStrip.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Mac/MacToolbar.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/Menus.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Core/Models.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/NewTabView.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/OpeningView.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/Web/PageProblem.swift /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/PageView.swift (in target 'AuroraMac' from project 'Aurora')
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/Flight.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/ImageViewer.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Account/Keychain.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/LibraryView.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/LinksGuide.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Mac/MacBrowserView.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Mac/MacCommands.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Mac/MacDemo.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Mac/MacSystem.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Mac/MacTabStrip.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Mac/MacToolbar.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/Menus.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Core/Models.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/NewTabView.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/OpeningView.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Web/PageProblem.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftCompile normal arm64 /Users/runner/work/aurora-ios/aurora-ios/Aurora/UI/PageView.swift (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Aurora (in target 'AuroraMac' from project 'Aurora')
+
+SwiftDriver\ Compilation\ Requirements AuroraMac normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Aurora -Onone @/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -target arm64-apple-ios16.0-macabi -g -module-cache-path /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/aurora-ios/aurora-ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst -F /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst -Fsystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/System/Library/Frameworks -Fsystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/System/Library/SubFrameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/aurora-ios/aurora-ios/build/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache -output-file-map /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/AuroraMac-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/AuroraMac_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-generated-files.hmap -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-own-target-headers.hmap -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-project-headers.hmap -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/include -Xcc -isystem -Xcc /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/usr/include -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora-Swift.h -working-directory /Users/runner/work/aurora-ios/aurora-ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Flight.swift, ImageViewer.swift, Keychain.swift, LibraryView.swift, LinksGuide.swift, MacBrowserView.swift, MacCommands.swift, MacDemo.swift, MacSystem.swift, MacTabStrip.swift, MacToolbar.swift, Menus.swift, Models.swift, NewTabView.swift, OpeningView.swift, PageProblem.swift, PageView.swift (in target 'AuroraMac' from project 'Aurora')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources/Aurora-Swift.h /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora-Swift.h (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora-Swift.h -o /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources/Aurora-Swift.h
+
+Copy /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.swiftmodule/arm64-apple-ios-macabi.swiftmodule /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.swiftmodule (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.swiftmodule /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.swiftmodule/arm64-apple-ios-macabi.swiftmodule
+
+Copy /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.swiftmodule/arm64-apple-ios-macabi.swiftdoc /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.swiftdoc (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.swiftdoc /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.swiftmodule/arm64-apple-ios-macabi.swiftdoc
+
+Copy /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.swiftmodule/arm64-apple-ios-macabi.abi.json /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.abi.json (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.abi.json /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.swiftmodule/arm64-apple-ios-macabi.abi.json
+
+Copy /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.swiftmodule/Project/arm64-apple-ios-macabi.swiftsourceinfo /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.swiftsourceinfo (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.swiftsourceinfo /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.swiftmodule/Project/arm64-apple-ios-macabi.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Search.swift, SearchHandler.swift, SearchPage.swift, SearchParser.swift, SearchStyle.swift, SettingsView.swift, SidePanel.swift, SideSearch.swift, Snapshot.swift, SplashView.swift, Storage.swift, Tab.swift, TabsView.swift, Theme.swift, Translator.swift, Vault.swift, GeneratedAssetSymbols.swift (in target 'AuroraMac' from project 'Aurora')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Account.swift, AccountView.swift, AdScripts.swift, Address.swift, AddressEditor.swift, AddressSuggestions.swift, AiAnswer.swift, Answer.swift, AuroraApp.swift, Blocker.swift, BottomBar.swift, Browser.swift, BrowserView.swift, Cloud.swift, DownloadCard.swift, Downloads.swift, Effects.swift, FilterConverter.swift (in target 'AuroraMac' from project 'Aurora')
+
+SwiftDriver\ Compilation AuroraMac normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Aurora -Onone @/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -target arm64-apple-ios16.0-macabi -g -module-cache-path /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/aurora-ios/aurora-ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst -F /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst -Fsystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/System/Library/Frameworks -Fsystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/System/Library/SubFrameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/aurora-ios/aurora-ios/build/SDKStatCaches.noindex/macosx26.5-25F70-688ef53f1462e2c8f657fdc38a81448fee0e6409aa6676c5e6c013d148225433.sdkstatcache -output-file-map /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/AuroraMac-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/aurora-ios/aurora-ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/AuroraMac_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-generated-files.hmap -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-own-target-headers.hmap -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-project-headers.hmap -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/include -Xcc -isystem -Xcc /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/usr/include -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora-Swift.h -working-directory /Users/runner/work/aurora-ios/aurora-ios -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/MacOS/Aurora.debug.dylib normal (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-macabi -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -O0 -L/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-maccatalyst -L/Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/usr/lib -L/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.RP8XW4/Metal.xctoolchain/usr/lib/swift/maccatalyst -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/usr/lib -L/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.RP8XW4/Metal.xctoolchain/usr/lib/swift/maccatalyst -F/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-maccatalyst -F/Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/System/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/System/Library/SubFrameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/System/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/System/Library/SubFrameworks -filelist /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.LinkFileList -install_name @rpath/Aurora.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/../Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -object_path_lto -Xlinker /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/System/iOSSupport/usr/lib/swift -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.swiftmodule @/Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/MacOS/Aurora.debug.dylib
+/Users/runner/work/aurora-ios/aurora-ios/Aurora.xcodeproj: AuroraMac: ld: warning: search path '/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.RP8XW4/Metal.xctoolchain/usr/lib/swift/maccatalyst' not found
+
+ConstructStubExecutorLinkFileList /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-ExecutorLinkFileList-normal-arm64.txt (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    construct-stub-executor-link-file-list /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/MacOS/Aurora.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/iOSSupport/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/iOSSupport/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'AuroraMac' from project 'Aurora')
+
+Ld /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/MacOS/Aurora normal (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios16.0-macabi -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk -O0 -L/Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/usr/lib -L/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.RP8XW4/Metal.xctoolchain/usr/lib/swift/maccatalyst -L/Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/usr/lib -L/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.RP8XW4/Metal.xctoolchain/usr/lib/swift/maccatalyst -F/Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/System/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/System/Library/SubFrameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/System/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk/System/iOSSupport/System/Library/SubFrameworks -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @loader_path/../Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/MacOS/Aurora.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/MacOS/Aurora
+/Users/runner/work/aurora-ios/aurora-ios/Aurora.xcodeproj: AuroraMac: ld: warning: search path '/var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.RP8XW4/Metal.xctoolchain/usr/lib/swift/maccatalyst' not found
+
+ExtractAppIntentsMetadata (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.RP8XW4/Metal.xctoolchain --module-name Aurora --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk --xcode-version 17F113 --platform-family macOS --deployment-target 13.0 --bundle-identifier app.aurora.browser.mac --output /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Resources --target-triple arm64-apple-ios16.0-macabi --binary-file /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/MacOS/Aurora --dependency-file /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora_dependency_info.dat --stringsdata-file /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.SwiftFileList --metadata-file-list /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Objects-normal/arm64/Aurora.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-16 12:24:16.279 appintentsmetadataprocessor[4541:16955] Starting appintentsmetadataprocessor export
+2026-12-16 12:24:16.288 appintentsmetadataprocessor[4541:16955] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+CopySwiftLibs /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/MacOS/Aurora.debug.dylib --scan-folder /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Frameworks --scan-folder /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/PlugIns --scan-folder /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Library/SystemExtensions --scan-folder /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Extensions --platform macosx --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.RP8XW4/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+
+CodeSign /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/MacOS/Aurora.debug.dylib (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/MacOS/Aurora.debug.dylib
+
+CodeSign /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/MacOS/__preview.dylib (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app/Contents/MacOS/__preview.dylib
+
+CodeSign /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /Users/runner/work/aurora-ios/aurora-ios/build/Build/Intermediates.noindex/Aurora.build/Debug-maccatalyst/AuroraMac.build/Aurora.app.xcent --timestamp\=none --generate-entitlement-der /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app
+
+RegisterExecutionPolicyException /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app
+
+Validate /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-validationUtility /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app -no-validate-extension -infoplist-subpath Contents/Info.plist
+
+Touch /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    /usr/bin/touch -c /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app
+
+RegisterWithLaunchServices /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app (in target 'AuroraMac' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app
+
+note: Disabling hardened runtime with ad-hoc codesigning. (in target 'AuroraMac' from project 'Aurora')
+** BUILD SUCCEEDED **
+

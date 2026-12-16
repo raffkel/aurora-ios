@@ -1,0 +1,33 @@
+home-dark: работает
+page-dark: работает
+search-dark: работает
+home-light: работает
+page-light: работает
+search-light: работает
+type-dark: работает
+side-dark: работает
+tabs-dark: работает
+settings-dark: работает
+library-dark: работает
+1-typing: работает
+2-opened: работает
+3-first-tab: работает
+4-hover: работает
+5-closed-tab: работает
+6-file-menu: работает
+7-moved: работает
+8-settings: работает
+9-address: работает
+9-address-click: работает
+9-download: работает
+9-downloaded: работает
+total 1456
+drwx------+  4 runner  staff     128 Dec 16 12:28 .
+drwxr-x---+ 40 runner  staff    1280 Dec 16 12:22 ..
+-rw-r--r--   1 runner  staff       0 Dec  1 18:35 .localized
+-rw-r--r--@  1 runner  staff  743452 Dec 16 12:28 aurora-ios-mac.zip
+Timestamp                       Thread     Type        Activity             PID    TTL  
+10-find: работает
+11-default: работает
+браузеры: ["/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app", "/Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Debug-maccatalyst/Aurora.app", "/Users/runner/work/aurora-ios/aurora-ios/build/Build/Products/Release-maccatalyst/Aurora.app", "/Applications/Firefox.app", "/Applications/Microsoft Edge.app", "/Applications/Google Chrome for Testing.app", "/Applications/Google Chrome.app", "/Applications/Aurora.app", "/Users/runner/work/aurora-ios/aurora-ios/dmg/Aurora.app"]
+готовая программа открыла ссылку и работает

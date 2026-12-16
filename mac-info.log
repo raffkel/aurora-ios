@@ -1,0 +1,100 @@
+{
+  "BuildMachineOSBuild" => "25G342"
+  "CFBundleDevelopmentRegion" => "ru"
+  "CFBundleDisplayName" => "Aurora"
+  "CFBundleDocumentTypes" => [
+    0 => {
+      "CFBundleTypeName" => "HTML"
+      "CFBundleTypeRole" => "Viewer"
+      "LSHandlerRank" => "Default"
+      "LSItemContentTypes" => [
+        0 => "public.html"
+        1 => "public.xhtml"
+      ]
+    }
+  ]
+  "CFBundleExecutable" => "Aurora"
+  "CFBundleIconFile" => "AppIconMac"
+  "CFBundleIconName" => "AppIconMac"
+  "CFBundleIdentifier" => "app.aurora.browser.mac"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "Aurora"
+  "CFBundlePackageType" => "APPL"
+  "CFBundleShortVersionString" => "1.2.0"
+  "CFBundleSupportedPlatforms" => [
+    0 => "MacOSX"
+  ]
+  "CFBundleURLTypes" => [
+    0 => {
+      "CFBundleTypeRole" => "Viewer"
+      "CFBundleURLName" => "Web site URL"
+      "CFBundleURLSchemes" => [
+        0 => "http"
+        1 => "https"
+      ]
+    }
+    1 => {
+      "CFBundleTypeRole" => "Viewer"
+      "CFBundleURLName" => "app.aurora.browser"
+      "CFBundleURLSchemes" => [
+        0 => "aurora"
+      ]
+    }
+  ]
+  "CFBundleVersion" => "3"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "25F70"
+  "DTPlatformName" => "macosx"
+  "DTPlatformVersion" => "26.5"
+  "DTSDKBuild" => "25F70"
+  "DTSDKName" => "macosx26.5"
+  "DTXcode" => "2660"
+  "DTXcodeBuild" => "17F113"
+  "LSApplicationCategoryType" => "public.app-category.productivity"
+  "LSMinimumSystemVersion" => "13.0"
+  "LSSupportsOpeningDocumentsInPlace" => true
+  "NSAppTransportSecurity" => {
+    "NSAllowsArbitraryLoadsInWebContent" => true
+  }
+  "NSCameraUsageDescription" => "Камеру запросил сайт, который вы открыли."
+  "NSDownloadsFolderUsageDescription" => "Сюда сохраняются файлы, которые вы скачиваете."
+  "NSLocationWhenInUseUsageDescription" => "Местоположение запросил сайт, который вы открыли."
+  "NSMicrophoneUsageDescription" => "Микрофон запросил сайт, который вы открыли."
+  "NSSupportsAutomaticTermination" => true
+  "NSSupportsSuddenTermination" => true
+  "UIAppFonts" => [
+    0 => "Onest-Regular.ttf"
+    1 => "Onest-Medium.ttf"
+    2 => "Onest-SemiBold.ttf"
+    3 => "Onest-Bold.ttf"
+    4 => "Onest-ExtraBold.ttf"
+  ]
+  "UIDeviceFamily" => [
+    0 => 6
+  ]
+  "UILaunchScreen" => {
+    "UIColorName" => "Launch"
+  }
+}
+_CodeSignature
+Info.plist
+MacOS
+PkgInfo
+Resources
+
+/Applications/Aurora.app/Contents/_CodeSignature:
+CodeResources
+
+/Applications/Aurora.app/Contents/MacOS:
+Aurora
+
+/Applications/Aurora.app/Contents/Resources:
+AppIconMac.icns
+Assets.car
+Info.plist
+OFL.txt
+Onest-Bold.ttf
+Onest-ExtraBold.ttf
+Onest-Medium.ttf
+Onest-Regular.ttf
+Onest-SemiBold.ttf
