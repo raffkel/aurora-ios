@@ -7,16 +7,20 @@ mkdir -p screens
 
 fresh() { # чистая установка: без вкладок и истории прошлой темы
   xcrun simctl uninstall "$phone" "$app" || true
-  xcrun simctl install "$phone" build/Build/Products/Debug-iphonesimulator/Aurora.app
+  xcrun simctl install "$phone" build/Build/Products/Debug-iphonesimulator/Aurora.app >> screens/fail.log 2>&1 || echo "== установка не удалась" >> screens/fail.log
 }
 
 shoot() { # имя, пауза, параметры запуска
   local name="$1" pause="$2"
   shift 2
   xcrun simctl terminate "$phone" "$app" 2>/dev/null || true
-  xcrun simctl launch "$phone" "$app" "$@"
+  # Сбой одного снимка не обрывает остальные: причина остаётся в screens/fail.log.
+  if ! xcrun simctl launch "$phone" "$app" "$@" > screens/launch.log 2>&1; then
+    { echo "== $name: не запустилась"; cat screens/launch.log; } >> screens/fail.log
+    return 0
+  fi
   sleep "$pause"
-  xcrun simctl io "$phone" screenshot "screens/$name.png"
+  xcrun simctl io "$phone" screenshot "screens/$name.png" >> screens/fail.log 2>&1 || echo "== $name: нет снимка" >> screens/fail.log
 }
 
 for theme in dark light; do
