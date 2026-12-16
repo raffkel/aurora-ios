@@ -95,17 +95,17 @@ enum Cloud {
 
     static func loadProfile(_ session: CloudSession) async throws -> (CloudProfile, Int)? {
         let body = try await call("GET", "/rest/v1/profiles?select=name,bio,color,photo,updated_at&user_id=eq.\(session.userID)", token: session.accessToken)
-        return profile(body)
+        return parseProfile(body)
     }
 
     static func saveProfile(_ session: CloudSession, _ profile: CloudProfile) async throws -> Int {
         let fields: [String: Any] = ["user_id": session.userID, "name": profile.name, "bio": profile.bio, "color": profile.color, "photo": profile.photo]
         let body = try await call("POST", "/rest/v1/profiles?on_conflict=user_id&select=name,bio,color,photo,updated_at", token: session.accessToken,
                                   json: fields, prefer: "resolution=merge-duplicates,return=representation")
-        return profile(body)?.1 ?? Int(Date().timeIntervalSince1970)
+        return parseProfile(body)?.1 ?? Int(Date().timeIntervalSince1970)
     }
 
-    private static func profile(_ body: Data) -> (CloudProfile, Int)? {
+    private static func parseProfile(_ body: Data) -> (CloudProfile, Int)? {
         guard let rows = (try? JSONSerialization.jsonObject(with: body)) as? [[String: Any]], let row = rows.first else { return nil }
         let profile = CloudProfile(name: row["name"] as? String ?? "", bio: row["bio"] as? String ?? "",
                                    color: row["color"] as? Int ?? 0, photo: row["photo"] as? String ?? "")
