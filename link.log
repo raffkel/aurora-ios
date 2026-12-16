@@ -1,0 +1,762 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test -project Aurora.xcodeproj -scheme LinkFlow "-only-testing:AuroraUITests/LinkFlowTests" -destination id=F44E0745-27DF-4470-AF55-AD2ACEDB136E -derivedDataPath build-link CODE_SIGN_IDENTITY=-
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = -
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:F44E0745-27DF-4470-AF55-AD2ACEDB136E, OS:26.2, name:iPhone 16e }
+{ platform:iOS Simulator, arch:x86_64, id:F44E0745-27DF-4470-AF55-AD2ACEDB136E, OS:26.2, name:iPhone 16e }
+note: Using codesigning identity override: -
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'AuroraUITests' in project 'Aurora'
+        ➜ Explicit dependency on target 'Aurora' in project 'Aurora'
+    Target 'Aurora' in project 'Aurora'
+        ➜ Explicit dependency on target 'AuroraLink' in project 'Aurora'
+    Target 'AuroraLink' in project 'Aurora' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: 5e3366c96230be5a78f77510bc2257fe
+Build description path: /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Intermediates.noindex/XCBuildData/5e3366c96230be5a78f77510bc2257fe.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk /Users/runner/work/aurora-ios/aurora-ios/build-link/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+    cd /Users/runner/work/aurora-ios/aurora-ios/Aurora.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.5.sdk -o /Users/runner/work/aurora-ios/aurora-ios/build-link/SDKStatCaches.noindex/iphonesimulator26.5-23F81a-688ef53f1462e2c8f657fdc38a81448ff45c64a1807a658693f2a61704f17a36.sdkstatcache
+
+ProcessInfoPlistFile /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/AuroraLink.appex/Info.plist /Users/runner/work/aurora-ios/aurora-ios/Link/Info.plist (in target 'AuroraLink' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-infoPlistUtility /Users/runner/work/aurora-ios/aurora-ios/Link/Info.plist -producttype com.apple.product-type.app-extension -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/AuroraLink.appex/Info.plist
+
+Copy /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/PlugIns/AuroraLink.appex /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/AuroraLink.appex (in target 'Aurora' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/AuroraLink.appex /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/PlugIns
+
+ProcessInfoPlistFile /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/Info.plist /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Info.plist (in target 'Aurora' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-infoPlistUtility /Users/runner/work/aurora-ios/aurora-ios/Aurora/Resources/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Intermediates.noindex/Aurora.build/Debug-iphonesimulator/Aurora.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/PlugIns/AuroraLink.appex -o /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/Info.plist
+
+CopySwiftLibs /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app (in target 'Aurora' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/Aurora.debug.dylib --scan-folder /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/Frameworks --scan-folder /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/PlugIns --scan-folder /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/SystemExtensions --scan-folder /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.PPE0tD/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Intermediates.noindex/Aurora.build/Debug-iphonesimulator/Aurora.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+CodeSign /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/Aurora.debug.dylib (in target 'Aurora' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/Aurora.debug.dylib
+/Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/Aurora.debug.dylib: replacing existing signature
+
+CodeSign /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/__preview.dylib (in target 'Aurora' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/__preview.dylib
+/Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/__preview.dylib: replacing existing signature
+
+CodeSign /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app (in target 'Aurora' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app
+/Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app: replacing existing signature
+
+Validate /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app (in target 'Aurora' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-validationUtility /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app -shallow-bundle -infoplist-subpath Info.plist
+
+ValidateEmbeddedBinary /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/PlugIns/AuroraLink.appex (in target 'Aurora' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/PlugIns/AuroraLink.appex -signing-cert - -info-plist-path /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/Aurora.app/Info.plist
+
+ProcessInfoPlistFile /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/AuroraUITests-Runner.app/PlugIns/AuroraUITests.xctest/Info.plist /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Intermediates.noindex/Aurora.build/Debug-iphonesimulator/AuroraUITests.build/empty-AuroraUITests.plist (in target 'AuroraUITests' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-infoPlistUtility /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Intermediates.noindex/Aurora.build/Debug-iphonesimulator/AuroraUITests.build/empty-AuroraUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Intermediates.noindex/Aurora.build/Debug-iphonesimulator/AuroraUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/AuroraUITests-Runner.app/PlugIns/AuroraUITests.xctest/Info.plist
+
+CopySwiftLibs /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/AuroraUITests-Runner.app/PlugIns/AuroraUITests.xctest (in target 'AuroraUITests' from project 'Aurora')
+    cd /Users/runner/work/aurora-ios/aurora-ios
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/AuroraUITests-Runner.app/PlugIns/AuroraUITests.xctest/AuroraUITests --scan-folder /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/AuroraUITests-Runner.app/PlugIns/AuroraUITests.xctest/Frameworks --scan-folder /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/AuroraUITests-Runner.app/PlugIns/AuroraUITests.xctest/PlugIns --scan-folder /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/AuroraUITests-Runner.app/PlugIns/AuroraUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/AuroraUITests-Runner.app/PlugIns/AuroraUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.PPE0tD/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Products/Debug-iphonesimulator/AuroraUITests-Runner.app/PlugIns/AuroraUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/aurora-ios/aurora-ios/build-link/Build/Intermediates.noindex/Aurora.build/Debug-iphonesimulator/AuroraUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+2026-12-16 12:43:51.590555+0000 AuroraUITests-Runner[39592:110240] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-16 12:43:53.646.
+Test Suite 'AuroraUITests.xctest' started at 2026-12-16 12:43:53.648.
+Test Suite 'LinkFlowTests' started at 2026-12-16 12:43:53.649.
+Test Case '-[AuroraUITests.LinkFlowTests testLinkGoesFromSafariToAurora]' started.
+    t =     0.00s Start Test at 2026-12-16 12:43:53.650
+    t =     0.21s Set Up
+    t =     0.21s Open app.aurora.browser
+    t =     0.21s     Launch app.aurora.browser
+2026-12-16 12:43:55.038 xcodebuild[37953:106288] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-16 12:43:55.038 xcodebuild[37953:106288] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     7.89s         Setting up automation session
+    t =    14.55s         Wait for app.aurora.browser to idle
+    t =    19.61s Open com.apple.mobilesafari
+    t =    19.61s     Launch com.apple.mobilesafari
+    t =    22.38s         Setting up automation session
+    t =    23.41s         Wait for com.apple.mobilesafari to idle
+    t =    30.79s Open com.apple.Preferences
+    t =    30.79s     Launch com.apple.Preferences
+    t =    48.31s         Setting up automation session
+    t =    52.53s         Wait for com.apple.Preferences to idle
+    t =    60.62s Waiting 6.0s for Any (First Match) to exist
+    t =    61.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    61.66s         Checking existence of `Any (First Match)`
+    t =    62.72s         Capturing element debug description
+    t =    63.66s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    63.71s         Checking existence of `Any (First Match)`
+    t =    64.22s         Capturing element debug description
+    t =    64.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    64.65s         Checking existence of `Any (First Match)`
+    t =    64.86s         Capturing element debug description
+    t =    65.67s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    65.68s         Checking existence of `Any (First Match)`
+    t =    66.21s         Capturing element debug description
+    t =    66.65s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    66.65s         Checking existence of `Any (First Match)`
+    t =    67.07s         Capturing element debug description
+    t =    67.08s     Checking existence of `Any (First Match)`
+    t =    67.50s Collecting debug information to assist test failure triage
+    t =    67.59s     Requesting snapshot of accessibility hierarchy for app with pid 41571
+    t =    68.37s Checking existence of `Any (First Match)`
+    t =    68.59s Swipe up Application 'com.apple.Preferences'
+    t =    68.59s     Wait for com.apple.Preferences to idle
+    t =    68.59s     Find the Application 'com.apple.Preferences'
+    t =    68.71s     Check for interrupting elements affecting "Settings" Application
+    t =    68.97s     Synthesize event
+    t =    70.43s     Wait for com.apple.Preferences to idle
+    t =    71.86s Checking existence of `Any (First Match)`
+    t =    72.24s Find the Any (First Match)
+    t =    72.48s Find the Application 'com.apple.Preferences'
+    t =    72.57s Find the "com.apple.settings.apps" Button
+    t =    72.73s Find the "com.apple.settings.apps" Button
+    t =    72.92s Find the "com.apple.settings.apps" Button
+    t =    73.67s Checking existence of `"com.apple.settings.apps" Button`
+    t =    73.79s Find the "com.apple.settings.apps" Button
+    t =    74.08s Find the Application 'com.apple.Preferences'
+    t =    74.25s Find the "com.apple.settings.apps" Button
+    t =    74.47s Find the "com.apple.settings.apps" Button
+    t =    74.62s Find the "com.apple.settings.apps" Button
+    t =    74.76s Checking existence of `"com.apple.settings.apps" Button`
+    t =    74.88s Find the "com.apple.settings.apps" Button
+    t =    75.04s Find the Application 'com.apple.Preferences'
+    t =    75.12s Find the "com.apple.settings.apps" Button
+    t =    75.28s Find the "com.apple.settings.apps" Button
+    t =    75.43s Find the "com.apple.settings.apps" Button
+    t =    75.60s Checking existence of `"com.apple.settings.apps" Button`
+    t =    75.74s Find the "com.apple.settings.apps" Button
+    t =    75.85s Find the Application 'com.apple.Preferences'
+    t =    75.93s Find the "com.apple.settings.apps" Button
+    t =    76.08s Find the "com.apple.settings.apps" Button
+    t =    76.22s Find the "com.apple.settings.apps" Button
+    t =    76.38s Checking existence of `"com.apple.settings.apps" Button`
+    t =    76.50s Find the "com.apple.settings.apps" Button
+    t =    76.66s Find the Application 'com.apple.Preferences'
+    t =    76.74s Find the "com.apple.settings.apps" Button
+    t =    76.88s Find the "com.apple.settings.apps" Button
+    t =    77.03s Find the "com.apple.settings.apps" Button
+    t =    77.19s Checking existence of `"com.apple.settings.apps" Button`
+    t =    77.32s Find the "com.apple.settings.apps" Button
+    t =    77.43s Find the Application 'com.apple.Preferences'
+    t =    77.52s Find the "com.apple.settings.apps" Button
+    t =    77.64s Find the "com.apple.settings.apps" Button
+    t =    77.78s Find the "com.apple.settings.apps" Button
+    t =    77.95s Checking existence of `"com.apple.settings.apps" Button`
+    t =    78.09s Find the "com.apple.settings.apps" Button
+    t =    78.22s Find the Application 'com.apple.Preferences'
+    t =    78.29s Find the "com.apple.settings.apps" Button
+    t =    78.44s Find the "com.apple.settings.apps" Button
+    t =    78.58s Find the "com.apple.settings.apps" Button
+    t =    78.75s Checking existence of `"com.apple.settings.apps" Button`
+    t =    78.88s Find the "com.apple.settings.apps" Button
+    t =    79.01s Find the Application 'com.apple.Preferences'
+    t =    79.08s Find the "com.apple.settings.apps" Button
+    t =    79.24s Find the "com.apple.settings.apps" Button
+    t =    79.38s Find the "com.apple.settings.apps" Button
+    t =    79.49s Checking existence of `"com.apple.settings.apps" Button`
+    t =    79.61s Find the "com.apple.settings.apps" Button
+    t =    79.77s Find the Application 'com.apple.Preferences'
+    t =    79.85s Find the "com.apple.settings.apps" Button
+    t =    79.99s Find the "com.apple.settings.apps" Button
+    t =    80.15s Find the "com.apple.settings.apps" Button
+    t =    80.28s Checking existence of `"com.apple.settings.apps" Button`
+    t =    80.47s Find the "com.apple.settings.apps" Button
+    t =    80.63s Find the Application 'com.apple.Preferences'
+    t =    80.72s Find the "com.apple.settings.apps" Button
+    t =    80.87s Find the "com.apple.settings.apps" Button
+    t =    81.03s Find the "com.apple.settings.apps" Button
+    t =    81.18s Checking existence of `"com.apple.settings.apps" Button`
+    t =    81.34s Find the "com.apple.settings.apps" Button
+    t =    81.51s Find the Application 'com.apple.Preferences'
+    t =    81.58s Find the "com.apple.settings.apps" Button
+    t =    81.76s Find the "com.apple.settings.apps" Button
+    t =    81.89s Find the "com.apple.settings.apps" Button
+    t =    82.05s Checking existence of `"com.apple.settings.apps" Button`
+    t =    82.26s Find the "com.apple.settings.apps" Button
+    t =    82.49s Find the Application 'com.apple.Preferences'
+    t =    82.57s Find the "com.apple.settings.apps" Button
+    t =    82.65s Find the "com.apple.settings.apps" Button
+    t =    82.73s Find the "com.apple.settings.apps" Button
+    t =    82.91s Tap "com.apple.settings.apps" Button
+    t =    82.91s     Wait for com.apple.Preferences to idle
+    t =    82.92s     Find the "com.apple.settings.apps" Button
+    t =    83.09s     Check for interrupting elements affecting "com.apple.settings.apps" Button
+    t =    83.29s     Synthesize event
+    t =    83.64s     Wait for com.apple.Preferences to idle
+    t =    87.12s Waiting 6.0s for Any (First Match) to exist
+    t =    88.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    88.16s         Checking existence of `Any (First Match)`
+    t =    88.51s         Capturing element debug description
+    t =    89.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    89.13s         Checking existence of `Any (First Match)`
+    t =    89.28s         Capturing element debug description
+    t =    90.13s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    90.14s         Checking existence of `Any (First Match)`
+    t =    90.27s         Capturing element debug description
+    t =    91.21s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    91.21s         Checking existence of `Any (First Match)`
+    t =    91.37s         Capturing element debug description
+    t =    92.19s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    92.19s         Checking existence of `Any (First Match)`
+    t =    92.35s         Capturing element debug description
+    t =    93.14s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    93.14s         Checking existence of `Any (First Match)`
+    t =    93.29s         Capturing element debug description
+    t =    93.29s     Checking existence of `Any (First Match)`
+    t =    93.45s Collecting debug information to assist test failure triage
+    t =    93.45s     Requesting snapshot of accessibility hierarchy for app with pid 41571
+    t =    93.82s Checking existence of `Any (First Match)`
+    t =    93.94s Swipe up Application 'com.apple.Preferences'
+    t =    93.94s     Wait for com.apple.Preferences to idle
+    t =    93.94s     Find the Application 'com.apple.Preferences'
+    t =    93.99s     Check for interrupting elements affecting "Settings" Application
+    t =    94.10s     Synthesize event
+    t =    94.65s     Wait for com.apple.Preferences to idle
+    t =    96.89s Checking existence of `Any (First Match)`
+    t =    97.14s Find the Any (First Match)
+    t =    97.27s Find the Application 'com.apple.Preferences'
+    t =    97.38s Find the "com.apple.mobilesafari" Button
+    t =    97.66s Find the "com.apple.mobilesafari" Button
+    t =    97.88s Find the "com.apple.mobilesafari" Button
+    t =    98.22s Checking existence of `"com.apple.mobilesafari" Button`
+    t =    98.31s Find the "com.apple.mobilesafari" Button
+    t =    98.43s Find the Application 'com.apple.Preferences'
+    t =    98.50s Find the "com.apple.mobilesafari" Button
+    t =    98.62s Find the "com.apple.mobilesafari" Button
+    t =    98.74s Find the "com.apple.mobilesafari" Button
+    t =    98.86s Checking existence of `"com.apple.mobilesafari" Button`
+    t =    98.94s Find the "com.apple.mobilesafari" Button
+    t =    99.05s Find the Application 'com.apple.Preferences'
+    t =    99.12s Find the "com.apple.mobilesafari" Button
+    t =    99.21s Find the "com.apple.mobilesafari" Button
+    t =    99.31s Find the "com.apple.mobilesafari" Button
+    t =    99.40s Checking existence of `"com.apple.mobilesafari" Button`
+    t =    99.47s Find the "com.apple.mobilesafari" Button
+    t =    99.55s Find the Application 'com.apple.Preferences'
+    t =    99.60s Find the "com.apple.mobilesafari" Button
+    t =    99.69s Find the "com.apple.mobilesafari" Button
+    t =    99.76s Find the "com.apple.mobilesafari" Button
+    t =    99.86s Checking existence of `"com.apple.mobilesafari" Button`
+    t =    99.97s Find the "com.apple.mobilesafari" Button
+    t =   100.06s Find the Application 'com.apple.Preferences'
+    t =   100.14s Find the "com.apple.mobilesafari" Button
+    t =   100.23s Find the "com.apple.mobilesafari" Button
+    t =   100.33s Find the "com.apple.mobilesafari" Button
+    t =   100.46s Checking existence of `"com.apple.mobilesafari" Button`
+    t =   100.55s Find the "com.apple.mobilesafari" Button
+    t =   100.63s Find the Application 'com.apple.Preferences'
+    t =   100.70s Find the "com.apple.mobilesafari" Button
+    t =   100.78s Find the "com.apple.mobilesafari" Button
+    t =   100.85s Find the "com.apple.mobilesafari" Button
+    t =   100.97s Checking existence of `"com.apple.mobilesafari" Button`
+    t =   101.10s Find the "com.apple.mobilesafari" Button
+    t =   101.21s Find the Application 'com.apple.Preferences'
+    t =   101.29s Find the "com.apple.mobilesafari" Button
+    t =   101.38s Find the "com.apple.mobilesafari" Button
+    t =   101.47s Find the "com.apple.mobilesafari" Button
+    t =   101.57s Checking existence of `"com.apple.mobilesafari" Button`
+    t =   101.66s Find the "com.apple.mobilesafari" Button
+    t =   101.75s Find the Application 'com.apple.Preferences'
+    t =   101.85s Find the "com.apple.mobilesafari" Button
+    t =   101.99s Find the "com.apple.mobilesafari" Button
+    t =   102.08s Find the "com.apple.mobilesafari" Button
+    t =   102.21s Checking existence of `"com.apple.mobilesafari" Button`
+    t =   102.31s Find the "com.apple.mobilesafari" Button
+    t =   102.40s Find the Application 'com.apple.Preferences'
+    t =   102.49s Find the "com.apple.mobilesafari" Button
+    t =   102.56s Find the "com.apple.mobilesafari" Button
+    t =   102.64s Find the "com.apple.mobilesafari" Button
+    t =   102.78s Checking existence of `"com.apple.mobilesafari" Button`
+    t =   102.85s Find the "com.apple.mobilesafari" Button
+    t =   102.94s Find the Application 'com.apple.Preferences'
+    t =   103.01s Find the "com.apple.mobilesafari" Button
+    t =   103.10s Find the "com.apple.mobilesafari" Button
+    t =   103.19s Find the "com.apple.mobilesafari" Button
+    t =   103.31s Checking existence of `"com.apple.mobilesafari" Button`
+    t =   103.41s Find the "com.apple.mobilesafari" Button
+    t =   103.53s Find the Application 'com.apple.Preferences'
+    t =   103.61s Find the "com.apple.mobilesafari" Button
+    t =   103.69s Find the "com.apple.mobilesafari" Button
+    t =   103.81s Find the "com.apple.mobilesafari" Button
+    t =   103.93s Checking existence of `"com.apple.mobilesafari" Button`
+    t =   104.02s Find the "com.apple.mobilesafari" Button
+    t =   104.10s Find the Application 'com.apple.Preferences'
+    t =   104.15s Find the "com.apple.mobilesafari" Button
+    t =   104.26s Find the "com.apple.mobilesafari" Button
+    t =   104.37s Find the "com.apple.mobilesafari" Button
+    t =   104.52s Tap "com.apple.mobilesafari" Button
+    t =   104.52s     Wait for com.apple.Preferences to idle
+    t =   104.52s     Find the "com.apple.mobilesafari" Button
+    t =   104.61s     Check for interrupting elements affecting "com.apple.mobilesafari" Button
+    t =   104.75s     Synthesize event
+    t =   105.06s     Wait for com.apple.Preferences to idle
+    t =   114.83s Waiting 6.0s for Any (First Match) to exist
+    t =   115.89s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   115.89s         Checking existence of `Any (First Match)`
+    t =   116.04s Checking existence of `Any (First Match)`
+    t =   116.14s Find the Any (First Match)
+    t =   117.53s Find the Application 'com.apple.Preferences'
+    t =   118.22s Find the "WEB_EXTENSIONS" Cell
+    t =   118.27s Find the "WEB_EXTENSIONS" Cell
+    t =   118.31s Swipe up Application 'com.apple.Preferences'
+    t =   118.31s     Wait for com.apple.Preferences to idle
+    t =   118.32s     Find the Application 'com.apple.Preferences'
+    t =   118.46s     Check for interrupting elements affecting "Settings" Application
+    t =   118.60s     Synthesize event
+    t =   119.04s     Wait for com.apple.Preferences to idle
+    t =   121.23s Checking existence of `"WEB_EXTENSIONS" Cell`
+    t =   121.37s Find the "WEB_EXTENSIONS" Cell
+    t =   121.48s Find the Application 'com.apple.Preferences'
+    t =   121.75s Find the "WEB_EXTENSIONS" Cell
+    t =   121.87s Find the "WEB_EXTENSIONS" Cell
+    t =   121.97s Find the "WEB_EXTENSIONS" Cell
+    t =   122.06s Checking existence of `"WEB_EXTENSIONS" Cell`
+    t =   122.11s Find the "WEB_EXTENSIONS" Cell
+    t =   122.19s Find the Application 'com.apple.Preferences'
+    t =   122.46s Find the "WEB_EXTENSIONS" Cell
+    t =   122.56s Find the "WEB_EXTENSIONS" Cell
+    t =   122.62s Find the "WEB_EXTENSIONS" Cell
+    t =   122.69s Checking existence of `"WEB_EXTENSIONS" Cell`
+    t =   122.74s Find the "WEB_EXTENSIONS" Cell
+    t =   122.81s Find the Application 'com.apple.Preferences'
+    t =   122.96s Find the "WEB_EXTENSIONS" Cell
+    t =   123.02s Find the "WEB_EXTENSIONS" Cell
+    t =   123.22s Find the "WEB_EXTENSIONS" Cell
+    t =   123.27s Checking existence of `"WEB_EXTENSIONS" Cell`
+    t =   123.30s Find the "WEB_EXTENSIONS" Cell
+    t =   123.35s Find the Application 'com.apple.Preferences'
+    t =   123.49s Find the "WEB_EXTENSIONS" Cell
+    t =   123.53s Find the "WEB_EXTENSIONS" Cell
+    t =   123.56s Find the "WEB_EXTENSIONS" Cell
+    t =   123.60s Checking existence of `"WEB_EXTENSIONS" Cell`
+    t =   123.65s Find the "WEB_EXTENSIONS" Cell
+    t =   123.70s Find the Application 'com.apple.Preferences'
+    t =   123.86s Find the "WEB_EXTENSIONS" Cell
+    t =   123.90s Find the "WEB_EXTENSIONS" Cell
+    t =   123.94s Find the "WEB_EXTENSIONS" Cell
+    t =   123.99s Checking existence of `"WEB_EXTENSIONS" Cell`
+    t =   124.01s Find the "WEB_EXTENSIONS" Cell
+    t =   124.04s Find the Application 'com.apple.Preferences'
+    t =   124.15s Find the "WEB_EXTENSIONS" Cell
+    t =   124.19s Find the "WEB_EXTENSIONS" Cell
+    t =   124.28s Find the "WEB_EXTENSIONS" Cell
+    t =   124.35s Checking existence of `"WEB_EXTENSIONS" Cell`
+    t =   124.38s Find the "WEB_EXTENSIONS" Cell
+    t =   124.41s Find the Application 'com.apple.Preferences'
+    t =   124.55s Find the "WEB_EXTENSIONS" Cell
+    t =   124.58s Find the "WEB_EXTENSIONS" Cell
+    t =   124.64s Find the "WEB_EXTENSIONS" Cell
+    t =   124.70s Checking existence of `"WEB_EXTENSIONS" Cell`
+    t =   124.73s Find the "WEB_EXTENSIONS" Cell
+    t =   124.78s Find the Application 'com.apple.Preferences'
+    t =   124.91s Find the "WEB_EXTENSIONS" Cell
+    t =   124.94s Find the "WEB_EXTENSIONS" Cell
+    t =   124.99s Find the "WEB_EXTENSIONS" Cell
+    t =   125.05s Checking existence of `"WEB_EXTENSIONS" Cell`
+    t =   125.07s Find the "WEB_EXTENSIONS" Cell
+    t =   125.11s Find the Application 'com.apple.Preferences'
+    t =   125.23s Find the "WEB_EXTENSIONS" Cell
+    t =   125.28s Find the "WEB_EXTENSIONS" Cell
+    t =   125.35s Find the "WEB_EXTENSIONS" Cell
+    t =   125.42s Checking existence of `"WEB_EXTENSIONS" Cell`
+    t =   125.47s Find the "WEB_EXTENSIONS" Cell
+    t =   125.52s Find the Application 'com.apple.Preferences'
+    t =   125.68s Find the "WEB_EXTENSIONS" Cell
+    t =   125.76s Find the "WEB_EXTENSIONS" Cell
+    t =   125.82s Find the "WEB_EXTENSIONS" Cell
+    t =   125.89s Checking existence of `"WEB_EXTENSIONS" Cell`
+    t =   125.93s Find the "WEB_EXTENSIONS" Cell
+    t =   125.99s Find the Application 'com.apple.Preferences'
+    t =   126.14s Find the "WEB_EXTENSIONS" Cell
+    t =   126.18s Find the "WEB_EXTENSIONS" Cell
+    t =   126.22s Find the "WEB_EXTENSIONS" Cell
+    t =   126.29s Checking existence of `"WEB_EXTENSIONS" Cell`
+    t =   126.35s Find the "WEB_EXTENSIONS" Cell
+    t =   126.53s Find the Application 'com.apple.Preferences'
+    t =   126.67s Find the "WEB_EXTENSIONS" Cell
+    t =   126.77s Find the "WEB_EXTENSIONS" Cell
+    t =   126.84s Find the "WEB_EXTENSIONS" Cell
+    t =   126.93s Tap "WEB_EXTENSIONS" Cell
+    t =   126.93s     Wait for com.apple.Preferences to idle
+    t =   126.94s     Find the "WEB_EXTENSIONS" Cell
+    t =   126.98s     Check for interrupting elements affecting "WEB_EXTENSIONS" Cell
+    t =   127.24s     Synthesize event
+    t =   127.55s     Wait for com.apple.Preferences to idle
+    t =   130.02s Waiting 6.0s for Any (First Match) to exist
+    t =   131.03s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   131.03s         Checking existence of `Any (First Match)`
+    t =   131.14s Checking existence of `Any (First Match)`
+    t =   131.23s Find the Any (First Match)
+    t =   131.29s Find the Application 'com.apple.Preferences'
+    t =   131.34s Find the "Открывать в Aurora" StaticText
+    t =   131.41s Find the "Открывать в Aurora" StaticText
+    t =   131.48s Find the "Открывать в Aurora" StaticText
+    t =   131.55s Checking existence of `"Открывать в Aurora" StaticText`
+    t =   131.61s Find the "Открывать в Aurora" StaticText
+    t =   131.67s Find the Application 'com.apple.Preferences'
+    t =   131.72s Find the "Открывать в Aurora" StaticText
+    t =   131.80s Find the "Открывать в Aurora" StaticText
+    t =   131.88s Find the "Открывать в Aurora" StaticText
+    t =   132.10s Checking existence of `"Открывать в Aurora" StaticText`
+    t =   132.18s Find the "Открывать в Aurora" StaticText
+    t =   132.25s Find the Application 'com.apple.Preferences'
+    t =   132.32s Find the "Открывать в Aurora" StaticText
+    t =   132.37s Find the "Открывать в Aurora" StaticText
+    t =   132.55s Find the "Открывать в Aurora" StaticText
+    t =   132.62s Checking existence of `"Открывать в Aurora" StaticText`
+    t =   132.68s Find the "Открывать в Aurora" StaticText
+    t =   132.75s Find the Application 'com.apple.Preferences'
+    t =   132.82s Find the "Открывать в Aurora" StaticText
+    t =   132.89s Find the "Открывать в Aurora" StaticText
+    t =   132.94s Find the "Открывать в Aurora" StaticText
+    t =   133.13s Checking existence of `"Открывать в Aurora" StaticText`
+    t =   133.22s Find the "Открывать в Aurora" StaticText
+    t =   133.30s Find the Application 'com.apple.Preferences'
+    t =   133.37s Find the "Открывать в Aurora" StaticText
+    t =   133.44s Find the "Открывать в Aurora" StaticText
+    t =   133.54s Find the "Открывать в Aurora" StaticText
+    t =   133.64s Checking existence of `"Открывать в Aurora" StaticText`
+    t =   133.76s Find the "Открывать в Aurora" StaticText
+    t =   133.85s Find the Application 'com.apple.Preferences'
+    t =   133.94s Find the "Открывать в Aurora" StaticText
+    t =   134.06s Find the "Открывать в Aurora" StaticText
+    t =   134.14s Find the "Открывать в Aurora" StaticText
+    t =   134.24s Checking existence of `"Открывать в Aurora" StaticText`
+    t =   134.34s Find the "Открывать в Aurora" StaticText
+    t =   134.46s Find the Application 'com.apple.Preferences'
+    t =   134.52s Find the "Открывать в Aurora" StaticText
+    t =   134.61s Find the "Открывать в Aurora" StaticText
+    t =   134.70s Find the "Открывать в Aurora" StaticText
+    t =   134.83s Checking existence of `"Открывать в Aurora" StaticText`
+    t =   134.88s Find the "Открывать в Aurora" StaticText
+    t =   134.97s Find the Application 'com.apple.Preferences'
+    t =   135.07s Find the "Открывать в Aurora" StaticText
+    t =   135.22s Find the "Открывать в Aurora" StaticText
+    t =   135.32s Find the "Открывать в Aurora" StaticText
+    t =   135.42s Checking existence of `"Открывать в Aurora" StaticText`
+    t =   135.52s Find the "Открывать в Aurora" StaticText
+    t =   135.59s Find the Application 'com.apple.Preferences'
+    t =   135.63s Find the "Открывать в Aurora" StaticText
+    t =   135.69s Find the "Открывать в Aurora" StaticText
+    t =   135.77s Find the "Открывать в Aurora" StaticText
+    t =   135.88s Checking existence of `"Открывать в Aurora" StaticText`
+    t =   135.95s Find the "Открывать в Aurora" StaticText
+    t =   136.01s Find the Application 'com.apple.Preferences'
+    t =   136.08s Find the "Открывать в Aurora" StaticText
+    t =   136.15s Find the "Открывать в Aurora" StaticText
+    t =   136.21s Find the "Открывать в Aurora" StaticText
+    t =   136.27s Checking existence of `"Открывать в Aurora" StaticText`
+    t =   136.34s Find the "Открывать в Aurora" StaticText
+    t =   136.42s Find the Application 'com.apple.Preferences'
+    t =   136.49s Find the "Открывать в Aurora" StaticText
+    t =   136.58s Find the "Открывать в Aurora" StaticText
+    t =   136.67s Find the "Открывать в Aurora" StaticText
+    t =   136.74s Checking existence of `"Открывать в Aurora" StaticText`
+    t =   136.81s Find the "Открывать в Aurora" StaticText
+    t =   136.85s Find the Application 'com.apple.Preferences'
+    t =   136.91s Find the "Открывать в Aurora" StaticText
+    t =   136.98s Find the "Открывать в Aurora" StaticText
+    t =   137.03s Find the "Открывать в Aurora" StaticText
+    t =   137.12s Checking existence of `"Открывать в Aurora" StaticText`
+    t =   137.16s Find the "Открывать в Aurora" StaticText
+    t =   137.21s Find the Application 'com.apple.Preferences'
+    t =   137.24s Find the "Открывать в Aurora" StaticText
+    t =   137.28s Find the "Открывать в Aurora" StaticText
+    t =   137.35s Find the "Открывать в Aurora" StaticText
+    t =   137.41s Tap "Открывать в Aurora" StaticText
+    t =   137.41s     Wait for com.apple.Preferences to idle
+    t =   137.41s     Find the "Открывать в Aurora" StaticText
+    t =   137.44s     Check for interrupting elements affecting "Открывать в Aurora" StaticText
+    t =   137.53s     Synthesize event
+    t =   137.87s     Wait for com.apple.Preferences to idle
+    t =   140.39s Waiting 8.0s for Switch (First Match) to exist
+    t =   141.42s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   141.42s         Checking existence of `Switch (First Match)`
+    t =   141.54s Find the Switch (First Match)
+    t =   141.64s Checking existence of `Switch (First Match)`
+    t =   141.72s Tap Switch (First Match)
+    t =   141.73s     Wait for com.apple.Preferences to idle
+    t =   141.73s     Find the Switch (First Match)
+    t =   141.81s     Check for interrupting elements affecting "0" Switch
+    t =   141.92s     Synthesize event
+    t =   142.23s     Wait for com.apple.Preferences to idle
+    t =   145.13s Requesting snapshot of accessibility hierarchy for app with pid 41571
+    t =   145.77s Requesting snapshot of accessibility hierarchy for app with pid 41571
+РАСШИРЕНИЕ
+Attributes: Application, 0x11565a170, pid: 41571, label: 'Settings'
+Element subtree:
+ →Application, 0x11565a170, pid: 41571, label: 'Settings'
+    Window (Main), 0x1152d3c20, {{0.0, 0.0}, {390.0, 844.0}}
+      Other, 0x1152d54e0, {{0.0, 0.0}, {390.0, 844.0}}
+        Other, 0x1152929c0, {{0.0, 0.0}, {390.0, 844.0}}
+          Other, 0x1152946a0, {{0.0, 0.0}, {390.0, 844.0}}
+            Other, 0x1152d1870, {{0.0, 0.0}, {390.0, 844.0}}
+              Other, 0x115664d40, {{0.0, 0.0}, {390.0, 844.0}}
+                Other, 0x115661980, {{0.0, 0.0}, {390.0, 844.0}}
+                  Other, 0x115658410, {{0.0, 0.0}, {390.0, 844.0}}
+                    Other, 0x115659cd0, {{0.0, 0.0}, {390.0, 844.0}}
+                      NavigationBar, 0x115665160, {{0.0, 47.0}, {390.0, 54.0}}, identifier: 'Открывать в Aurora'
+                        Button, 0x1156598b0, {{16.0, 47.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Extensions'
+                        StaticText, 0x115658c50, {{114.0, 58.7}, {162.0, 20.7}}, label: 'Открывать в Aurora'
+                      Other, 0x1156606c0, {{0.0, 0.0}, {390.0, 844.0}}
+                        Other, 0x115660ae0, {{0.0, 0.0}, {390.0, 844.0}}
+                          Other, 0x11565f640, {{0.0, 0.0}, {390.0, 844.0}}
+                            Other, 0x115657ff0, {{0.0, 0.0}, {390.0, 844.0}}
+                              Other, 0x11565f220, {{0.0, 101.0}, {390.0, 709.0}}
+                                Table, 0x115659490, {{0.0, 0.0}, {390.0, 844.0}}
+                                  Other, 0x11565b170, {{0.0, 101.0}, {390.0, 17.7}}
+                                  Cell, 0x115659070, {{16.0, 118.7}, {358.0, 53.0}}, identifier: 'Открывать в Aurora', label: 'Открывать в Aurora'
+                                    Other, 0x11565a510, {{16.0, 118.7}, {358.0, 53.0}}
+                                      Other, 0x115662c60, {{16.0, 118.7}, {358.0, 53.0}}
+                                        Button, 0x115656130, {{30.0, 131.3}, {196.7, 28.0}}, identifier: 'Открывать в Aurora', label: 'Открывать в Aurora'
+                                          StaticText, 0x115658830, {{30.0, 131.3}, {196.7, 28.0}}, label: 'Открывать в Aurora'
+                                          Image, 0x11565d040, {{30.0, 131.3}, {28.0, 28.0}}, identifier: '1DCD7BF5-165D-47E0-B2FE-226219025740'
+                                    Other, 0x11565a930, {{16.0, 118.7}, {358.0, 53.0}}
+                                      Other, 0x11565ee00, {{16.0, 118.7}, {358.0, 53.0}}
+                                    Other, 0x11565e0c0, {{72.0, 170.7}, {286.0, 1.0}}
+                                  Cell, 0x115655300, {{16.0, 171.7}, {358.0, 53.0}}, identifier: 'App', label: 'App, Aurora'
+                                    Other, 0x11564fb40, {{16.0, 171.7}, {358.0, 53.0}}
+                                      Other, 0x11564f300, {{16.0, 171.7}, {358.0, 53.0}}
+                                        Button, 0x1156575f0, {{32.0, 188.0}, {326.0, 20.3}}, identifier: 'App', label: 'App, Aurora'
+                                          StaticText, 0x11564eee0, {{32.0, 188.0}, {31.0, 20.3}}, label: 'App'
+                                          StaticText, 0x11564eac0, {{307.3, 188.0}, {50.7, 20.3}}, label: 'Aurora'
+                                    Other, 0x11564dd80, {{16.0, 171.7}, {358.0, 53.0}}
+                                      Other, 0x11564a9b0, {{16.0, 171.7}, {358.0, 53.0}}
+                                    Other, 0x11564a590, {{32.0, 223.7}, {326.0, 1.0}}
+                                  Cell, 0x1156548d0, {{16.0, 224.7}, {358.0, 117.7}}, identifier: 'DESCRIPTION', Disabled
+                                    StaticText, 0x1156507a0, {{32.0, 239.7}, {326.0, 21.3}}, label: 'Description'
+                                    StaticText, 0x115650380, {{32.0, 263.0}, {326.0, 64.3}}, label: 'Передаёт браузеру Aurora страницы, которые открылись по ссылке из другой программы.'
+                                    Image, 0x11564ff60, {{24.0, 283.7}, {0.0, 0.0}}
+                                    Other, 0x11564f720, {{16.0, 341.3}, {358.0, 1.0}}
+                                  Other, 0x115651100, {{0.0, 342.3}, {390.0, 17.3}}
+                                  Other, 0x11565d460, {{0.0, 359.7}, {390.0, 17.7}}
+                                  Cell, 0x1156526d0, {{16.0, 377.3}, {358.0, 53.0}}, identifier: 'Allow Extension'
+                                    Other, 0x11565dca0, {{16.0, 377.3}, {358.0, 53.0}}
+                                      Other, 0x1156621e0, {{16.0, 377.3}, {358.0, 53.0}}
+                                        Switch, 0x1156490f0, {{32.0, 390.0}, {326.0, 28.0}}, identifier: 'Allow Extension', label: 'Allow Extension', value: 1
+                                          Button, 0x115649510, {{32.0, 393.7}, {119.3, 20.3}}, identifier: 'Allow Extension', label: 'Allow Extension'
+                                          Switch, 0x115649930, {{297.0, 390.0}, {63.0, 28.0}}, value: 1
+                                  Cell, 0x115649d50, {{16.0, 430.3}, {358.0, 53.0}}, identifier: 'Allow in Private Browsing'
+                                    Other, 0x11564a170, {{16.0, 430.3}, {358.0, 53.0}}
+                                      Other, 0x11564add0, {{16.0, 430.3}, {358.0, 53.0}}
+                                        Switch, 0x11564b1f0, {{32.0, 443.0}, {326.0, 28.0}}, identifier: 'Allow in Private Browsing', label: 'Allow in Private Browsing', value: 0
+                                          Button, 0x11564b720, {{32.0, 446.7}, {189.7, 20.3}}, identifier: 'Allow in Private Browsing', label: 'Allow in Private Browsing'
+                                          Switch, 0x11564bb40, {{297.0, 443.0}, {63.0, 28.0}}, value: 0
+                                  Other, 0x11564bf60, {{0.0, 483.3}, {390.0, 17.3}}
+                                  Other, 0x11564c380, {{0.0, 500.7}, {390.0, 38.0}}, identifier: 'Permissions'
+                                    Other, 0x11564d120, {{16.0, 500.7}, {358.0, 38.0}}, label: 'Permissions'
+                                  Cell, 0x11564c7a0, {{16.0, 538.7}, {358.0, 161.7}}, identifier: '8', Disabled
+                                    StaticText, 0x11564cd00, {{32.0, 553.7}, {326.0, 20.3}}, label: 'Webpage Contents and Browsing History'
+                                    StaticText, 0x11564d540, {{32.0, 576.0}, {326.0, 109.3}}, label: 'Can read and alter sensitive information on webpages, including passwords, phone numbers, and credit cards, and see your browsing history on the current tab’s webpage when you use the extension.'
+                                    Image, 0x115654ee0, {{24.0, 619.7}, {0.0, 0.0}}
+                                    Other, 0x115655720, {{32.0, 699.3}, {326.0, 1.0}}
+                                  Cell, 0x115655b40, {{16.0, 700.3}, {358.0, 53.0}}, identifier: 'All Websites', label: 'All Websites, Ask'
+                                    Other, 0x115656770, {{16.0, 700.3}, {331.7, 53.0}}
+                                      Other, 0x1156571d0, {{16.0, 700.3}, {331.7, 53.0}}
+                                        Button, 0x11565c800, {{32.0, 716.7}, {307.7, 20.3}}, identifier: 'All Websites', label: 'All Websites, Ask'
+                                          StaticText, 0x11565c3e0, {{32.0, 716.7}, {93.3, 20.3}}, label: 'All Websites'
+                                          StaticText, 0x11565b590, {{311.3, 716.7}, {28.3, 20.3}}, label: 'Ask'
+                                    Other, 0x11565ad50, {{16.0, 700.3}, {358.0, 53.0}}
+                                      Other, 0x115664570, {{16.0, 700.3}, {358.0, 53.0}}
+                                    Other, 0x115661330, {{16.0, 752.3}, {358.0, 1.0}}
+                                    Button, 0x1156638c0, {{347.7, 719.7}, {10.3, 14.0}}, label: 'chevron', Disabled
+                                  Other, 0x1156602a0, {{0.0, 753.3}, {390.0, 17.3}}
+                                  Other, 0x1156522b0, {{357.0, 101.0}, {30.0, 695.7}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                    Other, 0x11565fa60, {{384.0, 229.3}, {3.0, 564.3}}
+                                  Other, 0x115650bc0, {{47.3, 811.0}, {295.3, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                    Other, 0x11567ddb0, {{50.3, 838.0}, {289.3, 3.0}}
+                      Other, 0x11567ded0, {{0.0, 0.0}, {390.0, 844.0}}
+                        Other, 0x11567dff0, {{0.0, 0.0}, {390.0, 844.0}}
+                Other, 0x11567e110, {{0.0, 0.0}, {390.0, 844.0}}
+                  Other, 0x11567e230, {{0.0, 0.0}, {390.0, 844.0}}
+Path to element:
+ →Application, 0x11565a170, pid: 41571, label: 'Settings'
+Query chain:
+ →Find: Application 'com.apple.Preferences'
+  Output: {
+    Application, 0x115680d90, pid: 41571, label: 'Settings'
+  }
+
+    t =   145.92s Swipe up Application 'com.apple.Preferences'
+    t =   145.92s     Wait for com.apple.Preferences to idle
+    t =   145.93s     Find the Application 'com.apple.Preferences'
+    t =   145.96s     Check for interrupting elements affecting "Settings" Application
+    t =   146.01s     Synthesize event
+    t =   146.45s     Wait for com.apple.Preferences to idle
+    t =   147.15s Waiting 6.0s for Cell (First Match) to exist
+    t =   148.19s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =   148.20s         Checking existence of `Cell (First Match)`
+    t =   148.29s Tap Cell (First Match)
+    t =   148.29s     Wait for com.apple.Preferences to idle
+    t =   148.30s     Find the Cell (First Match)
+    t =   148.36s     Check for interrupting elements affecting "All Websites" Cell
+    t =   148.46s     Synthesize event
+    t =   148.81s     Wait for com.apple.Preferences to idle
+    t =   148.96s Waiting 6.0s for Any (First Match) to exist
+    t =   149.97s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =   149.97s         Checking existence of `Any (First Match)`
+    t =   150.08s Checking existence of `Any (First Match)`
+    t =   150.13s Find the Any (First Match)
+    t =   150.23s Find the Application 'com.apple.Preferences'
+    t =   150.30s Find the "1" Cell
+    t =   150.37s Find the "1" Cell
+    t =   150.42s Find the "1" Cell
+    t =   150.48s Checking existence of `"1" Cell`
+    t =   150.52s Find the "1" Cell
+    t =   150.60s Find the Application 'com.apple.Preferences'
+    t =   150.64s Find the "1" Cell
+    t =   150.68s Find the "1" Cell
+    t =   150.76s Find the "1" Cell
+    t =   150.82s Checking existence of `"1" Cell`
+    t =   150.87s Find the "1" Cell
+    t =   150.93s Find the Application 'com.apple.Preferences'
+    t =   150.98s Find the "1" Cell
+    t =   151.04s Find the "1" Cell
+    t =   151.09s Find the "1" Cell
+    t =   151.15s Checking existence of `"1" Cell`
+    t =   151.18s Find the "1" Cell
+    t =   151.24s Find the Application 'com.apple.Preferences'
+    t =   151.28s Find the "1" Cell
+    t =   151.32s Find the "1" Cell
+    t =   151.35s Find the "1" Cell
+    t =   151.40s Checking existence of `"1" Cell`
+    t =   151.43s Find the "1" Cell
+    t =   151.47s Find the Application 'com.apple.Preferences'
+    t =   151.51s Find the "1" Cell
+    t =   151.58s Find the "1" Cell
+    t =   151.62s Find the "1" Cell
+    t =   151.67s Checking existence of `"1" Cell`
+    t =   151.69s Find the "1" Cell
+    t =   151.73s Find the Application 'com.apple.Preferences'
+    t =   151.76s Find the "1" Cell
+    t =   151.80s Find the "1" Cell
+    t =   151.88s Find the "1" Cell
+    t =   151.97s Checking existence of `"1" Cell`
+    t =   152.04s Find the "1" Cell
+    t =   152.09s Find the Application 'com.apple.Preferences'
+    t =   152.14s Find the "1" Cell
+    t =   152.20s Find the "1" Cell
+    t =   152.25s Find the "1" Cell
+    t =   152.32s Checking existence of `"1" Cell`
+    t =   152.35s Find the "1" Cell
+    t =   152.39s Find the Application 'com.apple.Preferences'
+    t =   152.44s Find the "1" Cell
+    t =   152.50s Find the "1" Cell
+    t =   152.53s Find the "1" Cell
+    t =   152.59s Checking existence of `"1" Cell`
+    t =   152.61s Find the "1" Cell
+    t =   152.63s Find the Application 'com.apple.Preferences'
+    t =   152.67s Find the "1" Cell
+    t =   152.82s Find the "1" Cell
+    t =   152.85s Find the "1" Cell
+    t =   152.91s Checking existence of `"1" Cell`
+    t =   152.93s Find the "1" Cell
+    t =   152.95s Find the Application 'com.apple.Preferences'
+    t =   152.99s Find the "1" Cell
+    t =   153.02s Find the "1" Cell
+    t =   153.05s Find the "1" Cell
+    t =   153.11s Checking existence of `"1" Cell`
+    t =   153.13s Find the "1" Cell
+    t =   153.16s Find the Application 'com.apple.Preferences'
+    t =   153.19s Find the "1" Cell
+    t =   153.22s Find the "1" Cell
+    t =   153.25s Find the "1" Cell
+    t =   153.29s Checking existence of `"1" Cell`
+    t =   153.31s Find the "1" Cell
+    t =   153.34s Find the Application 'com.apple.Preferences'
+    t =   153.38s Find the "1" Cell
+    t =   153.43s Find the "1" Cell
+    t =   153.47s Find the "1" Cell
+    t =   153.52s Checking existence of `"1" Cell`
+    t =   153.54s Find the "1" Cell
+    t =   153.58s Find the Application 'com.apple.Preferences'
+    t =   153.61s Find the "1" Cell
+    t =   153.64s Find the "1" Cell
+    t =   153.69s Find the "1" Cell
+    t =   153.74s Tap "1" Cell
+    t =   153.74s     Wait for com.apple.Preferences to idle
+    t =   153.75s     Find the "1" Cell
+    t =   153.79s     Check for interrupting elements affecting "1" Cell
+    t =   153.87s     Synthesize event
+    t =   154.19s     Wait for com.apple.Preferences to idle
+    t =   156.68s Opening default application for URL https://example.com/
+    t =   157.94s     Wait for com.apple.mobilesafari to idle
+    t =   161.03s     Wait for com.apple.Preferences to idle
+    t =   161.04s Checking existence of `"Open" Button`
+    t =   162.15s Checking existence of `"Open" Button`
+    t =   165.56s Checking existence of `"Open" Button`
+    t =   165.94s Find the "Open" Button
+    t =   166.46s Tap "Open" Button
+    t =   166.46s     Wait for com.apple.mobilesafari to idle
+    t =   166.46s     Find the "Open" Button
+    t =   166.53s     Check for interrupting elements affecting "Open" Button
+    t =   166.68s     Synthesize event
+    t =   167.83s     Wait for com.apple.mobilesafari to idle
+    t =   168.87s Wait for app.aurora.browser to become Running Foreground
+    t =   175.86s Waiting 20.0s for "Адрес: example.com" Button to exist
+    t =   176.88s     Checking `Expect predicate `existsNoRetry == 1` for object "Адрес: example.com" Button`
+    t =   176.88s         Checking existence of `"Адрес: example.com" Button`
+    t =   183.97s Tear Down
+Test Case '-[AuroraUITests.LinkFlowTests testLinkGoesFromSafariToAurora]' passed (186.268 seconds).
+Test Suite 'LinkFlowTests' passed at 2026-12-16 12:46:59.919.
+	 Executed 1 test, with 0 failures (0 unexpected) in 186.268 (186.271) seconds
+Test Suite 'AuroraUITests.xctest' passed at 2026-12-16 12:46:59.921.
+	 Executed 1 test, with 0 failures (0 unexpected) in 186.268 (186.273) seconds
+Test Suite 'Selected tests' passed at 2026-12-16 12:46:59.922.
+	 Executed 1 test, with 0 failures (0 unexpected) in 186.268 (186.276) seconds
+2026-12-16 12:47:05.377 xcodebuild[37953:106288] [MT] IDETestOperationsObserverDebug: 207.769 elapsed -- Testing started completed.
+2026-12-16 12:47:05.396 xcodebuild[37953:106288] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-16 12:47:05.396 xcodebuild[37953:106288] [MT] IDETestOperationsObserverDebug: 207.769 sec, +207.769 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/aurora-ios/aurora-ios/build-link/Logs/Test/Test-LinkFlow-2026.12.16_12-43-15-+0000.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started

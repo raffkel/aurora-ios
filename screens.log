@@ -1,0 +1,232 @@
++ set -euo pipefail
++ phone=F44E0745-27DF-4470-AF55-AD2ACEDB136E
++ app=app.aurora.browser
++ mkdir -p screens
++ for theme in dark light
++ fresh
++ xcrun simctl uninstall F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl install F44E0745-27DF-4470-AF55-AD2ACEDB136E build/Build/Products/Debug-iphonesimulator/Aurora.app
++ shoot home-dark 8 -theme dark
++ local name=home-dark pause=8
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ true
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme dark
++ sleep 8
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/home-dark.png
++ shoot edit-dark 5 -theme dark -screen edit
++ local name=edit-dark pause=5
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme dark -screen edit
++ sleep 5
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/edit-dark.png
++ shoot library-dark 5 -theme dark -screen library
++ local name=library-dark pause=5
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme dark -screen library
++ sleep 5
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/library-dark.png
++ shoot settings-dark 5 -theme dark -screen settings
++ local name=settings-dark pause=5
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme dark -screen settings
++ sleep 5
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/settings-dark.png
++ shoot page-dark 20 -theme dark -open https://ru.wikipedia.org/
++ local name=page-dark pause=20
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme dark -open https://ru.wikipedia.org/
++ sleep 20
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/page-dark.png
++ shoot search-dark 12 -theme dark -open 'aurora://search?q=%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81'
++ local name=search-dark pause=12
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme dark -open 'aurora://search?q=%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81'
++ sleep 12
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/search-dark.png
++ shoot videos-dark 12 -theme dark -open 'aurora://search?q=%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81&t=videos'
++ local name=videos-dark pause=12
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme dark -open 'aurora://search?q=%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81&t=videos'
++ sleep 12
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/videos-dark.png
++ shoot news-dark 12 -theme dark -open 'aurora://search?q=%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81&t=news'
++ local name=news-dark pause=12
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme dark -open 'aurora://search?q=%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81&t=news'
++ sleep 12
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/news-dark.png
++ shoot side-dark 12 -theme dark -screen side
++ local name=side-dark pause=12
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme dark -screen side
++ sleep 12
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/side-dark.png
++ shoot tabs-dark 15 -theme dark -screen tabs
++ local name=tabs-dark pause=15
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme dark -screen tabs
++ sleep 15
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/tabs-dark.png
++ shoot welcome-dark 6 -theme dark -screen welcome
++ local name=welcome-dark pause=6
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme dark -screen welcome
++ sleep 6
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/welcome-dark.png
++ for theme in dark light
++ fresh
++ xcrun simctl uninstall F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl install F44E0745-27DF-4470-AF55-AD2ACEDB136E build/Build/Products/Debug-iphonesimulator/Aurora.app
++ shoot home-light 8 -theme light
++ local name=home-light pause=8
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ true
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme light
++ sleep 8
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/home-light.png
++ shoot edit-light 5 -theme light -screen edit
++ local name=edit-light pause=5
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme light -screen edit
++ sleep 5
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/edit-light.png
++ shoot library-light 5 -theme light -screen library
++ local name=library-light pause=5
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme light -screen library
++ sleep 5
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/library-light.png
++ shoot settings-light 5 -theme light -screen settings
++ local name=settings-light pause=5
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme light -screen settings
++ sleep 5
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/settings-light.png
++ shoot page-light 20 -theme light -open https://ru.wikipedia.org/
++ local name=page-light pause=20
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme light -open https://ru.wikipedia.org/
++ sleep 20
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/page-light.png
++ shoot search-light 12 -theme light -open 'aurora://search?q=%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81'
++ local name=search-light pause=12
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme light -open 'aurora://search?q=%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81'
++ sleep 12
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/search-light.png
++ shoot videos-light 12 -theme light -open 'aurora://search?q=%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81&t=videos'
++ local name=videos-light pause=12
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme light -open 'aurora://search?q=%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81&t=videos'
++ sleep 12
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/videos-light.png
++ shoot news-light 12 -theme light -open 'aurora://search?q=%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81&t=news'
++ local name=news-light pause=12
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme light -open 'aurora://search?q=%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81&t=news'
++ sleep 12
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/news-light.png
++ shoot side-light 12 -theme light -screen side
++ local name=side-light pause=12
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme light -screen side
++ sleep 12
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/side-light.png
++ shoot tabs-light 15 -theme light -screen tabs
++ local name=tabs-light pause=15
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme light -screen tabs
++ sleep 15
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/tabs-light.png
++ shoot welcome-light 6 -theme light -screen welcome
++ local name=welcome-light pause=6
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme light -screen welcome
++ sleep 6
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/welcome-light.png
++ shoot splash-dark 1 -theme dark -screen splash
++ local name=splash-dark pause=1
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme dark -screen splash
++ sleep 1
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/splash-dark.png
++ shoot gallery-dark 16 -theme dark -screen gallery -open 'aurora://search?q=%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81&t=images'
++ local name=gallery-dark pause=16
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme dark -screen gallery -open 'aurora://search?q=%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D1%81&t=images'
++ sleep 16
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/gallery-dark.png
++ fresh
++ xcrun simctl uninstall F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl install F44E0745-27DF-4470-AF55-AD2ACEDB136E build/Build/Products/Debug-iphonesimulator/Aurora.app
++ shoot download-going 4 -theme dark -open https://github.com/raffkel/aurora-ios/archive/refs/heads/mac.zip
++ local name=download-going pause=4
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ true
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme dark -open https://github.com/raffkel/aurora-ios/archive/refs/heads/mac.zip
++ sleep 4
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/download-going.png
++ sleep 8
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/download-done.png
+Detected file type from extension: PNG
+Note: No display specified. Defaulting to display: 259DCB50-4FE3-47DA-B2B2-5DA8599D8D03 (screenID: 1, name: LCD)
+Wrote screenshot to: /Users/runner/work/aurora-ios/aurora-ios/screens/download-done.png
++ shoot opening-dark 2 -theme dark -open https://10.255.255.1/
++ local name=opening-dark pause=2
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme dark -open https://10.255.255.1/
++ sleep 2
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/opening-dark.png
++ shoot problem-dark 10 -theme dark -open https://no-such-site.invalid/
++ local name=problem-dark pause=10
++ shift 2
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme dark -open https://no-such-site.invalid/
++ sleep 10
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E screenshot screens/problem-dark.png
++ fresh
++ xcrun simctl uninstall F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl install F44E0745-27DF-4470-AF55-AD2ACEDB136E build/Build/Products/Debug-iphonesimulator/Aurora.app
++ film=28428
++ sleep 2
++ xcrun simctl io F44E0745-27DF-4470-AF55-AD2ACEDB136E recordVideo --codec h264 --force screens/tour.mp4
+Note: No display specified. Defaulting to display: 259DCB50-4FE3-47DA-B2B2-5DA8599D8D03 (screenID: 1, name: LCD)
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme dark
+app.aurora.browser: 28442
++ sleep 4
+Recording started
++ xcrun simctl terminate F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser
++ xcrun simctl launch F44E0745-27DF-4470-AF55-AD2ACEDB136E app.aurora.browser -theme dark -screen tour -open https://ru.wikipedia.org/
+app.aurora.browser: 28662
++ sleep 21
++ kill -INT 28428
++ wait 28428
+Recording completed. Writing to disk.
+
+Wrote video to: /Users/runner/work/aurora-ios/aurora-ios/screens/tour.mp4
